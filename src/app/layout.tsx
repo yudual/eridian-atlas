@@ -46,43 +46,33 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://yudual.net"
   ),
   title: {
-    default:
-      "MERIDIAN — 诡秘之主 & 蛊真人设定图鉴 | Visual Atlas of Chinese Web Fiction",
+    default: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
     template: "%s | MERIDIAN Atlas",
   },
   description:
-    "交互式中国网文世界观图鉴：《诡秘之主》(Lord of the Mysteries) 22条非凡途径、九大源质、塔罗会与五纪元解析；《蛊真人》(Reverend Insanity) 一至九转修仙境界、十大尊者与方源五百年编年史，中英双语且支持防剧透浏览。",
+    "Interactive, spoiler-safe visual atlas of Chinese web fiction: explore Lord of the Mysteries' 22 Beyonder Pathways, 9 Sefirot, Tarot Club, and 5 Epochs, plus Reverend Insanity's 9 Gu Ranks, Ten Venerables, Five Regions, and Fang Yuan's 500-year chronicle.",
   keywords: [
-    "诡秘之主",
-    "诡秘之主 22条途径",
-    "诡秘之主 途径图解",
-    "诡秘之主 九大源质",
-    "诡秘之主 塔罗会",
-    "诡秘之主 时间线",
-    "克莱恩 莫雷蒂",
-    "愚者先生",
-    "蛊真人",
-    "蛊真人 境界划分",
-    "蛊真人 九转",
-    "蛊真人 十大尊者",
-    "方源 蛊真人",
-    "春秋蝉",
-    "人祖传",
     "Lord of the Mysteries pathways explained",
     "LOTM 22 pathways chart",
+    "Sefirah Castle Tarot Club",
+    "Klein Moretti Fool pathway",
     "Reverend Insanity cultivation ranks",
     "Fang Yuan Reverend Insanity",
+    "Spring Autumn Cicada",
+    "Ten Venerables Reverend Insanity",
     "Chinese webnovel cultivation guide",
+    "MERIDIAN Visual Atlas",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
+    locale: "en_US",
     siteName: "MERIDIAN Atlas",
-    title: "MERIDIAN — 诡秘之主 & 蛊真人交互式设定图鉴",
+    title: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
     description:
-      "中英双语、防剧透的《诡秘之主》22途径/源质/塔罗会图解与《蛊真人》九转境界/五域两天/十大尊者百科。",
+      "Interactive, spoiler-safe lore atlas for Lord of the Mysteries (22 Pathways, 9 Sefirot, Tarot Club) & Reverend Insanity (Ranks 1–9 Gu, Five Regions, Ten Venerables).",
     images: [
       {
         url: "/og-cover.png",
@@ -94,9 +84,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MERIDIAN — 诡秘之主 & 蛊真人 Visual Atlas",
+    title: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
     description:
-      "Interactive bilingual visual atlas for Lord of the Mysteries (诡秘之主) & Reverend Insanity (蛊真人).",
+      "Interactive, spoiler-safe visual atlas for Lord of the Mysteries & Reverend Insanity.",
     images: [
       {
         url: "/og-cover.png",

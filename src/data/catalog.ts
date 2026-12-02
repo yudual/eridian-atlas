@@ -78,6 +78,7 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
       { en: "10 Venerables", zh: "十大尊者" },
       { en: "Legends of Ren Zu", zh: "人祖传寓言" },
     ],
+    coverImage: "/images/ri/fang-yuan-cicada.jpg",
   },
   {
     id: "rmji",

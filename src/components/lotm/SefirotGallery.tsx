@@ -224,7 +224,7 @@ export function SefirotGallery() {
                       {lang === "zh" ? sef.zhName : sef.name}
                     </div>
                     <div className="mt-0.5 text-xs text-ink-muted">
-                      {lang === "zh" ? sef.name : sef.zhName}
+                      {lang === "zh" ? sef.name : sef.pillarStatus}
                     </div>
                   </div>
                 </button>
@@ -317,7 +317,7 @@ export function SefirotGallery() {
                     <div className="mt-1.5 font-cinzel text-base font-bold text-ink">
                       {lang === "zh"
                         ? `${selectedUniquenessPathway.sequences[9]?.zhName} (${selectedUniquenessPathway.zhName})`
-                        : `${selectedUniquenessPathway.sequences[9]?.name} (${selectedUniquenessPathway.zhName})`}
+                        : `${selectedUniquenessPathway.sequences[9]?.name} (${selectedUniquenessPathway.name})`}
                     </div>
                     <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-secondary">
                       {lang === "zh"
@@ -354,10 +354,12 @@ export function SefirotGallery() {
                     </div>
 
                     <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
-                      {lang === "zh" ? activeSefirah.zhName : activeSefirah.name}{" "}
-                      <span className="text-lg font-normal text-gold">
-                        ({lang === "zh" ? activeSefirah.name : activeSefirah.zhName})
-                      </span>
+                      {lang === "zh" ? activeSefirah.zhName : activeSefirah.name}
+                      {lang === "zh" && (
+                        <span className="ml-2 text-lg font-normal text-gold">
+                          ({activeSefirah.name})
+                        </span>
+                      )}
                     </h3>
 
                     <p className="mt-3 text-[15.5px] leading-relaxed text-ink-secondary">

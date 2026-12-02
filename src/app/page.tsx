@@ -2,24 +2,32 @@ import type { Metadata } from "next";
 import { GalleryShowcase } from "@/components/home/GalleryShowcase";
 
 export const metadata: Metadata = {
-  title:
-    "MERIDIAN — 诡秘之主 & 蛊真人交互式设定图鉴 | Visual Atlas of Chinese Web Fiction",
+  title: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
   description:
-    "探索《诡秘之主》22条非凡途径、九大源质与塔罗会，以及《蛊真人》一至九转境界、十大尊者、五域两天与方源五百年编年史。中英双语、支持防剧透的交互式中国网文图鉴。",
+    "Explore Lord of the Mysteries' 22 Beyonder Pathways, 9 Sefirot, and Tarot Club alongside Reverend Insanity's 9 Gu Ranks, Ten Venerables, Five Regions, and Fang Yuan's 500-year chronicle—interactive and spoiler-safe.",
   keywords: [
-    "诡秘之主",
-    "诡秘之主 设定集",
-    "诡秘之主 22条途径",
-    "诡秘之主 塔罗会",
-    "蛊真人",
-    "蛊真人 境界划分",
-    "蛊真人 十大尊者",
-    "方源",
     "Lord of the Mysteries visual guide",
+    "LOTM 22 pathways",
+    "Tarot Club guide",
     "Reverend Insanity cultivation guide",
+    "Reverend Insanity ranks",
+    "Fang Yuan",
+    "Ten Venerables",
+    "Chinese web fiction atlas",
   ],
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
+    description:
+      "Interactive, spoiler-safe visual lore atlas for Lord of the Mysteries and Reverend Insanity.",
+    url: "/",
+  },
+  twitter: {
+    title: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
+    description:
+      "Interactive, spoiler-safe visual lore atlas for Lord of the Mysteries and Reverend Insanity.",
   },
 };
 
@@ -28,20 +36,20 @@ export default function GalleryHomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "MERIDIAN — 诡秘之主 & 蛊真人 Visual Atlas",
+    name: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
     url: siteUrl,
-    inLanguage: ["zh-CN", "en"],
+    inLanguage: ["en", "zh-CN"],
     description:
-      "Interactive visual atlas and lore diagrams for Lord of the Mysteries (诡秘之主) and Reverend Insanity (蛊真人).",
+      "Interactive visual atlas and spoiler-safe lore diagrams for Lord of the Mysteries and Reverend Insanity.",
     hasPart: [
       {
         "@type": "WebPage",
-        name: "诡秘之主 (Lord of the Mysteries) — 22条途径、九大源质与塔罗会图鉴",
+        name: "Lord of the Mysteries — 22 Beyonder Pathways, 9 Sefirot & Tarot Club Atlas",
         url: `${siteUrl}/novels/lord-of-the-mysteries`,
       },
       {
         "@type": "WebPage",
-        name: "蛊真人 (Reverend Insanity) — 一至九转境界、十大尊者与五域两天图鉴",
+        name: "Reverend Insanity — Ranks 1–9 Gu, Ten Venerables & Five Regions Atlas",
         url: `${siteUrl}/novels/reverend-insanity`,
       },
     ],

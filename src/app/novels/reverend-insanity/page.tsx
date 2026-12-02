@@ -1,34 +1,41 @@
 import type { Metadata } from "next";
 import { RiHero } from "@/components/ri/RiHero";
 import { CultivationLadder } from "@/components/ri/CultivationLadder";
+import { GuCombatSystem } from "@/components/ri/GuCombatSystem";
 import { FangYuanDossier } from "@/components/ri/FangYuanDossier";
 import { NextExhibitionBanner } from "@/components/NextExhibitionBanner";
 import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
   title:
-    "蛊真人设定图鉴 (Reverend Insanity) — 一至九转境界、十大尊者、五域两天与方源",
+    "Reverend Insanity Lore Atlas — Ranks 1–9, Ten Venerables, Five Regions & Fang Yuan",
   description:
-    "《蛊真人》(Reverend Insanity) 交互式全设定图鉴：一转到九转真元仙元境界划分、古今十大尊者、五域两天地理图谱、方源五百年逆流时间线与《人祖传》寓言全解析，支持中英双语与防剧透浏览。",
+    "Interactive, spoiler-safe Reverend Insanity visual guide: Ranks 1–9 Primeval & Immortal Essence ladder, Tribulation Ledger, Ten Rank 9 Venerables, Iconic Gu & Killer Moves, Five Regions & Two Heavens map, and Fang Yuan's 500-year chronicle.",
   keywords: [
-    "蛊真人",
-    "蛊真人 境界划分",
-    "蛊真人 一到九转",
-    "蛊真人 十大尊者",
-    "蛊真人 五域两天",
-    "方源",
-    "大爱仙尊",
-    "春秋蝉",
-    "人祖传",
-    "逆流河",
     "Reverend Insanity cultivation ranks",
-    "Fang Yuan Reverend Insanity",
-    "Gu Zhen Ren explained",
+    "Gu Yue Fang Yuan",
+    "Great Love Immortal Venerable",
     "Spring Autumn Cicada",
+    "Fixed Immortal Travel",
     "Ten Venerables Reverend Insanity",
+    "Reverend Insanity Five Regions map",
+    "Legends of Ren Zu",
+    "Dao Marks Sovereign Immortal Fetus",
+    "Reverend Insanity spoiler free guide",
   ],
   alternates: {
     canonical: "/novels/reverend-insanity",
+  },
+  openGraph: {
+    title: "Reverend Insanity Lore Atlas — Ranks 1–9, Ten Venerables & Fang Yuan",
+    description:
+      "Explore Ranks 1–9 cultivation tiers, Aperture grades, Tribulations, Ten Venerables, Five Regions, and Fang Yuan's 500-year march.",
+    url: "/novels/reverend-insanity",
+  },
+  twitter: {
+    title: "Reverend Insanity Lore Atlas — Ranks 1–9, Ten Venerables & Fang Yuan",
+    description:
+      "Explore Ranks 1–9 cultivation tiers, Ten Venerables, Five Regions, and Fang Yuan's 500-year march.",
   },
 };
 
@@ -38,16 +45,16 @@ export default function ReverendInsanityPage() {
       "@context": "https://schema.org",
       "@type": "Article",
       headline:
-        "蛊真人 (Reverend Insanity) — 一至九转境界、十大尊者与方源编年史图鉴",
-      inLanguage: ["zh-CN", "en"],
+        "Reverend Insanity — Ranks 1–9 Gu Cultivation, Ten Venerables & Fang Yuan Visual Atlas",
+      inLanguage: ["en", "zh-CN"],
       description:
-        "交互式图解《蛊真人》一至九转蛊师修仙等级、十大九转尊者、五域两天与方源五百年历程。",
+        "Interactive visual diagram of Reverend Insanity's Ranks 1–9 Gu cultivation ladder, Ten Rank 9 Venerables, Five Regions & Two Heavens, and Fang Yuan's 500-year journey.",
       author: { "@type": "Organization", name: "MERIDIAN Atlas" },
       about: {
         "@type": "Book",
-        name: "蛊真人",
-        alternateName: "Reverend Insanity",
-        author: { "@type": "Person", name: "蛊真人 (Gu Zhen Ren)" },
+        name: "Reverend Insanity",
+        alternateName: "Gu Zhen Ren",
+        author: { "@type": "Person", name: "Gu Zhen Ren" },
       },
     },
     {
@@ -56,18 +63,18 @@ export default function ReverendInsanityPage() {
       mainEntity: [
         {
           "@type": "Question",
-          name: "《蛊真人》一转到九转境界和真元颜色怎么划分？",
+          name: "How are Ranks 1–9 and Essence tiers divided in Reverend Insanity?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "一到五转为凡人蛊师（青铜、赤铁、白银、黄金、紫晶真元）；经历升仙劫碎窍后跨入六至八转蛊仙（青提、红枣、白荔仙元，体内开辟福地或洞天）；九转为亘古无敌的尊者（黄杏仙元），三百万年仅诞生十位。",
+            text: "Ranks 1–5 are Mortal Gu Masters (Green Copper, Red Steel, White Silver, Yellow Gold, and Purple Crystal Primeval Essence). Shattering the mortal aperture during Immortal Ascension leads to Ranks 6–8 Gu Immortals (Green Grape, Red Date, and White Litchi Immortal Essence inside a Blessed Land or Grotto-Heaven), while Rank 9 marks an invincible Venerable (Yellow Apricot Immortal Essence)—only ten arose across three million years.",
           },
         },
         {
           "@type": "Question",
-          name: "《蛊真人》十大九转尊者有哪些？",
+          name: "Who are the Ten Rank 9 Venerables in Reverend Insanity?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "包括元始仙尊、星宿仙尊、无极魔尊、狂蛮魔尊、红莲魔尊、元莲仙尊、盗天魔尊、巨阳仙尊、幽冥魔尊与乐土仙尊，此后方源突破九转自封大爱仙尊（炼天魔尊）。",
+            text: "The ten historical Rank 9 Venerables are Primordial Origin, Star Constellation, Limitless, Reckless Savage, Red Lotus, Genesis Lotus, Thieving Heaven, Giant Sun, Spectral Soul, and Paradise Earth—before Fang Yuan shattered Fate Gu and ascended as Great Love Immortal Venerable.",
           },
         },
       ],
@@ -86,6 +93,8 @@ export default function ReverendInsanityPage() {
       <CultivationLadder />
 
       <AdSlot slotLabel="In-Content Exhibition Ad Slot — Reverend Insanity Cultivation Guide" />
+
+      <GuCombatSystem />
 
       <FangYuanDossier />
 

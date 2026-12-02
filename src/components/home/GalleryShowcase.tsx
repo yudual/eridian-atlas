@@ -41,8 +41,14 @@ function BookplateHeader({
         <img
           src={item.coverImage}
           alt={item.title}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover object-[center_26%] transition duration-500 group-hover:scale-105"
         />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
+        <div className="absolute bottom-2.5 left-4 z-10 flex items-center gap-2">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90">
+            No. {item.index}
+          </span>
+        </div>
       </div>
     );
   }

@@ -31,7 +31,8 @@ const LOTM_CHAPTERS: ChapterNavItem[] = [
 const RI_CHAPTERS: ChapterNavItem[] = [
   { id: "overview", label: "Overview", zhLabel: "概览" },
   { id: "nine-ranks", label: "Nine Ranks", zhLabel: "一至九转" },
-  { id: "fang-yuan", label: "Fang Yuan", zhLabel: "方源" },
+  { id: "gu-system", label: "Gu & Paths", zhLabel: "名蛊杀招" },
+  { id: "fang-yuan", label: "Fang Yuan", zhLabel: "方源与诗词" },
   { id: "culture", label: "Culture", zhLabel: "读者文化" },
 ];
 
@@ -279,7 +280,7 @@ export function Navbar() {
                 toggleLang();
               }}
               aria-label={t("Switch to Chinese", "切换为英文")}
-              title={t("Switch language: EN / 中文", "切换语言：中文 / EN")}
+              title={t("Switch language: EN / ZH", "切换语言：中文 / EN")}
               className="flex h-9 items-center gap-1 rounded-xl border border-line/12 bg-surface/80 px-2.5 text-xs font-semibold text-ink-secondary transition hover:border-line/25 hover:text-ink active:scale-95"
             >
               <Languages className="h-3.5 w-3.5 shrink-0" />

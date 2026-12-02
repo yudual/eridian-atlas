@@ -2,17 +2,62 @@
 
 import React, { useCallback, useMemo, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
-import { Crown, Flame } from "lucide-react";
-import { GU_RANKS, VENERABLES } from "@/data/ri";
+import { Crown, Flame, ShieldAlert, Sparkles } from "lucide-react";
+import { APERTURE_GRADES, GU_RANKS, VENERABLES } from "@/data/ri";
 import { AnalogyCard } from "@/components/AnalogyCard";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
+import { CinnabarSealStamp, VenerableSealSvg } from "@/components/ri/RiArtwork";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import { RI_RANKS_ZH, RI_VENERABLES_ZH } from "@/data/zh-lore";
 
 type AlignmentFilter = "All" | "Righteous" | "Demonic";
+type SubTab = "aperture" | "tribulation" | "ascension";
+
+const TRIBULATION_LEDGER = [
+  {
+    rank: "Rank 6",
+    zhRank: "六转 · 青提仙元",
+    earthly: "10 yrs",
+    zhEarthly: "十年一地灾",
+    heavenly: "100 yrs",
+    zhHeavenly: "百年一天劫",
+    grand: "—",
+    myriad: "—",
+  },
+  {
+    rank: "Rank 7",
+    zhRank: "七转 · 红枣仙元",
+    earthly: "10 yrs",
+    zhEarthly: "十年",
+    heavenly: "50 yrs",
+    zhHeavenly: "五十年",
+    grand: "100 yrs",
+    myriad: "—",
+  },
+  {
+    rank: "Rank 8",
+    zhRank: "八转 · 白荔仙元",
+    earthly: "—",
+    zhEarthly: "—",
+    heavenly: "10 yrs",
+    zhHeavenly: "十年",
+    grand: "50 yrs",
+    myriad: "100 yrs",
+  },
+  {
+    rank: "Rank 9",
+    zhRank: "九转 · 黄杏仙元",
+    earthly: "—",
+    zhEarthly: "—",
+    heavenly: "—",
+    zhHeavenly: "—",
+    grand: "10 yrs",
+    myriad: "50 yrs (Chaotic 100 yrs)",
+  },
+];
 
 export function CultivationLadder() {
   const { playStone, playTick } = useSound();
@@ -22,6 +67,7 @@ export function CultivationLadder() {
   const [selectedVenerableName, setSelectedVenerableName] = useState<string>(
     VENERABLES[0].name
   );
+  const [subTab, setSubTab] = useState<SubTab>("aperture");
 
   const handleRankFocus = useCallback((id: string) => {
     const num = Number(id);
@@ -72,8 +118,8 @@ export function CultivationLadder() {
             </h2>
             <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-secondary sm:text-base">
               {t(
-                "Gu Masters nurture living insects called Gu worms inside an inner primeval sea. Crossing Rank 5 to Rank 6 shatters your aperture into an entire pocket universe.",
-                "蛊师以体内真元海温养天地真精所化的“蛊虫”。五转升六转需渡三气归一天劫，碎窍化作一方自给自足的福地小世界。"
+                "Each Rank spans Initial, Middle, Upper, and Peak stages. Ranks 1–5 burn Primeval Essence; crossing Rank 6 shatters the aperture into a Blessed Land where every Immortal Essence tier jumps 100× in power—and Heaven comes to collect with Tribulations.",
+                "一至九转每转细分初、中、高、巅峰。五转皆凡，六转碎窍化作福地仙窍：仙元每升一层威力暴涨百倍，但每隔十年、百年便要硬扛天地浩劫的收账。"
               )}
             </p>
           </div>
@@ -84,11 +130,11 @@ export function CultivationLadder() {
               label={t("Think of It As", "通俗类比")}
               headline={t(
                 "Gu Worms Are Living Apps; Primeval Essence Is Your Battery",
-                "蛊虫是活体功能 App，真元海就是你的电池容量"
+                "蛊虫是活体功能 App，真元仙元就是你的能量电池"
               )}
               subtext={t(
-                "Ranks 1–5 upgrade battery voltage from copper to crystal. Rank 6+ turns your phone into an entire self-sustaining ecosystem.",
-                "一到五转是从青铜到紫晶不断扩容电池；六转成仙之后，体内直接进化成一个独立运转的生态系统。"
+                "Ranks 1–5 upgrade battery voltage from copper to crystal. Rank 6+ turns your phone into an entire self-sustaining pocket world—taxed by lightning.",
+                "一到五转是从青铜到紫晶扩容电池；六转成仙后直接化身自给自足的小世界——代价是天劫定期收租。"
               )}
             />
           </div>
@@ -110,8 +156,8 @@ export function CultivationLadder() {
                         <Flame className="h-3.5 w-3.5 shrink-0" />
                         <span>
                           {t(
-                            "Ascension · Mortal vs Immortal",
-                            "升仙天堑 · 凡人与蛊仙分水岭"
+                            "Ascension · Mortal vs Immortal (100× Step-up)",
+                            "升仙天堑 · 凡人与蛊仙分水岭（仙元百倍跃迁）"
                           )}
                         </span>
                       </span>
@@ -148,7 +194,7 @@ export function CultivationLadder() {
                               : `Rank ${r.rank} · ${r.title}`}
                           </div>
                           <div className="truncate text-xs text-ink-muted">
-                            {lang === "zh" ? r.title : r.zhTitle}
+                            {lang === "zh" ? r.title : r.essenceColor}
                           </div>
                         </div>
                       </div>
@@ -216,7 +262,7 @@ export function CultivationLadder() {
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
                           {lang === "zh" && rZh
-                            ? `${rZh.realm} · ${activeRank.rank} 转`
+                            ? `${rZh.realm} · ${activeRank.rank} 转（初/中/高/巅峰）`
                             : `${activeRank.realm} Tier · Rank ${activeRank.rank}`}
                         </span>
                         <span className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-stage/70 px-3 py-1 text-xs font-medium text-ink">
@@ -234,13 +280,20 @@ export function CultivationLadder() {
                       <p className="mt-3 text-[15.5px] leading-relaxed text-ink-secondary">
                         {lang === "zh" && rZh ? rZh.description : activeRank.description}
                       </p>
+
+                      {activeRank.tribulationNote && (
+                        <div className="mt-3.5 inline-flex items-center gap-2 rounded-lg border border-cinnabar/25 bg-cinnabar/10 px-3 py-1.5 text-xs font-medium text-cinnabar">
+                          <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+                          <span>{activeRank.tribulationNote}</span>
+                        </div>
+                      )}
                     </m.div>
                   </AnimatePresence>
                 </div>
               );
             })()}
 
-            {/* All 10 Rank 9 Venerables */}
+            {/* All 10 Rank 9 Venerables with Custom Dao Seals */}
             <div className="surface-plate rounded-2xl p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold">
@@ -296,7 +349,7 @@ export function CultivationLadder() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {filteredVenerables.map((v) => {
                   const active = v.name === activeVenerable.name;
                   const vZh = RI_VENERABLES_ZH[v.name];
@@ -308,7 +361,7 @@ export function CultivationLadder() {
                         playStone();
                         setSelectedVenerableName(v.name);
                       }}
-                      className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
+                      className={`group flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-medium transition ${
                         active
                           ? v.alignment === "Demonic"
                             ? "border-cinnabar bg-cinnabar/15 text-cinnabar font-semibold"
@@ -316,11 +369,30 @@ export function CultivationLadder() {
                           : "border-line/12 bg-stage/50 text-ink-secondary hover:border-line/25 hover:text-ink"
                       }`}
                     >
-                      {lang === "zh"
-                        ? vZh?.name ?? v.zhName
-                        : v.name
-                            .replace(" Immortal Venerable", "")
-                            .replace(" Demon Venerable", "")}
+                      <CinnabarSealStamp
+                        char={
+                          lang === "zh"
+                            ? v.sealChar
+                            : v.name
+                                .split(" ")
+                                .slice(0, 2)
+                                .map((w) => w[0])
+                                .join("")
+                        }
+                        size="sm"
+                        className={
+                          v.alignment === "Righteous"
+                            ? "!border-jade/75 !bg-jade/10 !text-jade"
+                            : ""
+                        }
+                      />
+                      <span className="truncate">
+                        {lang === "zh"
+                          ? vZh?.name ?? v.zhName
+                          : v.name
+                              .replace(" Immortal Venerable", "")
+                              .replace(" Demon Venerable", "")}
+                      </span>
                     </button>
                   );
                 })}
@@ -338,28 +410,39 @@ export function CultivationLadder() {
                       transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
                       className="mt-4 rounded-xl border border-line/12 bg-stage/65 p-4"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="font-cinzel text-lg font-bold text-ink">
-                          {lang === "zh"
-                            ? vZh?.name ?? activeVenerable.zhName
-                            : activeVenerable.name}
+                      <div className="flex items-start gap-3.5">
+                        <div className="shrink-0 rounded-xl border border-line/12 bg-canvas/80 p-2">
+                          <VenerableSealSvg
+                            id={activeVenerable.id}
+                            color={activeVenerable.color}
+                            active
+                          />
                         </div>
-                        <span
-                          className={`rounded-full border px-3 py-0.5 text-xs font-semibold ${
-                            activeVenerable.alignment === "Demonic"
-                              ? "border-cinnabar/45 bg-cinnabar/12 text-cinnabar"
-                              : "border-jade/45 bg-jade/12 text-jade"
-                          }`}
-                        >
-                          {lang === "zh" && vZh
-                            ? `${vZh.alignment} · ${vZh.path}`
-                            : `${activeVenerable.alignment} · ${activeVenerable.path}`}
-                        </span>
-                      </div>
-                      <div className="mt-1 text-xs text-ink-muted">
-                        {lang === "zh" && vZh
-                          ? `${activeVenerable.name} · ${vZh.era}`
-                          : `${activeVenerable.zhName} · ${activeVenerable.era}`}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="font-cinzel text-lg font-bold text-ink">
+                              {lang === "zh"
+                                ? vZh?.name ?? activeVenerable.zhName
+                                : activeVenerable.name}
+                            </div>
+                            <span
+                              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                                activeVenerable.alignment === "Demonic"
+                                  ? "border-cinnabar/45 bg-cinnabar/12 text-cinnabar"
+                                  : "border-jade/45 bg-jade/12 text-jade"
+                              }`}
+                            >
+                              {lang === "zh" && vZh
+                                ? `${vZh.alignment} · ${vZh.path}`
+                                : `${activeVenerable.alignment} · ${activeVenerable.path}`}
+                            </span>
+                          </div>
+                          <div className="mt-0.5 text-xs text-ink-muted">
+                            {lang === "zh" && vZh
+                              ? `${activeVenerable.name} · ${vZh.era}`
+                              : activeVenerable.era}
+                          </div>
+                        </div>
                       </div>
                       <div className="mt-3">
                         <SpoilerGate
@@ -381,6 +464,198 @@ export function CultivationLadder() {
             </div>
           </div>
         </div>
+
+        {/* Lower Mechanics Strip: Aperture Aptitude, Tribulation Ledger, & 4 Conditions of Rank 9 */}
+        <Reveal className="surface-plate mt-10 rounded-2xl p-5 sm:mt-12 sm:p-7">
+          <div className="flex flex-col justify-between gap-3 border-b border-line/10 pb-4 sm:flex-row sm:items-center">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-cinnabar">
+                {t("Deep Mechanics · Aperture & Heaven's Toll", "底层机制 · 空窍资质、天劫与成尊铁槛")}
+              </span>
+              <h3 className="mt-1 font-cinzel text-xl font-bold text-ink">
+                {t("Why Talent Dictates Survival—and How Venerables Break Heaven", "资质决定起跑线，天劫与四条件锁死九转巅峰")}
+              </h3>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: "aperture", en: "Aperture Grades", zh: "空窍与资质" },
+                  { id: "tribulation", en: "Tribulation Ledger", zh: "天劫账本" },
+                  { id: "ascension", en: "4 Venerable Conditions", zh: "成尊四条件" },
+                ] as const
+              ).map((tab) => {
+                const active = subTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      playTick();
+                      setSubTab(tab.id);
+                    }}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                      active
+                        ? "border-cinnabar bg-cinnabar/15 text-cinnabar"
+                        : "border-line/12 bg-stage/60 text-ink-secondary hover:text-ink"
+                    }`}
+                  >
+                    {t(tab.en, tab.zh)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <AnimatePresence mode="wait">
+            {subTab === "aperture" && (
+              <m.div
+                key="aperture"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
+                className="mt-5 grid gap-4 md:grid-cols-5"
+              >
+                {APERTURE_GRADES.map((g) => (
+                  <div
+                    key={g.id}
+                    className="flex flex-col justify-between rounded-xl border border-line/12 bg-stage/60 p-4"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-cinzel text-sm font-bold text-ink">
+                          {lang === "zh" ? g.zhGrade : g.grade}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-xs font-medium" style={{ color: g.color }}>
+                        {lang === "zh" ? g.zhCapacityRange : g.capacityRange}
+                      </div>
+                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-line/10">
+                        <div
+                          className="h-full rounded-full"
+                          style={{ width: `${g.percent}%`, backgroundColor: g.color }}
+                        />
+                      </div>
+                      <p className="mt-2.5 text-xs leading-relaxed text-ink-secondary">
+                        {lang === "zh" ? g.zhNote : g.note}
+                      </p>
+                    </div>
+                    <div className="mt-3 border-t border-line/10 pt-2 text-[11px] font-semibold text-ink-muted">
+                      {lang === "zh" ? g.zhCeiling : g.ceiling}
+                    </div>
+                  </div>
+                ))}
+              </m.div>
+            )}
+
+            {subTab === "tribulation" && (
+              <m.div
+                key="tribulation"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
+                className="mt-5 overflow-x-auto"
+              >
+                <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-line/15 text-xs uppercase tracking-wider text-ink-muted">
+                      <th className="py-2.5 pr-4">{t("Rank & Essence", "境界与仙元")}</th>
+                      <th className="py-2.5 px-3">{t("Earthly Calamity", "地灾")}</th>
+                      <th className="py-2.5 px-3">{t("Heavenly Tribulation", "天劫")}</th>
+                      <th className="py-2.5 px-3">{t("Grand Tribulation", "浩劫")}</th>
+                      <th className="py-2.5 pl-3">{t("Myriad / Chaotic", "万劫 · 混沌大难")}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line/10">
+                    {TRIBULATION_LEDGER.map((row) => (
+                      <tr key={row.rank}>
+                        <td className="py-3 pr-4 font-semibold text-ink">
+                          {lang === "zh" ? row.zhRank : row.rank}
+                        </td>
+                        <td className="py-3 px-3 text-ink-secondary">
+                          {lang === "zh" ? row.zhEarthly : row.earthly}
+                        </td>
+                        <td className="py-3 px-3 text-ink-secondary">
+                          {lang === "zh" ? row.zhHeavenly : row.heavenly}
+                        </td>
+                        <td className="py-3 px-3 text-cinnabar font-medium">{row.grand}</td>
+                        <td className="py-3 pl-3 text-gold font-medium">{row.myriad}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="mt-3 text-xs text-ink-muted">
+                  {t(
+                    "Note: Time flows faster inside an Immortal Aperture. Every 300 aperture-years of Heavenly Tribulations advance one's survival threshold—fail once, and not even a name remains.",
+                    "注：仙窍内部时间流速远快于五域外界。每隔三百年三度天劫便是一道生死槛，撑不过去连名字都留不下。"
+                  )}
+                </p>
+              </m.div>
+            )}
+
+            {subTab === "ascension" && (
+              <m.div
+                key="ascension"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
+                className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+              >
+                {[
+                  {
+                    num: "01",
+                    en: "White Litchi Essence",
+                    zh: "八转白荔仙元底蕴",
+                    enDesc: "Immortal Aperture origin must produce Rank 8 White Litchi Immortal Essence.",
+                    zhDesc: "仙窍本源必须已能稳步产出八转白荔仙元，具备最顶级的真元池。",
+                  },
+                  {
+                    num: "02",
+                    en: "300,000+ Dao Marks",
+                    zh: "三十万条以上道痕",
+                    enDesc: "Main path must accumulate at least 300,000 Dao Marks through grueling tribulations.",
+                    zhDesc: "主修流派的同源道痕必须突破三十万条，足以引动天地共鸣。",
+                  },
+                  {
+                    num: "03",
+                    en: "Supreme Grandmaster",
+                    zh: "主修流派无上大宗师",
+                    enDesc: "Attainment must surpass all historical predecessors to innovate new Dao frontiers.",
+                    zhDesc: "流派境界必须登临“无上大宗师”，推陈出新、超越古往今来天地积累。",
+                  },
+                  {
+                    num: "04",
+                    en: "Break 3 Heaven Blockades",
+                    zh: "冲破天道三重封锁",
+                    enDesc: "Defy Tribulations, Lifespan limits, and Fate Gu's blockade—before Fate was shattered, Heaven chose who could become Venerable.",
+                    zhDesc: "冲破灾劫、寿命与宿命三重封锁。在宿命蛊未被方源毁掉前，天意只准天定之人成尊。",
+                  },
+                ].map((cond) => (
+                  <div
+                    key={cond.num}
+                    className="rounded-xl border border-cinnabar/25 bg-stage/60 p-4"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-bold text-cinnabar">
+                        {cond.num}
+                      </span>
+                      <Sparkles className="h-3.5 w-3.5 text-gold" />
+                    </div>
+                    <div className="mt-1.5 font-cinzel text-sm font-bold text-ink">
+                      {t(cond.en, cond.zh)}
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                      {t(cond.enDesc, cond.zhDesc)}
+                    </p>
+                  </div>
+                ))}
+              </m.div>
+            )}
+          </AnimatePresence>
+        </Reveal>
       </div>
     </section>
   );

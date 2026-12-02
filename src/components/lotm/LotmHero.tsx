@@ -329,9 +329,11 @@ export function LotmHero() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#E8C476]">
                     {t(activeStar.label, activeStar.zhLabel)}
                   </span>
-                  <span className="text-xs text-[#9AA2B5]">
-                    {t(activeStar.zhLabel, activeStar.label)}
-                  </span>
+                  {lang === "zh" && (
+                    <span className="text-xs text-[#9AA2B5]">
+                      {activeStar.label}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#E3DFD6]">
                   {t(activeStar.note, activeStar.zhNote)}
@@ -420,9 +422,11 @@ export function LotmHero() {
                     <span className="font-cinzel text-lg font-bold text-ink">
                       {lang === "zh" && zh ? zh.title : rule.title}
                     </span>
-                    <span className="text-xs font-medium text-gold">
-                      {lang === "zh" ? rule.title : rule.zhTitle}
-                    </span>
+                    {lang === "zh" && (
+                      <span className="text-xs font-medium text-gold">
+                        {rule.title}
+                      </span>
+                    )}
                   </div>
                   <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-secondary">
                     {lang === "zh" && zh ? zh.summary : rule.summary}

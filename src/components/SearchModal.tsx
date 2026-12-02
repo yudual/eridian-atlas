@@ -15,9 +15,11 @@ import {
 } from "@/data/lotm";
 import {
   FANG_YUAN_MOMENTS,
+  FANG_YUAN_POEMS,
   FANG_YUAN_TIMELINE,
   FIVE_REGIONS,
   GU_RANKS,
+  ICONIC_GU_WORMS,
   REN_ZU_PARABLES,
   RI_CULTURE_MEMES,
   VENERABLES,
@@ -293,6 +295,42 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       });
     }
 
+    for (const gu of ICONIC_GU_WORMS) {
+      items.push({
+        id: `ri-gu-${gu.id}`,
+        title: gu.name,
+        zhTitle: gu.zhName,
+        subtitle: `${gu.rank} · ${gu.path}`,
+        novel: "Reverend Insanity",
+        category: "Iconic Gu",
+        accentColor: gu.accent,
+        baseRoute: "/novels/reverend-insanity",
+        hash: "gu-system",
+        focusSection: "ri-gu",
+        focusId: gu.id,
+        keywords: `${gu.name} ${gu.zhName} ${gu.path} ${gu.zhPath} ${gu.ability} ${gu.zhAbility} 春秋蝉 定仙游 坚持蛊 宿命蛊 至尊仙胎`,
+        spoilerLevel: gu.spoilerLevel,
+      });
+    }
+
+    for (const poem of FANG_YUAN_POEMS) {
+      items.push({
+        id: `ri-poem-${poem.id}`,
+        title: poem.title,
+        zhTitle: poem.zhTitle,
+        subtitle: poem.chapterRef,
+        novel: "Reverend Insanity",
+        category: "Poem",
+        accentColor: "#C83E37",
+        baseRoute: "/novels/reverend-insanity",
+        hash: "fang-yuan",
+        focusSection: "ri-poem",
+        focusId: poem.id,
+        keywords: `${poem.title} ${poem.zhTitle} ${poem.lines.join(" ")} ${poem.zhLines.join(" ")} 诗词 定仙游 早岁已知世事艰 落魄谷 大爱仙尊`,
+        spoilerLevel: poem.spoilerLevel,
+      });
+    }
+
     for (const m of FANG_YUAN_MOMENTS) {
       items.push({
         id: `ri-moment-${m.id}`,
@@ -497,7 +535,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     const locked = !isRevealed(item.spoilerLevel);
     const primaryTitle =
       lang === "zh" && item.zhTitle ? item.zhTitle : item.title;
-    const secondaryTitle = lang === "zh" ? item.title : item.zhTitle;
+    const secondaryTitle = lang === "zh" ? item.title : undefined;
 
     return (
       <button

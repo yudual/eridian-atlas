@@ -977,7 +977,7 @@ export const CULTURE_ENTRIES: CultureEntry[] = [
   {
     id: "praise-the-fool",
     tag: "FANDOM PRAYER",
-    title: "Praise the Fool! (赞美愚者)",
+    title: "Praise the Fool!",
     zhTerm: "赞美愚者！",
     summary:
       "More than an in-universe prayer—it became the universal Chinese reader salute whenever Klein outsmarts an impossible enemy or protects ordinary people.",

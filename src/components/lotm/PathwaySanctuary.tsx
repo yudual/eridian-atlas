@@ -278,9 +278,11 @@ export function PathwaySanctuary() {
               <span className="font-cinzel text-base font-bold text-ink">
                 {lang === "zh" ? displayNameplate.zhName : displayNameplate.name}
               </span>
-              <span className="text-xs font-medium text-gold">
-                {lang === "zh" ? displayNameplate.name : displayNameplate.zhName}
-              </span>
+              {lang === "zh" && (
+                <span className="text-xs font-medium text-gold">
+                  {displayNameplate.name}
+                </span>
+              )}
               <span className="hidden text-sm text-ink-muted sm:inline">
                 ·{" "}
                 {lang === "zh"
@@ -416,7 +418,7 @@ export function PathwaySanctuary() {
                               : pathway.name}
                           </div>
                           <div className="truncate text-xs text-ink-muted">
-                            {lang === "zh" ? pathway.name : pathway.zhName}
+                            {lang === "zh" ? pathway.name : pathway.archetype}
                           </div>
                         </div>
                       </button>
@@ -569,7 +571,7 @@ export function PathwaySanctuary() {
                       <button
                         type="button"
                         onClick={() => handleSegmentClick(pathway.id, 9)}
-                        title={`${pathway.name} (${pathway.zhName})`}
+                        title={lang === "zh" ? `${pathway.zhName} (${pathway.name})` : pathway.name}
                         className={`mb-2 rounded-md border px-1.5 py-1 font-mono text-xs leading-none transition-all ${
                           isSelected
                             ? "border-[#E8C476] bg-[#141722] text-[#F6DDA0]"
@@ -696,7 +698,7 @@ export function PathwaySanctuary() {
                         : "border-line/12 bg-surface text-ink-secondary hover:border-line/30 hover:text-ink"
                     }`}
                   >
-                    {lang === "zh" ? p.zhName : `${p.name} (${p.zhName})`}
+                    {lang === "zh" ? p.zhName : p.name}
                   </button>
                 );
               })}
@@ -735,7 +737,7 @@ export function PathwaySanctuary() {
               <p className="mt-1 text-xs font-medium text-gold">
                 {lang === "zh"
                   ? `${selectedPathway.name} · 源质：${selectedSefirah.zhName}`
-                  : `${selectedPathway.zhName} · Sefirah: ${selectedSefirah.name}`}
+                  : `Sefirah: ${selectedSefirah.name}`}
               </p>
 
               <p className="mt-3.5 text-[15px] leading-relaxed text-ink-secondary">
@@ -796,10 +798,12 @@ export function PathwaySanctuary() {
                           </span>
                         </div>
                         <div className="mt-2 font-cormorant text-2xl font-bold text-ink">
-                          {lang === "zh" ? seqObj.zhName : seqObj.name}{" "}
-                          <span className="text-base font-normal text-ink-muted">
-                            ({lang === "zh" ? seqObj.name : seqObj.zhName})
-                          </span>
+                          {lang === "zh" ? seqObj.zhName : seqObj.name}
+                          {lang === "zh" && (
+                            <span className="ml-1.5 text-base font-normal text-ink-muted">
+                              ({seqObj.name})
+                            </span>
+                          )}
                         </div>
                         <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                           {lang === "zh" && zhPower ? zhPower : seqObj.power}

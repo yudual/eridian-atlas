@@ -78,7 +78,7 @@ export function CultureSection() {
                       {lang === "zh" && zh ? zh.tag : entry.tag}
                     </span>
                     <span className="text-xs font-medium text-ink-muted">
-                      {entry.zhTerm}
+                      {lang === "zh" ? entry.zhTerm : entry.sourceVol}
                     </span>
                   </div>
                   <h3 className="mt-2.5 font-cinzel text-xl font-bold text-ink">

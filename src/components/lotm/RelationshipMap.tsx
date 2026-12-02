@@ -220,7 +220,7 @@ export function RelationshipMap({
                 <div className="mt-1 text-xs font-medium text-gold">
                   {lang === "zh"
                     ? `${activeNode.name} · ${nodeZh?.role ?? activeNode.role}`
-                    : `${activeNode.zhName} · ${activeNode.role}`}
+                    : activeNode.role}
                 </div>
 
                 <div className="mt-4">

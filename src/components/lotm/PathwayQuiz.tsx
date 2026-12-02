@@ -257,10 +257,14 @@ export function PathwayQuiz() {
 
   const handleCopyShare = async () => {
     playTick();
+    const shareUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/novels/lord-of-the-mysteries#pathway-quiz`
+        : "https://yudual.net/novels/lord-of-the-mysteries#pathway-quiz";
     const text =
       lang === "zh"
-        ? `我在 MERIDIAN《诡秘之主》图鉴测出了本命非凡途径：【${resultZh?.name ?? resultPathway.zhName}途径】——序列 9「${resultSeq9.zhName}」（${resultZh?.archetype ?? resultPathway.archetype}）。`
-        : `My Beyonder Affinity in MERIDIAN’s Lord of the Mysteries Atlas: ${resultPathway.name} Pathway (${resultPathway.zhName}) — Sequence 9 ${resultSeq9.name}!`;
+        ? `我在 MERIDIAN《诡秘之主》图鉴测出了本命非凡途径：【${resultZh?.name ?? resultPathway.zhName}途径】——序列 9「${resultSeq9.zhName}」（${resultZh?.archetype ?? resultPathway.archetype}）。${shareUrl}`
+        : `My Beyonder Affinity in MERIDIAN's Lord of the Mysteries Atlas: ${resultPathway.name} Pathway — Sequence 9 ${resultSeq9.name}! ${shareUrl}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -397,7 +401,7 @@ export function PathwayQuiz() {
                           <div className="mt-1 font-cormorant text-2xl font-bold text-ink">
                             {lang === "zh"
                               ? resultSeq9.zhName
-                              : `${resultSeq9.name} (${resultSeq9.zhName})`}
+                              : resultSeq9.name}
                           </div>
                           <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                             {lang === "zh"

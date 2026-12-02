@@ -231,10 +231,12 @@ export function EpochStratigraphy() {
                           </span>
                         </div>
                         <div className="mt-0.5 truncate font-cinzel text-base font-semibold text-ink">
-                          {lang === "zh" && epZh ? epZh.name : epoch.name}{" "}
-                          <span className="text-xs font-normal text-ink-secondary">
-                            ({lang === "zh" ? epoch.name : epoch.zhName})
-                          </span>
+                          {lang === "zh" && epZh ? epZh.name : epoch.name}
+                          {lang === "zh" && (
+                            <span className="ml-1.5 text-xs font-normal text-ink-secondary">
+                              ({epoch.name})
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -263,9 +265,11 @@ export function EpochStratigraphy() {
                       ? LOTM_EPOCHS_ZH[activeEpoch.id]?.number ?? activeEpoch.number
                       : activeEpoch.number}
                   </span>
-                  <span className="text-xs font-medium text-ink-muted">
-                    {lang === "zh" ? activeEpoch.name : activeEpoch.zhName}
-                  </span>
+                  {lang === "zh" && (
+                    <span className="text-xs font-medium text-ink-muted">
+                      {activeEpoch.name}
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="mt-2 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
@@ -352,10 +356,12 @@ export function EpochStratigraphy() {
               <div className="mt-3.5 rounded-xl border border-line/12 bg-stage/65 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-cinzel text-base font-bold text-ink">
-                    {lang === "zh" ? activeDeity.zhName : activeDeity.name}{" "}
-                    <span className="text-xs font-normal text-gold">
-                      ({lang === "zh" ? activeDeity.name : activeDeity.zhName})
-                    </span>
+                    {lang === "zh" ? activeDeity.zhName : activeDeity.name}
+                    {lang === "zh" && (
+                      <span className="ml-1.5 text-xs font-normal text-gold">
+                        ({activeDeity.name})
+                      </span>
+                    )}
                   </span>
                   <span className="rounded-full border border-line/12 bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-muted">
                     {lang === "zh"
