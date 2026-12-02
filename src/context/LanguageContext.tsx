@@ -30,14 +30,6 @@ export function LanguageProvider({
       if (saved === "zh" || saved === "en") {
         setLangState(saved);
         document.documentElement.lang = saved === "zh" ? "zh-CN" : "en";
-        return;
-      }
-      if (
-        typeof navigator !== "undefined" &&
-        navigator.language?.toLowerCase().startsWith("zh")
-      ) {
-        setLangState("zh");
-        document.documentElement.lang = "zh-CN";
       }
     } catch {
       // Ignore storage errors
