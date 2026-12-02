@@ -22,7 +22,7 @@ export function RiHero() {
       {/* Ink-wash cinnabar radial aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-cinnabar/15 blur-3xl sm:h-96 sm:w-96"
+        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-cinnabar/[0.08] blur-3xl sm:h-96 sm:w-96"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">

@@ -131,7 +131,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-[#07080C]/88 backdrop-blur-2xl">
+      <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#090A0E]/92 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 px-3 sm:h-16 sm:gap-3 sm:px-6">
           {/* Control 1: Geometric BrandMark + MERIDIAN + Visual Exhibition Switcher */}
           <div className="relative flex min-w-0 items-center gap-1.5 sm:gap-3">
@@ -195,7 +195,7 @@ export function Navbar() {
           )}
 
           {/* Control 3, 4 & 5: Sound Toggle + Spotlight Search + Language Switcher */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <button
               type="button"
               onClick={toggleSound}
@@ -209,18 +209,16 @@ export function Navbar() {
                   ? t("Tactile Audio: On", "音效：开")
                   : t("Tactile Audio: Muted", "音效：关")
               }
-              className={`flex h-7 w-7 items-center justify-center rounded-full border transition sm:h-8 sm:w-8 ${
+              className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${
                 soundEnabled
-                  ? isRi
-                    ? "border-cinnabar/40 bg-cinnabar/10 text-red-200 hover:border-cinnabar"
-                    : "border-gold/35 bg-gold/10 text-gold-bright hover:border-gold"
-                  : "border-white/10 bg-white/[0.02] text-[#6E7387] hover:border-white/25 hover:text-[#B8B4AA]"
+                  ? "text-[#E9E4D8] hover:bg-white/[0.06]"
+                  : "text-[#6E7387] hover:bg-white/[0.05] hover:text-[#B8B4AA]"
               }`}
             >
               {soundEnabled ? (
-                <Volume2 className="h-3.5 w-3.5" />
+                <Volume2 className="h-4 w-4" />
               ) : (
-                <VolumeX className="h-3.5 w-3.5" />
+                <VolumeX className="h-4 w-4" />
               )}
             </button>
 
@@ -231,10 +229,10 @@ export function Navbar() {
                 setSearchOpen(true);
               }}
               aria-label={t("Search archive", "全站搜索")}
-              className="flex h-7 w-7 items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] text-xs text-[#C8C4BA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-gold/40 hover:text-white sm:h-auto sm:w-auto sm:px-2.5 sm:py-1.5"
+              className="flex h-8 w-8 items-center justify-center gap-1.5 rounded-lg text-xs text-[#9A9EA9] transition hover:bg-white/[0.06] hover:text-[#F4F1EA] sm:w-auto sm:border sm:border-white/10 sm:bg-white/[0.02] sm:px-2.5 sm:py-1.5"
             >
-              <Search className="h-3.5 w-3.5" />
-              <span className="hidden rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9px] text-[#8E93A4] md:inline">
+              <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+              <span className="hidden font-mono text-[10px] text-[#7E8394] md:inline">
                 ⌘K
               </span>
             </button>
@@ -247,18 +245,14 @@ export function Navbar() {
               }}
               aria-label={t("Switch to Chinese", "切换为英文")}
               title={t("Switch language: EN / 中文", "切换语言：中文 / EN")}
-              className={`flex items-center gap-1 rounded-full border px-2 py-1 font-mono text-[10px] tracking-wide transition sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-wider ${
-                isRi
-                  ? "border-cinnabar/45 bg-cinnabar/12 text-red-100 hover:border-cinnabar"
-                  : "border-gold/40 bg-gold/10 text-gold-bright hover:border-gold"
-              }`}
+              className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] tracking-wide text-[#B8B4AA] transition hover:border-white/25 hover:text-white sm:px-2.5 sm:py-1.5 sm:text-[11px]"
             >
               <Languages className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-              <span className={lang === "zh" ? "font-bold text-white" : "opacity-60"}>
+              <span className={lang === "zh" ? "font-bold text-white" : "opacity-55"}>
                 中
               </span>
-              <span className="opacity-35">/</span>
-              <span className={lang === "en" ? "font-bold text-white" : "opacity-60"}>
+              <span className="opacity-30">/</span>
+              <span className={lang === "en" ? "font-bold text-white" : "opacity-55"}>
                 EN
               </span>
             </button>
@@ -302,10 +296,6 @@ export function Navbar() {
             />
           </div>
         )}
-
-        <div
-          className={isRi ? "hairline-divider-cinnabar" : "hairline-divider"}
-        />
       </header>
 
       <SearchModal

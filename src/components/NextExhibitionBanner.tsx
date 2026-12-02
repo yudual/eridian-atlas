@@ -71,8 +71,8 @@ export function NextExhibitionBanner({ target }: NextExhibitionBannerProps) {
           <div
             className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-widest transition sm:w-auto ${
               isTargetRi
-                ? "btn-luxury-cinnabar text-red-100"
-                : "btn-luxury-gold text-gold-bright"
+                ? "btn-luxury-cinnabar text-[#FAF5F0]"
+                : "btn-luxury-gold text-[#090A0E]"
             }`}
           >
             <span>{t("Enter Exhibit", "进入展厅")}</span>

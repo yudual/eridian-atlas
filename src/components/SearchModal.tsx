@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUpRight, Compass, Lock, Search, X } from "lucide-react";
+import { ArrowUpRight, Lock, Search, X } from "lucide-react";
 import {
   CULTURE_ENTRIES,
   EPOCHS,
@@ -26,22 +26,13 @@ import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { dispatchFocus } from "@/lib/focusBus";
 
-type FilterCat =
-  | "All"
-  | "Pathways & Seq"
-  | "Characters"
-  | "World & Lore"
-  | "Gu & Venerables";
-
 interface SearchEntry {
   id: string;
   title: string;
   zhTitle?: string;
   subtitle: string;
-  detail: string;
   novel: "Lord of the Mysteries" | "Reverend Insanity";
   category: string;
-  filterGroup: Exclude<FilterCat, "All">;
   accentColor: string;
   baseRoute: string;
   hash: string;
@@ -58,13 +49,23 @@ interface SearchModalProps {
   theme: "gold" | "cinnabar";
 }
 
-const FILTER_TABS: { id: FilterCat; zh: string }[] = [
-  { id: "All", zh: "全部" },
-  { id: "Pathways & Seq", zh: "途径与序列" },
-  { id: "Characters", zh: "角色" },
-  { id: "World & Lore", zh: "世界观与文化" },
-  { id: "Gu & Venerables", zh: "蛊界与尊者" },
+const QUICK_CHIPS = [
+  { query: "Fool", en: "Fool", zh: "愚者" },
+  { query: "Amon", en: "Amon", zh: "阿蒙" },
+  { query: "Sefirah", en: "Sefirot", zh: "源质" },
+  { query: "Fang Yuan", en: "Fang Yuan", zh: "方源" },
+  { query: "Rank 9", en: "Rank 9", zh: "九转" },
+  { query: "Region", en: "Five Regions", zh: "五域" },
 ];
+
+const CURATED_IDS = new Set([
+  "lotm-pathway-fool",
+  "lotm-sefirah-sefirah-castle",
+  "lotm-rel-amon",
+  "lotm-tarot-fool-seat",
+  "ri-moment-cicada",
+  "ri-region-central",
+]);
 
 function HighlightMatch({ text, query }: { text: string; query: string }) {
   const q = query.trim();
@@ -78,7 +79,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
         part.toLowerCase() === q.toLowerCase() ? (
           <mark
             key={i}
-            className="rounded-[3px] bg-gold/20 px-0.5 text-gold-bright"
+            className="rounded-[2px] bg-gold/20 px-0.5 text-gold-bright"
           >
             {part}
           </mark>
@@ -90,7 +91,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
   );
 }
 
-export function SearchModal({ open, onClose, theme }: SearchModalProps) {
+export function SearchModal({ open, onClose }: SearchModalProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { isRevealed } = useSpoiler();
@@ -99,7 +100,6 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [query, setQuery] = useState("");
-  const [filterCat, setFilterCat] = useState<FilterCat>("All");
   const [selectedIdx, setSelectedIdx] = useState(0);
 
   const index = useMemo<SearchEntry[]>(() => {
@@ -110,17 +110,15 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         id: `lotm-pathway-${p.id}`,
         title: `${p.name} Pathway`,
         zhTitle: p.zhName,
-        subtitle: `${p.archetype} — ${p.shortRole}`,
-        detail: `Belongs to the ${p.sefirahId.replace(/-/g, " ")} group. Climbs from Sequence 9 (${p.sequences[0].name}) to Sequence 0 (${p.sequences[9].name}).`,
+        subtitle: `${p.archetype} · ${p.shortRole}`,
         novel: "Lord of the Mysteries",
         category: "Pathway",
-        filterGroup: "Pathways & Seq",
         accentColor: p.color,
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "pathways",
         focusSection: "pathway",
         focusId: p.id,
-        keywords: `${p.name} ${p.zhName} ${p.archetype} ${p.shortRole} ${p.sefirahId} lotm xuanhuan`,
+        keywords: `${p.name} ${p.zhName} ${p.archetype} ${p.shortRole} ${p.sefirahId} lotm`,
         spoilerLevel: "safe",
       });
 
@@ -128,19 +126,17 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         items.push({
           id: `lotm-seq-${p.id}-${s.seq}`,
           title: `Seq ${s.seq}: ${s.name}`,
-          zhTitle: s.zhName,
-          subtitle: `${p.name} Pathway · ${s.tier} Tier`,
-          detail: `${s.power} Notable Beyonder: ${s.notableCharacter}.`,
+          zhTitle: `序列 ${s.seq} · ${s.zhName}`,
+          subtitle: `${p.name} · ${s.tier}`,
           novel: "Lord of the Mysteries",
           category: `Seq ${s.seq}`,
-          filterGroup: "Pathways & Seq",
           accentColor: p.color,
           baseRoute: "/novels/lord-of-the-mysteries",
           hash: "pathways",
           focusSection: "pathway",
           focusId: p.id,
           focusSub: String(s.seq),
-          keywords: `sequence ${s.seq} seq ${s.seq} ${s.name} ${s.zhName} ${p.name} ${s.tier} ${s.power} ${s.notableCharacter}`,
+          keywords: `sequence ${s.seq} seq ${s.seq} ${s.name} ${s.zhName} ${p.name} ${p.zhName} ${s.power} ${s.notableCharacter}`,
           spoilerLevel: s.characterSpoiler,
         });
       }
@@ -152,16 +148,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: s.name,
         zhTitle: s.zhName,
         subtitle: `${s.domain} · ${s.pillarStatus}`,
-        detail: `${s.description} Above the Sequence: ${s.greatOldOne}.`,
         novel: "Lord of the Mysteries",
         category: "Sefirah",
-        filterGroup: "World & Lore",
         accentColor: s.color,
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "sefirot",
         focusSection: "sefirah",
         focusId: s.id,
-        keywords: `${s.name} ${s.zhName} ${s.domain} ${s.greatOldOne} ${s.pillarStatus} ${s.description}`,
+        keywords: `${s.name} ${s.zhName} ${s.domain} ${s.greatOldOne} sefirah sefirot 源质`,
         spoilerLevel: s.spoilerLevel,
       });
     }
@@ -172,16 +166,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: `${e.number}: ${e.name}`,
         zhTitle: e.zhName,
         subtitle: e.keyEvent,
-        detail: e.buriedTruth,
         novel: "Lord of the Mysteries",
         category: "Epoch",
-        filterGroup: "World & Lore",
-        accentColor: "#E8C476",
+        accentColor: "#DFC180",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "epochs",
         focusSection: "epoch",
         focusId: e.id,
-        keywords: `${e.number} ${e.name} ${e.zhName} ${e.keyEvent} ${e.officialScripture} ${e.buriedTruth}`,
+        keywords: `${e.number} ${e.name} ${e.zhName} ${e.keyEvent} 纪元`,
         spoilerLevel: e.spoilerLevel,
       });
     }
@@ -191,38 +183,34 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         id: `lotm-deity-${d.name}`,
         title: d.name,
         zhTitle: d.zhName,
-        subtitle: `Orthodox Deity · ${d.pathway} Pathway`,
-        detail: d.note,
+        subtitle: `${d.pathway} Pathway`,
         novel: "Lord of the Mysteries",
         category: "Deity",
-        filterGroup: "World & Lore",
-        accentColor: d.betrayedASG ? "#E8C476" : "#9DE2EE",
+        accentColor: d.betrayedASG ? "#DFC180" : "#9DE2EE",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "epochs",
         focusSection: "deity",
         focusId: d.name,
-        keywords: `${d.name} ${d.zhName} ${d.pathway} ${d.note} orthodox god`,
+        keywords: `${d.name} ${d.zhName} ${d.pathway} ${d.note} 神`,
         spoilerLevel: d.betrayedASG ? "full" : "safe",
       });
     }
 
-    for (const t of TAROT_CLUB) {
+    for (const tItem of TAROT_CLUB) {
       items.push({
-        id: `lotm-tarot-${t.id}`,
-        title: `${t.codename} — Tarot Club`,
-        zhTitle: t.zhCodename,
-        subtitle: `${t.pathway} · ${t.faction}`,
-        detail: `${t.hiddenIdentity} (${t.cnNickname})`,
+        id: `lotm-tarot-${tItem.id}`,
+        title: `${tItem.codename} — Tarot Club`,
+        zhTitle: `${tItem.zhCodename} · 塔罗会`,
+        subtitle: `${tItem.pathway} · ${tItem.faction}`,
         novel: "Lord of the Mysteries",
-        category: "Tarot Seat",
-        filterGroup: "Characters",
-        accentColor: "#E8C476",
+        category: "Tarot",
+        accentColor: "#DFC180",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "tarot-club",
         focusSection: "tarot",
-        focusId: t.id,
-        keywords: `${t.codename} ${t.zhCodename} ${t.pathway} ${t.hiddenIdentity} ${t.cnNickname} ${t.publicPersona}`,
-        spoilerLevel: t.identitySpoiler,
+        focusId: tItem.id,
+        keywords: `${tItem.codename} ${tItem.zhCodename} ${tItem.pathway} ${tItem.hiddenIdentity} ${tItem.cnNickname} 塔罗会`,
+        spoilerLevel: tItem.identitySpoiler,
       });
     }
 
@@ -232,16 +220,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: `${r.name} (${r.relationLabel})`,
         zhTitle: r.zhName,
         subtitle: `${r.role} · ${r.pathway}`,
-        detail: r.summary,
         novel: "Lord of the Mysteries",
-        category: "Constellation",
-        filterGroup: "Characters",
+        category: "Character",
         accentColor:
           r.relationToKlein === "nemesis"
             ? "#E85D5D"
             : r.relationToKlein === "complex"
             ? "#B79AEF"
-            : "#E8C476",
+            : "#DFC180",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "tarot-club",
         focusSection: "relationship",
@@ -257,16 +243,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: c.title,
         zhTitle: c.zhTerm,
         subtitle: `${c.tag} · ${c.sourceVol}`,
-        detail: `${c.summary} ${c.insight}`,
         novel: "Lord of the Mysteries",
-        category: "Fandom",
-        filterGroup: "World & Lore",
-        accentColor: "#E8C476",
+        category: "Culture",
+        accentColor: "#DFC180",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "culture",
         focusSection: "lotm-culture",
         focusId: c.id,
-        keywords: `${c.title} ${c.zhTerm} ${c.tag} ${c.summary} ${c.insight} lotm meme`,
+        keywords: `${c.title} ${c.zhTerm} ${c.tag} ${c.summary}`,
         spoilerLevel: "safe",
       });
     }
@@ -276,17 +260,15 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         id: `ri-rank-${r.rank}`,
         title: `Rank ${r.rank} · ${r.title}`,
         zhTitle: r.zhTitle,
-        subtitle: `${r.realm} Tier · ${r.capacity}`,
-        detail: r.description,
+        subtitle: `${r.realm} · ${r.capacity}`,
         novel: "Reverend Insanity",
         category: `Rank ${r.rank}`,
-        filterGroup: "Gu & Venerables",
         accentColor: r.essenceHex,
         baseRoute: "/novels/reverend-insanity",
         hash: "nine-ranks",
         focusSection: "ri-rank",
         focusId: String(r.rank),
-        keywords: `rank ${r.rank} ${r.title} ${r.zhTitle} ${r.essenceColor} ${r.capacity} ${r.description} xianxia cultivation`,
+        keywords: `rank ${r.rank} ${r.rank}转 ${r.title} ${r.zhTitle} ${r.essenceColor} ${r.capacity} 境界`,
         spoilerLevel: "safe",
       });
     }
@@ -297,16 +279,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: v.name,
         zhTitle: v.zhName,
         subtitle: `${v.alignment} · ${v.path}`,
-        detail: `${v.era} — ${v.signature}`,
         novel: "Reverend Insanity",
         category: "Venerable",
-        filterGroup: "Gu & Venerables",
-        accentColor: v.alignment === "Demonic" ? "#C83E37" : "#5BA890",
+        accentColor: v.alignment === "Demonic" ? "#C84B43" : "#5BA890",
         baseRoute: "/novels/reverend-insanity",
         hash: "nine-ranks",
         focusSection: "ri-venerable",
         focusId: v.name,
-        keywords: `${v.name} ${v.zhName} ${v.path} ${v.era} ${v.alignment} ${v.signature}`,
+        keywords: `${v.name} ${v.zhName} ${v.path} ${v.era} ${v.alignment} 尊者`,
         spoilerLevel: "mid",
       });
     }
@@ -317,16 +297,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: m.title,
         zhTitle: m.zhTitle,
         subtitle: m.guName,
-        detail: m.summary,
         novel: "Reverend Insanity",
         category: "Fang Yuan",
-        filterGroup: "Characters",
-        accentColor: "#C83E37",
+        accentColor: "#C84B43",
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
         focusSection: "ri-moment",
         focusId: m.id,
-        keywords: `${m.title} ${m.zhTitle} ${m.guName} ${m.summary} fang yuan`,
+        keywords: `${m.title} ${m.zhTitle} ${m.guName} ${m.summary} fang yuan 方源`,
         spoilerLevel: m.id === "perseverance" ? "mid" : "safe",
       });
     }
@@ -337,16 +315,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: tl.title,
         zhTitle: tl.zhTitle,
         subtitle: `${tl.era} · ${tl.rank}`,
-        detail: tl.summary,
         novel: "Reverend Insanity",
         category: "Timeline",
-        filterGroup: "Characters",
-        accentColor: "#C83E37",
+        accentColor: "#C84B43",
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
         focusSection: "ri-timeline",
         focusId: tl.id,
-        keywords: `${tl.title} ${tl.zhTitle} ${tl.era} ${tl.rank} ${tl.summary}`,
+        keywords: `${tl.title} ${tl.zhTitle} ${tl.era} ${tl.rank} fang yuan 方源`,
         spoilerLevel: tl.spoilerLevel,
       });
     }
@@ -357,16 +333,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: reg.name,
         zhTitle: reg.zhName,
         subtitle: `${reg.terrain} · ${reg.rulingPower}`,
-        detail: reg.fangYuanArc,
         novel: "Reverend Insanity",
-        category: "Gu World",
-        filterGroup: "Gu & Venerables",
+        category: "Region",
         accentColor: reg.color,
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
         focusSection: "ri-region",
         focusId: reg.id,
-        keywords: `${reg.name} ${reg.zhName} ${reg.terrain} ${reg.rulingPower} ${reg.fangYuanArc}`,
+        keywords: `${reg.name} ${reg.zhName} ${reg.terrain} ${reg.rulingPower} 五域 region`,
         spoilerLevel: reg.spoilerLevel,
       });
     }
@@ -376,17 +350,15 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         id: `ri-parable-${p.id}`,
         title: p.title,
         zhTitle: p.zhTitle,
-        subtitle: `Legends of Ren Zu · ${p.guFeatured}`,
-        detail: `${p.parable} Meaning: ${p.meaning}`,
+        subtitle: p.guFeatured,
         novel: "Reverend Insanity",
         category: "Ren Zu",
-        filterGroup: "World & Lore",
         accentColor: "#5BA890",
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
         focusSection: "ri-parable",
         focusId: p.id,
-        keywords: `${p.title} ${p.zhTitle} ${p.guFeatured} ${p.parable} ${p.meaning}`,
+        keywords: `${p.title} ${p.zhTitle} ${p.guFeatured} 人祖传`,
         spoilerLevel: "safe",
       });
     }
@@ -397,16 +369,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         title: rm.title,
         zhTitle: rm.zhTerm,
         subtitle: rm.tag,
-        detail: `${rm.teaser} ${rm.deepDive}`,
         novel: "Reverend Insanity",
-        category: "Fandom",
-        filterGroup: "World & Lore",
-        accentColor: "#C83E37",
+        category: "Culture",
+        accentColor: "#C84B43",
         baseRoute: "/novels/reverend-insanity",
         hash: "culture",
         focusSection: "ri-culture",
         focusId: rm.id,
-        keywords: `${rm.title} ${rm.zhTerm} ${rm.tag} ${rm.teaser} ${rm.deepDive} ri meme`,
+        keywords: `${rm.title} ${rm.zhTerm} ${rm.tag}`,
         spoilerLevel: "safe",
       });
     }
@@ -416,30 +386,10 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const byCategory =
-      filterCat === "All"
-        ? index
-        : index.filter((item) => item.filterGroup === filterCat);
-
     if (!q) {
-      if (filterCat === "All") {
-        return byCategory.filter((item) =>
-          [
-            "lotm-pathway-fool",
-            "lotm-sefirah-sefirah-castle",
-            "lotm-rel-amon",
-            "lotm-tarot-fool-seat",
-            "ri-ven-Red Lotus Demon Venerable",
-            "ri-moment-cicada",
-            "ri-region-central",
-            "lotm-culture-monocle-ptsd",
-          ].includes(item.id)
-        );
-      }
-      return byCategory.slice(0, 10);
+      return index.filter((item) => CURATED_IDS.has(item.id));
     }
-
-    return byCategory
+    return index
       .filter(
         (item) =>
           item.title.toLowerCase().includes(q) ||
@@ -448,21 +398,20 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
           item.novel.toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q)
       )
-      .slice(0, 24);
-  }, [index, query, filterCat]);
+      .slice(0, 20);
+  }, [index, query]);
 
   const groupedResults = useMemo(() => {
     const lotm = results.filter((r) => r.novel === "Lord of the Mysteries");
     const ri = results.filter((r) => r.novel === "Reverend Insanity");
-    const flat: SearchEntry[] = [...lotm, ...ri];
-    return { lotm, ri, flat };
+    return { lotm, ri, flat: [...lotm, ...ri] };
   }, [results]);
 
   const activeItem = groupedResults.flat[selectedIdx] ?? groupedResults.flat[0];
 
   useEffect(() => {
     setSelectedIdx(0);
-  }, [query, filterCat, open]);
+  }, [query, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -522,30 +471,26 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     const list = groupedResults.flat;
-    if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown" && list.length > 0) {
       e.preventDefault();
-      if (list.length > 0) {
-        playTick();
-        setSelectedIdx((i) => (i + 1) % list.length);
-      }
-    } else if (e.key === "ArrowUp") {
+      playTick();
+      setSelectedIdx((i) => (i + 1) % list.length);
+    } else if (e.key === "ArrowUp" && list.length > 0) {
       e.preventDefault();
-      if (list.length > 0) {
-        playTick();
-        setSelectedIdx((i) => (i - 1 + list.length) % list.length);
-      }
+      playTick();
+      setSelectedIdx((i) => (i - 1 + list.length) % list.length);
     } else if (e.key === "Enter" && activeItem) {
       e.preventDefault();
       navigateToEntry(activeItem);
     }
   };
 
-  const isRi = theme === "cinnabar";
-  const activeLocked = activeItem ? !isRevealed(activeItem.spoilerLevel) : false;
-
-  const renderResultRow = (item: SearchEntry, flatIndex: number) => {
+  const renderRow = (item: SearchEntry, flatIndex: number) => {
     const active = flatIndex === selectedIdx;
     const locked = !isRevealed(item.spoilerLevel);
+    const primaryTitle =
+      lang === "zh" && item.zhTitle ? item.zhTitle : item.title;
+    const secondaryTitle = lang === "zh" ? item.title : item.zhTitle;
 
     return (
       <button
@@ -553,42 +498,24 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         type="button"
         onMouseEnter={() => setSelectedIdx(flatIndex)}
         onClick={() => navigateToEntry(item)}
-        className={`group relative flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-3 text-left transition-all duration-150 sm:gap-3 sm:px-3.5 sm:py-2.5 ${
-          active ? "bg-white/[0.065]" : "hover:bg-white/[0.03]"
+        className={`group flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+          active ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
         }`}
       >
-        {/* Subtle luminous vertical bar on selected row */}
-        {active && (
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="absolute inset-y-2 left-0 w-[2.5px] rounded-full"
+            className="h-1.5 w-1.5 shrink-0 rounded-full"
             style={{ backgroundColor: item.accentColor }}
           />
-        )}
-
-        <div className="flex min-w-0 flex-1 items-center gap-3 pl-1">
-          {/* Canonical color orb */}
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-full transition-transform duration-150"
-            style={{
-              backgroundColor: item.accentColor,
-              boxShadow: active ? `0 0 10px ${item.accentColor}` : "none",
-              transform: active ? "scale(1.2)" : "scale(1)",
-            }}
-          />
-
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
               <span className="truncate text-[13.5px] font-medium text-[#F4F1EA]">
-                <HighlightMatch
-                  text={lang === "zh" && item.zhTitle ? item.zhTitle : item.title}
-                  query={query}
-                />
+                <HighlightMatch text={primaryTitle} query={query} />
               </span>
-              {(lang === "zh" ? item.title : item.zhTitle) && (
+              {secondaryTitle && (
                 <span className="hidden truncate font-mono text-[10px] text-[#787E92] sm:inline">
-                  {lang === "zh" ? item.title : item.zhTitle}
+                  {secondaryTitle}
                 </span>
               )}
             </div>
@@ -596,7 +523,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
               {locked ? (
                 <>
                   <Lock className="h-2.5 w-2.5 shrink-0 text-gold/75" />
-                  <span>{t("Protected by Spoiler Shield", "防剧透已遮罩")}</span>
+                  <span>{t("Spoiler shielded", "防剧透已遮罩")}</span>
                 </>
               ) : (
                 <HighlightMatch text={item.subtitle} query={query} />
@@ -606,16 +533,10 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#72778C]">
+          <span className="font-mono text-[10px] text-[#72778C]">
             {item.category}
           </span>
-          <ArrowUpRight
-            className={`h-3.5 w-3.5 transition ${
-              active
-                ? "translate-x-0.5 -translate-y-0.5 text-[#F4F1EA]"
-                : "text-[#4D5263] group-hover:text-[#9AA0B4]"
-            }`}
-          />
+          <ArrowUpRight className="h-3.5 w-3.5 text-[#5D6275] transition group-hover:text-[#F4F1EA]" />
         </div>
       </button>
     );
@@ -625,32 +546,17 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Search MERIDIAN Atlas"
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/80 px-2.5 pt-3 pb-3 backdrop-blur-xl sm:px-4 sm:pt-20"
+      aria-label={t("Search MERIDIAN Atlas", "搜索图鉴")}
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/75 px-3 pt-4 pb-4 backdrop-blur-sm sm:px-4 sm:pt-20"
       onClick={onClose}
     >
       <div
-        className="animate-menu-reveal relative flex max-h-[86dvh] w-full max-w-[880px] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0A0C12]/95 shadow-[0_40px_120px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-3xl sm:max-h-[80vh] sm:rounded-[22px]"
+        className="animate-menu-reveal flex max-h-[82dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0D0F14] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Whisper-soft top theme glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-24 opacity-40"
-          style={{
-            background: isRi
-              ? "radial-gradient(60% 100% at 50% 0%, rgba(200,62,55,0.28), transparent)"
-              : "radial-gradient(60% 100% at 50% 0%, rgba(232,196,118,0.22), transparent)",
-          }}
-        />
-
-        {/* Airy Spotlight Search Header */}
-        <div className="relative z-10 flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.08] px-4 sm:h-16 sm:gap-3.5 sm:px-6">
-          <Search
-            className={`h-[18px] w-[18px] shrink-0 ${
-              isRi ? "text-cinnabar" : "text-gold"
-            }`}
-          />
+        {/* Clean Search Input Header */}
+        <div className="flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.08] px-4">
+          <Search className="h-4 w-4 shrink-0 text-[#8E93A4]" />
           <input
             ref={inputRef}
             type="text"
@@ -658,17 +564,17 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
             placeholder={t(
-              "Search pathways, characters, Gu...",
-              "搜索途径、序列、人物、源质、蛊界境界..."
+              "Search pathways, characters, Gu ranks...",
+              "搜索途径、角色、源质、境界..."
             )}
-            className="w-full bg-transparent text-base text-[#F7F3EA] placeholder:text-[#6B7085]"
+            className="w-full bg-transparent text-base text-[#F4F1EA] placeholder:text-[#666B7D] sm:text-sm"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              aria-label="Clear query"
-              className="rounded-full p-1.5 text-[#7D8296] transition hover:bg-white/[0.06] hover:text-white"
+              aria-label={t("Clear query", "清空")}
+              className="rounded-lg p-1 text-[#7D8296] hover:bg-white/[0.06] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -676,226 +582,82 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
-            className="shrink-0 rounded-md border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] tracking-widest text-[#9AA0B4] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition hover:border-white/30 hover:text-white"
+            aria-label={t("Close search", "关闭搜索")}
+            className="shrink-0 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-[#8E93A4] hover:text-white"
           >
-            <span className="sm:hidden">{t("CLOSE", "关闭")}</span>
-            <span className="hidden sm:inline">ESC</span>
+            {t("ESC", "关闭")}
           </button>
         </div>
 
-        {/* Clean Underline Segmented Tabs (No Pill Clutter) */}
-        <div className="no-scrollbar relative z-10 flex h-11 shrink-0 items-center gap-4 overflow-x-auto border-b border-white/[0.08] px-4 sm:gap-5 sm:px-6">
-          {FILTER_TABS.map((cat) => {
-            const active = filterCat === cat.id;
-            return (
+        {/* Quick Chips when Query Empty */}
+        {!query.trim() && (
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-white/[0.06] px-4 py-2.5">
+            {QUICK_CHIPS.map((chip) => (
               <button
-                key={cat.id}
+                key={chip.query}
                 type="button"
                 onClick={() => {
                   playTick();
-                  setFilterCat(cat.id);
+                  setQuery(lang === "zh" ? chip.zh : chip.query);
                 }}
-                className={`relative flex h-full shrink-0 items-center font-mono text-[11px] tracking-wider transition ${
-                  active
-                    ? isRi
-                      ? "text-red-200"
-                      : "text-gold-bright"
-                    : "text-[#7A7F94] hover:text-[#D5D1C8]"
-                }`}
+                className="rounded-md border border-white/[0.08] bg-white/[0.02] px-2 py-1 font-mono text-[10px] text-[#9A9EA9] transition hover:border-white/20 hover:text-white"
               >
-                <span>{t(cat.id, cat.zh)}</span>
-                {active && (
-                  <span
-                    className={`absolute inset-x-0 bottom-0 h-[2px] rounded-full ${
-                      isRi ? "bg-cinnabar" : "bg-gold"
-                    }`}
-                  />
-                )}
+                {t(chip.en, chip.zh)}
               </button>
-            );
-          })}
+            ))}
+          </div>
+        )}
+
+        {/* Single-Column Scrollable Results */}
+        <div className="min-h-0 flex-1 overflow-y-auto p-2.5">
+          {groupedResults.flat.length === 0 ? (
+            <div className="px-4 py-12 text-center text-xs text-[#8E93A4]">
+              {t(
+                `No entries match “${query}”.`,
+                `未找到与“${query}”匹配的词条。`
+              )}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {groupedResults.lotm.length > 0 && (
+                <div>
+                  <div className="mb-1 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7E8394]">
+                    {t("Lord of the Mysteries", "诡秘之主")}
+                  </div>
+                  <div className="space-y-0.5">
+                    {groupedResults.lotm.map((item, i) => renderRow(item, i))}
+                  </div>
+                </div>
+              )}
+
+              {groupedResults.ri.length > 0 && (
+                <div>
+                  <div className="mb-1 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7E8394]">
+                    {t("Reverend Insanity", "蛊真人")}
+                  </div>
+                  <div className="space-y-0.5">
+                    {groupedResults.ri.map((item, i) =>
+                      renderRow(item, groupedResults.lotm.length + i)
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* Sculptural Two-Column Spotlight Body */}
-        <div className="relative z-10 grid min-h-0 flex-1 overflow-hidden md:grid-cols-12">
-          {/* Left Column: Calm Grouped Results */}
-          <div className="h-full overflow-y-auto border-b border-white/[0.08] p-2.5 sm:p-3 md:col-span-7 md:max-h-[56vh] md:border-b-0 md:border-r">
-            {groupedResults.flat.length === 0 ? (
-              <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
-                <Compass className="h-7 w-7 text-[#555A6E]" />
-                <p className="mt-3 text-xs text-[#8E93A4]">
-                  {t(
-                    `No entries match “${query}” in ${filterCat}.`,
-                    `未找到与“${query}”匹配的词条。`
-                  )}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery("");
-                    setFilterCat("All");
-                  }}
-                  className="mt-3 font-mono text-[11px] text-gold hover:underline"
-                >
-                  {t("Reset filter", "重置筛选")}
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-5">
-                {!query.trim() && filterCat === "All" && (
-                  <div className="px-3 pt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6E7387]">
-                    {t("Curated Highlights", "精选推荐词条")}
-                  </div>
-                )}
-
-                {groupedResults.lotm.length > 0 && (
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-gold/75">
-                      <span>{t("Lord of the Mysteries · #LOTM", "诡秘之主 · #LOTM")}</span>
-                      <span className="text-[#6E7387]">
-                        {groupedResults.lotm.length}
-                      </span>
-                    </div>
-                    <div className="space-y-0.5">
-                      {groupedResults.lotm.map((item, i) =>
-                        renderResultRow(item, i)
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {groupedResults.ri.length > 0 && (
-                  <div>
-                    <div className="mb-1.5 flex items-center justify-between px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-cinnabar">
-                      <span>{t("Reverend Insanity · #RI", "蛊真人 · #RI")}</span>
-                      <span className="text-[#6E7387]">
-                        {groupedResults.ri.length}
-                      </span>
-                    </div>
-                    <div className="space-y-0.5">
-                      {groupedResults.ri.map((item, i) =>
-                        renderResultRow(item, groupedResults.lotm.length + i)
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Right Column: Live Color-Reactive Museum Preview Plaque */}
-          <div className="relative hidden flex-col justify-between overflow-hidden bg-[#07080D]/75 p-6 md:col-span-5 md:flex">
-            {activeItem ? (
-              <>
-                {/* Ambient glow dynamically matching the highlighted item's color */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full blur-3xl transition-colors duration-300"
-                  style={{ backgroundColor: `${activeItem.accentColor}1E` }}
-                />
-
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="font-mono text-[10px] uppercase tracking-[0.2em]"
-                      style={{ color: activeItem.accentColor }}
-                    >
-                      {activeItem.novel}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#787E92]">
-                      {activeItem.category}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-cinzel text-2xl font-bold leading-snug text-[#F7F3EA]">
-                    {activeItem.title}
-                  </h3>
-                  {activeItem.zhTitle && (
-                    <div className="mt-1 font-mono text-xs text-[#9AA0B4]">
-                      {activeItem.zhTitle}
-                    </div>
-                  )}
-
-                  <div className="my-5 h-px w-full bg-gradient-to-r from-white/15 via-white/10 to-transparent" />
-
-                  {activeLocked ? (
-                    <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
-                      <div className="flex items-center gap-1.5 font-mono text-[11px] text-gold">
-                        <Lock className="h-3.5 w-3.5" />
-                        <span>{t("Spoiler Shield Active", "防剧透保护中")}</span>
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[#9AA0B4]">
-                        {t(
-                          "This entry holds mid-to-late story lore. Jump to the exhibit to reveal it individually.",
-                          "该词条包含中后期关键剧情，可点击跳转后单独揭晓。"
-                        )}
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="space-y-2.5">
-                      <p className="text-xs font-medium text-[#E9E4D8]">
-                        {activeItem.subtitle}
-                      </p>
-                      <p className="text-xs leading-relaxed text-[#A3A7B8]">
-                        {activeItem.detail}
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                <div className="relative z-10 mt-6 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => navigateToEntry(activeItem)}
-                    className={`flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-xs font-semibold uppercase tracking-widest transition ${
-                      activeItem.novel === "Reverend Insanity"
-                        ? "btn-luxury-cinnabar text-red-100"
-                        : "btn-luxury-gold text-gold-bright"
-                    }`}
-                  >
-                    <span>{t("Jump & Highlight", "定位并跳转")}</span>
-                    <span className="rounded border border-white/20 bg-black/30 px-1.5 py-0.5 font-mono text-[10px]">
-                      ↵
-                    </span>
-                  </button>
-                </div>
-              </>
-            ) : (
-              <div className="flex h-full items-center justify-center text-xs text-[#6D7286]">
-                {t("Select an entry to preview.", "选择词条以预览详情。")}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Matte Physical Keycap Footer */}
-        <div className="relative z-10 flex shrink-0 items-center justify-between border-t border-white/[0.07] bg-black/40 px-4 py-2 font-mono text-[10px] text-[#72778C] sm:px-6 sm:py-2.5">
-          <div className="hidden items-center gap-3 md:flex">
-            <span className="flex items-center gap-1">
-              <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 text-[9px] text-[#B8B4AA]">
-                ↑
-              </kbd>
-              <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 text-[9px] text-[#B8B4AA]">
-                ↓
-              </kbd>
-              <span>{t("Navigate", "选择")}</span>
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 text-[9px] text-[#B8B4AA]">
-                ↵
-              </kbd>
-              <span>{t("Open", "打开")}</span>
-            </span>
-          </div>
-          <span className="md:hidden">{t("Tap any entry to jump", "点击词条直接定位")}</span>
+        {/* Minimal 1-Line Status Footer */}
+        <div className="flex shrink-0 items-center justify-between border-t border-white/[0.07] px-4 py-2 font-mono text-[10px] text-[#6E7385]">
           <span>
-            {groupedResults.flat.length}{" "}
             {t(
-              `result${groupedResults.flat.length === 1 ? "" : "s"}`,
-              "条结果"
+              `${groupedResults.flat.length} result${
+                groupedResults.flat.length === 1 ? "" : "s"
+              }`,
+              `共 ${groupedResults.flat.length} 条结果`
             )}
-            <span className="hidden md:inline"> · ⌘K</span>
+          </span>
+          <span className="hidden sm:inline">
+            {t("Enter to jump · Esc to close", "回车跳转 · Esc 关闭")}
           </span>
         </div>
       </div>

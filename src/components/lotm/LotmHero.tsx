@@ -150,7 +150,7 @@ export function LotmHero() {
       {/* Crimson Moon Ambient Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-crimson/25 blur-3xl sm:right-12 sm:top-6 sm:h-96 sm:w-96"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-crimson/[0.08] blur-3xl sm:right-12 sm:top-6 sm:h-96 sm:w-96"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
@@ -207,7 +207,7 @@ export function LotmHero() {
               <a
                 href="#pathways"
                 onClick={() => playTick()}
-                className="btn-luxury-gold flex items-center justify-center rounded-full px-3.5 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-gold-bright sm:px-5 sm:text-xs sm:tracking-widest"
+                className="btn-luxury-gold flex items-center justify-center rounded-full px-3.5 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-[#090A0E] sm:px-5 sm:text-xs sm:tracking-widest"
               >
                 {t("Explore 22 Pathways", "探索 22 条途径")}
               </a>

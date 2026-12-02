@@ -37,7 +37,9 @@ export function AmbientCanvas({
 
     const isMobile =
       typeof window !== "undefined" && window.innerWidth < 640;
-    const count = isMobile ? Math.min(density, 22) : density;
+    const count = isMobile
+      ? Math.min(density, 14)
+      : Math.min(density, 28);
 
     let width = (canvas.width = canvas.offsetWidth);
     let height = (canvas.height = canvas.offsetHeight);
@@ -81,15 +83,9 @@ export function AmbientCanvas({
         }
 
         const rgb = p.ember ? emberRgb : dustRgb;
-        if (p.ember) {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${p.alpha * 0.16})`;
-          ctx.fill();
-        }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+        ctx.fillStyle = `rgba(${rgb}, ${p.alpha * 0.45})`;
         ctx.fill();
       }
 
