@@ -62,6 +62,9 @@ export const metadata: Metadata = {
     description:
       "Interactive visual atlas for Lord of the Mysteries (#LOTM) & Reverend Insanity (#RI) — spoiler-safe & wiki-clutter free.",
   },
+  other: {
+    "google-adsense-account": "ca-pub-7060661031618843",
+  },
 };
 
 export default function RootLayout({
@@ -74,6 +77,13 @@ export default function RootLayout({
       lang="en"
       className={`${cinzel.variable} ${cormorant.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060661031618843"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen bg-[#08090D] font-sans text-[#F4F1EA] antialiased selection:bg-gold/30 selection:text-gold-bright">
         <SoundProvider>
           <SpoilerProvider>

@@ -1,32 +1,43 @@
-import React from "react";
+"use client";
+
+import React, { useEffect } from "react";
 
 interface AdSlotProps {
   slotLabel?: string;
   variant?: "banner" | "editorial";
   className?: string;
+  adSlotId?: string;
 }
 
 export function AdSlot({
-  slotLabel = "Editorial sponsorship space reserved between exhibitions",
   variant = "editorial",
   className = "",
+  adSlotId,
 }: AdSlotProps) {
+  useEffect(() => {
+    if (!adSlotId) return;
+    try {
+      const w = window as unknown as { adsbygoogle?: unknown[] };
+      (w.adsbygoogle = w.adsbygoogle || []).push({});
+    } catch {
+      // Ignore AdSense initialization errors before script loads or under adblockers
+    }
+  }, [adSlotId]);
+
+  if (!adSlotId) {
+    return null;
+  }
+
   return (
     <div className={`mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 ${className}`}>
-      <div
-        className={`surface-plate relative flex flex-col items-center justify-center overflow-hidden rounded-xl px-4 text-center ${
-          variant === "banner" ? "min-h-[104px]" : "min-h-[118px]"
-        }`}
-      >
-        <div className="flex items-center gap-3">
-          <span className="h-px w-8 bg-white/10" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#7A7E92]">
-            CURATED PARTNER
-          </span>
-          <span className="h-px w-8 bg-white/10" />
-        </div>
-        <p className="mt-2 text-xs text-[#8D92A6]">{slotLabel}</p>
-      </div>
+      <ins
+        className="adsbygoogle block"
+        style={{ display: "block", minHeight: variant === "banner" ? 90 : 110 }}
+        data-ad-client="ca-pub-7060661031618843"
+        data-ad-slot={adSlotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </div>
   );
 }
