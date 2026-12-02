@@ -3,6 +3,7 @@
 import React from "react";
 import { AmbientCanvas } from "@/components/AmbientCanvas";
 import { AnalogyCard } from "@/components/AnalogyCard";
+import { AtmosphericWash, CountUpNumber } from "@/components/MotionPrimitives";
 import { SpoilerBanner } from "@/components/SpoilerBanner";
 import { RiCorePrinciples } from "@/components/ri/RiCorePrinciples";
 import { useLanguage } from "@/context/LanguageContext";
@@ -15,6 +16,7 @@ export function RiHero() {
       id="overview"
       className="relative overflow-hidden border-b border-line/10 bg-canvas pb-14 pt-10 sm:pb-20 sm:pt-16"
     >
+      <AtmosphericWash variant="ri" />
       <div className="absolute inset-0 opacity-80">
         <AmbientCanvas accent="cinnabar" density={48} />
       </div>
@@ -43,7 +45,7 @@ export function RiHero() {
             <div className="mt-6 grid max-w-xl grid-cols-3 gap-4 border-y border-cinnabar/25 py-4 sm:mt-8">
               <div>
                 <div className="font-cinzel text-2xl font-bold text-cinnabar sm:text-3xl">
-                  9
+                  <CountUpNumber value={9} />
                 </div>
                 <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
                   {t("Gu Ranks", "一至九转境界")}
@@ -51,7 +53,7 @@ export function RiHero() {
               </div>
               <div>
                 <div className="font-cinzel text-2xl font-bold text-jade sm:text-3xl">
-                  10
+                  <CountUpNumber value={10} />
                 </div>
                 <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
                   {t("Peak Venerables", "古今十大尊者")}
@@ -59,7 +61,7 @@ export function RiHero() {
               </div>
               <div>
                 <div className="font-cinzel text-2xl font-bold text-ink sm:text-3xl">
-                  2,334
+                  <CountUpNumber value={2334} />
                 </div>
                 <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
                   {t("Chapters", "已连载章数")}

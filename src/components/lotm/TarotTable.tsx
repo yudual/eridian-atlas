@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import { Network, RotateCw, Sparkles, Table2 } from "lucide-react";
 import { RELATIONSHIP_NODES, TAROT_CLUB, TarotSeat } from "@/data/lotm";
+import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { RelationshipMap } from "@/components/lotm/RelationshipMap";
 import { useSound } from "@/context/SoundContext";
@@ -92,7 +94,7 @@ export function TarotTable() {
             </p>
           </div>
 
-          {/* Dual View Switcher */}
+          {/* Dual View Switcher with sliding pill */}
           <div className="flex w-full items-center gap-1 rounded-xl border border-line/12 bg-stage/80 p-1 sm:inline-flex sm:w-fit">
             <button
               type="button"
@@ -100,14 +102,21 @@ export function TarotTable() {
                 playTick();
                 setViewMode("table");
               }}
-              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
-                viewMode === "table"
-                  ? "bg-surface text-ink shadow-sm"
-                  : "text-ink-muted hover:text-ink"
+              className={`relative inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
+                viewMode === "table" ? "text-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
-              <Table2 className="h-4 w-4" />
-              {t("Bronze Table", "青铜长桌")}
+              {viewMode === "table" && (
+                <m.span
+                  layoutId="tarot-view-pill"
+                  transition={SPRING_SNAPPY}
+                  className="absolute inset-0 rounded-lg bg-surface shadow-sm"
+                />
+              )}
+              <span className="relative z-10 inline-flex items-center gap-2">
+                <Table2 className="h-4 w-4" />
+                {t("Bronze Table", "青铜长桌")}
+              </span>
             </button>
             <button
               type="button"
@@ -115,25 +124,48 @@ export function TarotTable() {
                 playChime();
                 setViewMode("map");
               }}
-              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
-                viewMode === "map"
-                  ? "bg-surface text-ink shadow-sm"
-                  : "text-ink-muted hover:text-ink"
+              className={`relative inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
+                viewMode === "map" ? "text-ink" : "text-ink-muted hover:text-ink"
               }`}
             >
-              <Network className="h-4 w-4" />
-              {t("Relationship Web", "人物关系网")}
+              {viewMode === "map" && (
+                <m.span
+                  layoutId="tarot-view-pill"
+                  transition={SPRING_SNAPPY}
+                  className="absolute inset-0 rounded-lg bg-surface shadow-sm"
+                />
+              )}
+              <span className="relative z-10 inline-flex items-center gap-2">
+                <Network className="h-4 w-4" />
+                {t("Relationship Web", "人物关系网")}
+              </span>
             </button>
           </div>
         </div>
 
-        {viewMode === "map" ? (
-          <RelationshipMap
-            selectedNodeId={selectedRelId}
-            onSelectNode={setSelectedRelId}
-          />
-        ) : (
-          <div className="mt-8 grid items-center gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
+        <AnimatePresence mode="wait">
+          {viewMode === "map" ? (
+            <m.div
+              key="tarot-map"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+            >
+              <RelationshipMap
+                selectedNodeId={selectedRelId}
+                onSelectNode={setSelectedRelId}
+              />
+            </m.div>
+          ) : (
+            <m.div
+              key="tarot-table"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+              className="mt-8 grid items-center gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12"
+            >
             {/* Left: Symmetric 1+4+4+1 Bronze Long Table */}
             <div className="surface-stage relative overflow-hidden rounded-2xl p-4 sm:p-8 lg:col-span-7">
               <div className="relative z-10 flex flex-col items-center">
@@ -395,8 +427,9 @@ export function TarotTable() {
                 );
               })()}
             </div>
-          </div>
-        )}
+            </m.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import { EPOCHS, ORTHODOX_DEITIES } from "@/data/lotm";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { AnalogyCard } from "@/components/AnalogyCard";
+import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
@@ -247,66 +249,74 @@ export function EpochStratigraphy() {
 
           {/* Right: Excavated Epoch Dossier + 7 Orthodox Deities */}
           <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-5 sm:p-7 lg:col-span-6">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-gold">
-                  {lang === "zh"
-                    ? LOTM_EPOCHS_ZH[activeEpoch.id]?.number ?? activeEpoch.number
-                    : activeEpoch.number}
-                </span>
-                <span className="text-xs font-medium text-ink-muted">
-                  {lang === "zh" ? activeEpoch.name : activeEpoch.zhName}
-                </span>
-              </div>
-
-              <h3 className="mt-2 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
-                {lang === "zh"
-                  ? LOTM_EPOCHS_ZH[activeEpoch.id]?.name ?? activeEpoch.name
-                  : activeEpoch.name}
-              </h3>
-
-              <div className="mt-4 overflow-hidden rounded-xl border border-line/15">
-                <EpochIllustration type={activeEpoch.eraIconType} />
-              </div>
-
-              <div className="mt-5 rounded-xl border border-cinnabar/25 bg-cinnabar/8 p-4">
-                <div className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
-                  {t("Official Church Narrative", "教会官方圣典叙事")}
+            <AnimatePresence mode="wait">
+              <m.div
+                key={activeEpoch.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                    {lang === "zh"
+                      ? LOTM_EPOCHS_ZH[activeEpoch.id]?.number ?? activeEpoch.number
+                      : activeEpoch.number}
+                  </span>
+                  <span className="text-xs font-medium text-ink-muted">
+                    {lang === "zh" ? activeEpoch.name : activeEpoch.zhName}
+                  </span>
                 </div>
-                <p className="mt-1.5 font-cormorant text-xl italic text-ink line-through decoration-cinnabar decoration-2">
-                  {lang === "zh"
-                    ? LOTM_EPOCHS_ZH[activeEpoch.id]?.officialScripture ?? activeEpoch.officialScripture
-                    : activeEpoch.officialScripture}
-                </p>
-              </div>
 
-              <div className="mt-4">
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-gold">
-                  {t("Excavated Historical Truth", "出土的真实历史")}
+                <h3 className="mt-2 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
+                  {lang === "zh"
+                    ? LOTM_EPOCHS_ZH[activeEpoch.id]?.name ?? activeEpoch.name
+                    : activeEpoch.name}
+                </h3>
+
+                <div className="mt-4 overflow-hidden rounded-xl border border-line/15">
+                  <EpochIllustration type={activeEpoch.eraIconType} />
                 </div>
-                <SpoilerGate
-                  requiredLevel={activeEpoch.spoilerLevel}
-                  label={t(
-                    `${activeEpoch.name} Truth`,
-                    `${LOTM_EPOCHS_ZH[activeEpoch.id]?.name ?? activeEpoch.name}真相`
-                  )}
-                >
-                  <div className="rounded-xl border border-gold/25 bg-stage/70 p-4">
-                    <p className="text-[15px] leading-relaxed text-ink">
-                      {lang === "zh"
-                        ? LOTM_EPOCHS_ZH[activeEpoch.id]?.buriedTruth ?? activeEpoch.buriedTruth
-                        : activeEpoch.buriedTruth}
-                    </p>
-                    <p className="mt-2.5 text-sm font-medium text-gold">
-                      {t("Turning Point:", "历史转折点：")}{" "}
-                      {lang === "zh"
-                        ? LOTM_EPOCHS_ZH[activeEpoch.id]?.keyEvent ?? activeEpoch.keyEvent
-                        : activeEpoch.keyEvent}
-                    </p>
+
+                <div className="mt-5 rounded-xl border border-cinnabar/25 bg-cinnabar/8 p-4">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
+                    {t("Official Church Narrative", "教会官方圣典叙事")}
                   </div>
-                </SpoilerGate>
-              </div>
-            </div>
+                  <p className="mt-1.5 font-cormorant text-xl italic text-ink line-through decoration-cinnabar decoration-2">
+                    {lang === "zh"
+                      ? LOTM_EPOCHS_ZH[activeEpoch.id]?.officialScripture ?? activeEpoch.officialScripture
+                      : activeEpoch.officialScripture}
+                  </p>
+                </div>
+
+                <div className="mt-4">
+                  <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-gold">
+                    {t("Excavated Historical Truth", "出土的真实历史")}
+                  </div>
+                  <SpoilerGate
+                    requiredLevel={activeEpoch.spoilerLevel}
+                    label={t(
+                      `${activeEpoch.name} Truth`,
+                      `${LOTM_EPOCHS_ZH[activeEpoch.id]?.name ?? activeEpoch.name}真相`
+                    )}
+                  >
+                    <div className="rounded-xl border border-gold/25 bg-stage/70 p-4">
+                      <p className="text-[15px] leading-relaxed text-ink">
+                        {lang === "zh"
+                          ? LOTM_EPOCHS_ZH[activeEpoch.id]?.buriedTruth ?? activeEpoch.buriedTruth
+                          : activeEpoch.buriedTruth}
+                      </p>
+                      <p className="mt-2.5 text-sm font-medium text-gold">
+                        {t("Turning Point:", "历史转折点：")}{" "}
+                        {lang === "zh"
+                          ? LOTM_EPOCHS_ZH[activeEpoch.id]?.keyEvent ?? activeEpoch.keyEvent
+                          : activeEpoch.keyEvent}
+                      </p>
+                    </div>
+                  </SpoilerGate>
+                </div>
+              </m.div>
+            </AnimatePresence>
 
             {/* Interactive 7 Orthodox Deities */}
             <div className="mt-6 border-t border-line/12 pt-5">

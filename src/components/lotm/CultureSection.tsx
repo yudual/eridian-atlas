@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
+import { m } from "motion/react";
 import {
   BookOpen,
   ChevronDown,
@@ -9,6 +10,7 @@ import {
   Tv,
 } from "lucide-react";
 import { CULTURE_ENTRIES, READING_ROADMAP } from "@/data/lotm";
+import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
@@ -35,7 +37,7 @@ export function CultureSection() {
       className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-3xl">
+        <Reveal className="max-w-3xl">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
             {t("06 · Fandom & Reading Guide", "06 · 书友热梗与分卷导读")}
           </span>
@@ -48,7 +50,7 @@ export function CultureSection() {
               "为什么看到右眼单片眼镜就会脊背一凉？第一卷《小丑》到底怎么慢热反转？以及全八卷节奏指南。"
             )}
           </p>
-        </div>
+        </Reveal>
 
         {/* Expandable Chinese Fandom Culture Cards */}
         <div className="mt-8 grid items-start gap-4 sm:mt-10 md:grid-cols-2 lg:grid-cols-3">
@@ -168,9 +170,17 @@ export function CultureSection() {
                     </span>
                     <div className="flex items-center gap-1" title={`Pacing: ${v.pacingLevel}/5`}>
                       {[1, 2, 3, 4, 5].map((bar) => (
-                        <span
+                        <m.span
                           key={bar}
-                          className={`h-2 w-3 rounded-full ${
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: 1 }}
+                          viewport={{ once: true, amount: "some" }}
+                          transition={{
+                            duration: 0.35,
+                            delay: bar * 0.06,
+                            ease: EASE_EDITORIAL,
+                          }}
+                          className={`h-2 w-3 origin-left rounded-full ${
                             bar <= v.pacingLevel ? "bg-gold" : "bg-line/15"
                           }`}
                         />

@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { m } from "motion/react";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 
 interface SpoilerGateProps {
   requiredLevel: SpoilerLevel;
@@ -44,7 +46,12 @@ export function SpoilerGate({
     if (!globallyUnlocked && localReveal) {
       if (inline) {
         return (
-          <span className={`inline-flex flex-wrap items-center gap-1.5 ${className}`}>
+          <m.span
+            initial={{ opacity: 0, filter: "blur(5px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
+            className={`inline-flex flex-wrap items-center gap-1.5 ${className}`}
+          >
             <span>{children}</span>
             <button
               type="button"
@@ -59,12 +66,17 @@ export function SpoilerGate({
               <EyeOff className="h-3 w-3" />
               {t("Hide", "隐藏")}
             </button>
-          </span>
+          </m.span>
         );
       }
 
       return (
-        <div className={`relative ${className}`}>
+        <m.div
+          initial={{ opacity: 0, filter: "blur(6px)", y: 4 }}
+          animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+          transition={{ duration: 0.38, ease: EASE_EDITORIAL }}
+          className={`relative ${className}`}
+        >
           <div className="mb-2 flex justify-end">
             <button
               type="button"
@@ -80,7 +92,7 @@ export function SpoilerGate({
             </button>
           </div>
           {children}
-        </div>
+        </m.div>
       );
     }
 
@@ -96,7 +108,7 @@ export function SpoilerGate({
         type="button"
         onClick={() => setLocalReveal(true)}
         title={t("Click to reveal this spoiler", "点击查看剧透内容")}
-        className={`group inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition ${
+        className={`group inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition active:scale-95 ${
           isRi
             ? "border-cinnabar/30 bg-cinnabar/8 text-cinnabar hover:border-cinnabar"
             : "border-gold/30 bg-gold/8 text-gold hover:border-gold"

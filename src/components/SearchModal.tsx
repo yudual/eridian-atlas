@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowUpRight, Lock, Search, X } from "lucide-react";
 import {
   CULTURE_ENTRIES,
@@ -24,7 +25,8 @@ import {
 import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { dispatchFocus } from "@/lib/focusBus";
+import { dispatchFocus, pulseSectionHighlight } from "@/lib/focusBus";
+import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 
 interface SearchEntry {
   id: string;
@@ -441,8 +443,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
-
   const navigateToEntry = (item: SearchEntry) => {
     playChime();
     onClose();
@@ -468,6 +468,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       const el = document.getElementById(item.hash);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
+        pulseSectionHighlight(item.hash);
       }
       return;
     }
@@ -549,17 +550,27 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t("Search MERIDIAN Atlas", "搜索图鉴")}
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/50 px-3 pt-4 pb-4 backdrop-blur-sm dark:bg-black/75 sm:px-4 sm:pt-20"
-      onClick={onClose}
-    >
-      <div
-        className="animate-menu-reveal flex max-h-[82dvh] w-full max-w-[580px] flex-col overflow-hidden rounded-2xl border border-line/15 bg-surface text-ink shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {open && (
+        <m.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("Search MERIDIAN Atlas", "搜索图鉴")}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-[70] flex items-start justify-center bg-black/50 px-3 pt-4 pb-4 backdrop-blur-sm dark:bg-black/75 sm:px-4 sm:pt-20"
+          onClick={onClose}
+        >
+          <m.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+            className="flex max-h-[82dvh] w-full max-w-[580px] flex-col overflow-hidden rounded-2xl border border-line/15 bg-surface text-ink shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
         {/* Clean Search Input Header */}
         <div className="flex h-14 shrink-0 items-center gap-3 border-b border-line/10 px-4">
           <Search className="h-4 w-4 shrink-0 text-ink-muted" />
@@ -666,7 +677,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             {t("Enter to jump · Esc to close", "回车跳转 · Esc 关闭")}
           </span>
         </div>
-      </div>
-    </div>
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
   );
 }

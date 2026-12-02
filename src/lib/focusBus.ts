@@ -15,6 +15,19 @@ export function dispatchFocus(payload: FocusPayload) {
   window.dispatchEvent(new CustomEvent<FocusPayload>(EVENT_NAME, { detail: payload }));
 }
 
+export function pulseSectionHighlight(elementId: string) {
+  if (typeof document === "undefined" || !elementId) return;
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  el.classList.remove("animate-focus-pulse");
+  // Trigger reflow so repeated jumps restart cleanly
+  void el.offsetWidth;
+  el.classList.add("animate-focus-pulse");
+  window.setTimeout(() => {
+    el.classList.remove("animate-focus-pulse");
+  }, 1800);
+}
+
 export function useFocusTarget(
   section: string,
   handler: (id: string, subId?: string) => void

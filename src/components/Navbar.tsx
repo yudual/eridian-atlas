@@ -4,11 +4,13 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Languages, Moon, Search, Sun, Volume2, VolumeX } from "lucide-react";
+import { m } from "motion/react";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { BrandMark } from "@/components/BrandMark";
 import { ExhibitionSwitcher } from "@/components/ExhibitionSwitcher";
+import { ReadingProgressBar, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SearchModal } from "@/components/SearchModal";
 
 interface ChapterNavItem {
@@ -162,11 +164,11 @@ export function Navbar() {
             />
           </div>
 
-          {/* Control 2: Chapter Index (Desktop) */}
+          {/* Control 2: Chapter Index (Desktop) with sliding underline */}
           {chapters.length > 0 && (
             <nav
               aria-label="Exhibition Sections"
-              className="hidden items-center gap-3 xl:flex"
+              className="hidden items-center gap-4 xl:flex"
             >
               {chapters.map((item) => {
                 const active = activeId === item.id;
@@ -178,15 +180,24 @@ export function Navbar() {
                       playTick();
                       setActiveId(item.id);
                     }}
-                    className={`border-b-2 pb-1 text-[13px] font-medium tracking-wide transition ${
+                    className={`relative pb-1.5 text-[13px] font-medium tracking-wide transition ${
                       active
                         ? isRi
-                          ? "border-cinnabar text-cinnabar"
-                          : "border-gold text-gold"
-                        : "border-transparent text-ink-muted hover:text-ink"
+                          ? "text-cinnabar"
+                          : "text-gold"
+                        : "text-ink-muted hover:text-ink"
                     }`}
                   >
                     {t(item.label, item.zhLabel)}
+                    {active && (
+                      <m.span
+                        layoutId="desktop-chapter-underline"
+                        transition={SPRING_SNAPPY}
+                        className={`absolute inset-x-0 bottom-0 h-[2px] rounded-full ${
+                          isRi ? "bg-cinnabar" : "bg-gold"
+                        }`}
+                      />
+                    )}
                   </a>
                 );
               })}
@@ -211,7 +222,7 @@ export function Navbar() {
                   ? t("Light Paper Mode", "浅色典籍模式")
                   : t("Dark Ink Mode", "深色夜读模式")
               }
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line/12 bg-surface/80 text-ink-secondary transition hover:border-line/25 hover:text-ink"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line/12 bg-surface/80 text-ink-secondary transition hover:border-line/25 hover:text-ink active:scale-95"
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4 text-gold" />
@@ -233,7 +244,7 @@ export function Navbar() {
                   ? t("Tactile Audio: On", "音效：开")
                   : t("Tactile Audio: Muted", "音效：关")
               }
-              className={`hidden h-9 w-9 items-center justify-center rounded-xl border border-line/12 bg-surface/80 transition sm:flex ${
+              className={`hidden h-9 w-9 items-center justify-center rounded-xl border border-line/12 bg-surface/80 transition active:scale-95 sm:flex ${
                 soundEnabled
                   ? "text-ink hover:border-line/25"
                   : "text-ink-muted hover:border-line/25 hover:text-ink"
@@ -253,7 +264,7 @@ export function Navbar() {
                 setSearchOpen(true);
               }}
               aria-label={t("Search archive", "全站搜索")}
-              className="flex h-9 w-9 items-center justify-center gap-1.5 rounded-xl border border-line/12 bg-surface/80 text-ink-secondary transition hover:border-line/25 hover:text-ink sm:w-auto sm:px-3"
+              className="flex h-9 w-9 items-center justify-center gap-1.5 rounded-xl border border-line/12 bg-surface/80 text-ink-secondary transition hover:border-line/25 hover:text-ink active:scale-95 sm:w-auto sm:px-3"
             >
               <Search className="h-4 w-4" />
               <span className="hidden text-xs font-medium text-ink-muted md:inline">
@@ -269,7 +280,7 @@ export function Navbar() {
               }}
               aria-label={t("Switch to Chinese", "切换为英文")}
               title={t("Switch language: EN / 中文", "切换语言：中文 / EN")}
-              className="flex h-9 items-center gap-1 rounded-xl border border-line/12 bg-surface/80 px-2.5 text-xs font-semibold text-ink-secondary transition hover:border-line/25 hover:text-ink"
+              className="flex h-9 items-center gap-1 rounded-xl border border-line/12 bg-surface/80 px-2.5 text-xs font-semibold text-ink-secondary transition hover:border-line/25 hover:text-ink active:scale-95"
             >
               <Languages className="h-3.5 w-3.5 shrink-0" />
               <span className={lang === "zh" ? "text-ink" : "opacity-55"}>
@@ -283,7 +294,7 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Compact mobile/tablet section bar */}
+        {/* Compact mobile/tablet section bar with sliding pill */}
         {chapters.length > 0 && (
           <div className="relative border-t border-line/10 xl:hidden">
             <div
@@ -301,15 +312,28 @@ export function Navbar() {
                       playTick();
                       setActiveId(item.id);
                     }}
-                    className={`shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium transition ${
+                    className={`relative shrink-0 rounded-full px-3 py-1 text-[13px] font-medium transition ${
                       active
                         ? isRi
-                          ? "border-cinnabar/45 bg-cinnabar/12 text-cinnabar"
-                          : "border-gold/45 bg-gold/12 text-gold"
-                        : "border-transparent text-ink-muted hover:text-ink"
+                          ? "text-cinnabar"
+                          : "text-gold"
+                        : "text-ink-muted hover:text-ink"
                     }`}
                   >
-                    {t(item.label, item.zhLabel)}
+                    {active && (
+                      <m.span
+                        layoutId="mobile-chapter-pill"
+                        transition={SPRING_SNAPPY}
+                        className={`absolute inset-0 rounded-full border ${
+                          isRi
+                            ? "border-cinnabar/45 bg-cinnabar/12"
+                            : "border-gold/45 bg-gold/12"
+                        }`}
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {t(item.label, item.zhLabel)}
+                    </span>
                   </a>
                 );
               })}
@@ -319,6 +343,10 @@ export function Navbar() {
               className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-canvas to-transparent"
             />
           </div>
+        )}
+
+        {chapters.length > 0 && (
+          <ReadingProgressBar theme={isRi ? "cinnabar" : "gold"} />
         )}
       </header>
 

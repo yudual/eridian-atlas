@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import { Crown, Flame } from "lucide-react";
 import { GU_RANKS, VENERABLES } from "@/data/ri";
 import { AnalogyCard } from "@/components/AnalogyCard";
+import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -57,7 +59,7 @@ export function CultivationLadder() {
       className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
+        <Reveal className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cinnabar">
               {t("02 · The Nine Ranks of Gu", "02 · 一转到九转修行阶梯")}
@@ -90,7 +92,7 @@ export function CultivationLadder() {
               )}
             />
           </div>
-        </div>
+        </Reveal>
 
         {/* 9-Rank Interactive Ladder */}
         <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
@@ -156,10 +158,13 @@ export function CultivationLadder() {
                     </div>
 
                     <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-line/10">
-                      <div
-                        className="h-full rounded-full transition-all duration-500"
+                      <m.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${r.powerScale}%` }}
+                        viewport={{ once: true, amount: "some" }}
+                        transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
+                        className="h-full rounded-full"
                         style={{
-                          width: `${r.powerScale}%`,
                           backgroundColor: r.essenceHex,
                           opacity: active ? 1 : 0.65,
                         }}
@@ -200,27 +205,37 @@ export function CultivationLadder() {
               const rZh = RI_RANKS_ZH[activeRank.rank];
               return (
                 <div className="surface-plate-cinnabar hidden rounded-2xl p-6 lg:block">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
-                      {lang === "zh" && rZh
-                        ? `${rZh.realm} · ${activeRank.rank} 转`
-                        : `${activeRank.realm} Tier · Rank ${activeRank.rank}`}
-                    </span>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-stage/70 px-3 py-1 text-xs font-medium text-ink">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full border border-line/20"
-                        style={{ backgroundColor: activeRank.essenceHex }}
-                      />
-                      {lang === "zh" && rZh ? rZh.essenceColor : activeRank.essenceColor}
-                    </span>
-                  </div>
+                  <AnimatePresence mode="wait">
+                    <m.div
+                      key={activeRank.rank}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
+                          {lang === "zh" && rZh
+                            ? `${rZh.realm} · ${activeRank.rank} 转`
+                            : `${activeRank.realm} Tier · Rank ${activeRank.rank}`}
+                        </span>
+                        <span className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-stage/70 px-3 py-1 text-xs font-medium text-ink">
+                          <span
+                            className="h-2.5 w-2.5 rounded-full border border-line/20"
+                            style={{ backgroundColor: activeRank.essenceHex }}
+                          />
+                          {lang === "zh" && rZh ? rZh.essenceColor : activeRank.essenceColor}
+                        </span>
+                      </div>
 
-                  <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink">
-                    {lang === "zh" ? activeRank.zhTitle : activeRank.title}
-                  </h3>
-                  <p className="mt-3 text-[15.5px] leading-relaxed text-ink-secondary">
-                    {lang === "zh" && rZh ? rZh.description : activeRank.description}
-                  </p>
+                      <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink">
+                        {lang === "zh" ? activeRank.zhTitle : activeRank.title}
+                      </h3>
+                      <p className="mt-3 text-[15.5px] leading-relaxed text-ink-secondary">
+                        {lang === "zh" && rZh ? rZh.description : activeRank.description}
+                      </p>
+                    </m.div>
+                  </AnimatePresence>
                 </div>
               );
             })()}
@@ -234,31 +249,49 @@ export function CultivationLadder() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   {(["All", "Righteous", "Demonic"] as AlignmentFilter[]).map(
-                    (f) => (
-                      <button
-                        key={f}
-                        type="button"
-                        onClick={() => {
-                          playTick();
-                          setAlignmentFilter(f);
-                        }}
-                        className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-                          alignmentFilter === f
-                            ? f === "Demonic"
-                              ? "border-cinnabar bg-cinnabar/15 text-cinnabar font-semibold"
+                    (f) => {
+                      const active = alignmentFilter === f;
+                      return (
+                        <button
+                          key={f}
+                          type="button"
+                          onClick={() => {
+                            playTick();
+                            setAlignmentFilter(f);
+                          }}
+                          className={`relative rounded-full px-3 py-1 text-xs font-medium transition ${
+                            active
+                              ? f === "Demonic"
+                                ? "text-cinnabar font-semibold"
+                                : f === "Righteous"
+                                ? "text-jade font-semibold"
+                                : "text-ink font-semibold"
+                              : "border border-line/12 bg-stage/55 text-ink-muted hover:text-ink"
+                          }`}
+                        >
+                          {active && (
+                            <m.span
+                              layoutId="ven-align-pill"
+                              transition={SPRING_SNAPPY}
+                              className={`absolute inset-0 rounded-full border ${
+                                f === "Demonic"
+                                  ? "border-cinnabar bg-cinnabar/15"
+                                  : f === "Righteous"
+                                  ? "border-jade bg-jade/15"
+                                  : "border-gold bg-gold/15"
+                              }`}
+                            />
+                          )}
+                          <span className="relative z-10">
+                            {f === "All"
+                              ? t("All", "全部")
                               : f === "Righteous"
-                              ? "border-jade bg-jade/15 text-jade font-semibold"
-                              : "border-gold bg-gold/15 text-ink font-semibold"
-                            : "border-line/12 bg-stage/55 text-ink-muted hover:text-ink"
-                        }`}
-                      >
-                        {f === "All"
-                          ? t("All", "全部")
-                          : f === "Righteous"
-                          ? t("Righteous", "正道")
-                          : t("Demonic", "魔道")}
-                      </button>
-                    )
+                              ? t("Righteous", "正道")
+                              : t("Demonic", "魔道")}
+                          </span>
+                        </button>
+                      );
+                    }
                   )}
                 </div>
               </div>
@@ -296,44 +329,53 @@ export function CultivationLadder() {
               {(() => {
                 const vZh = RI_VENERABLES_ZH[activeVenerable.name];
                 return (
-                  <div className="mt-4 rounded-xl border border-line/12 bg-stage/65 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="font-cinzel text-lg font-bold text-ink">
-                        {lang === "zh"
-                          ? vZh?.name ?? activeVenerable.zhName
-                          : activeVenerable.name}
-                      </div>
-                      <span
-                        className={`rounded-full border px-3 py-0.5 text-xs font-semibold ${
-                          activeVenerable.alignment === "Demonic"
-                            ? "border-cinnabar/45 bg-cinnabar/12 text-cinnabar"
-                            : "border-jade/45 bg-jade/12 text-jade"
-                        }`}
-                      >
-                        {lang === "zh" && vZh
-                          ? `${vZh.alignment} · ${vZh.path}`
-                          : `${activeVenerable.alignment} · ${activeVenerable.path}`}
-                      </span>
-                    </div>
-                    <div className="mt-1 text-xs text-ink-muted">
-                      {lang === "zh" && vZh
-                        ? `${activeVenerable.name} · ${vZh.era}`
-                        : `${activeVenerable.zhName} · ${activeVenerable.era}`}
-                    </div>
-                    <div className="mt-3">
-                      <SpoilerGate
-                        requiredLevel="mid"
-                        theme="ri"
-                        label={t("Venerable Lore", "尊者平生剧透")}
-                      >
-                        <p className="text-sm leading-relaxed text-ink-secondary">
+                  <AnimatePresence mode="wait">
+                    <m.div
+                      key={activeVenerable.name}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                      className="mt-4 rounded-xl border border-line/12 bg-stage/65 p-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="font-cinzel text-lg font-bold text-ink">
+                          {lang === "zh"
+                            ? vZh?.name ?? activeVenerable.zhName
+                            : activeVenerable.name}
+                        </div>
+                        <span
+                          className={`rounded-full border px-3 py-0.5 text-xs font-semibold ${
+                            activeVenerable.alignment === "Demonic"
+                              ? "border-cinnabar/45 bg-cinnabar/12 text-cinnabar"
+                              : "border-jade/45 bg-jade/12 text-jade"
+                          }`}
+                        >
                           {lang === "zh" && vZh
-                            ? vZh.signature
-                            : activeVenerable.signature}
-                        </p>
-                      </SpoilerGate>
-                    </div>
-                  </div>
+                            ? `${vZh.alignment} · ${vZh.path}`
+                            : `${activeVenerable.alignment} · ${activeVenerable.path}`}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-xs text-ink-muted">
+                        {lang === "zh" && vZh
+                          ? `${activeVenerable.name} · ${vZh.era}`
+                          : `${activeVenerable.zhName} · ${activeVenerable.era}`}
+                      </div>
+                      <div className="mt-3">
+                        <SpoilerGate
+                          requiredLevel="mid"
+                          theme="ri"
+                          label={t("Venerable Lore", "尊者平生剧透")}
+                        >
+                          <p className="text-sm leading-relaxed text-ink-secondary">
+                            {lang === "zh" && vZh
+                              ? vZh.signature
+                              : activeVenerable.signature}
+                          </p>
+                        </SpoilerGate>
+                      </div>
+                    </m.div>
+                  </AnimatePresence>
                 );
               })()}
             </div>

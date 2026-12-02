@@ -1,9 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import { CORE_RULES } from "@/data/lotm";
 import { AmbientCanvas } from "@/components/AmbientCanvas";
 import { AnalogyCard } from "@/components/AnalogyCard";
+import {
+  AtmosphericWash,
+  CountUpNumber,
+  EASE_EDITORIAL,
+  Reveal,
+} from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { SpoilerBanner } from "@/components/SpoilerBanner";
 import { useSound } from "@/context/SoundContext";
@@ -142,6 +149,7 @@ export function LotmHero() {
       id="overview"
       className="relative overflow-hidden border-b border-line/10 bg-canvas pb-14 pt-10 sm:pb-20 sm:pt-16"
     >
+      <AtmosphericWash variant="lotm" />
       {/* Drifting Grey Fog Dust (dark mode only) */}
       <div className="absolute inset-0 opacity-85">
         <AmbientCanvas accent="gold" density={55} />
@@ -173,7 +181,7 @@ export function LotmHero() {
             <div className="mt-6 grid max-w-xl grid-cols-3 gap-4 border-y border-line/12 py-4 sm:mt-8">
               <div>
                 <div className="font-cinzel text-2xl font-bold text-gold sm:text-3xl">
-                  22
+                  <CountUpNumber value={22} />
                 </div>
                 <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
                   {t("Beyonder Pathways", "非凡途径")}
@@ -181,7 +189,7 @@ export function LotmHero() {
               </div>
               <div>
                 <div className="font-cinzel text-2xl font-bold text-gold sm:text-3xl">
-                  220
+                  <CountUpNumber value={220} />
                 </div>
                 <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
                   {t("Total Sequences", "完整序列")}
@@ -189,7 +197,7 @@ export function LotmHero() {
               </div>
               <div>
                 <div className="font-cinzel text-2xl font-bold text-gold sm:text-3xl">
-                  9
+                  <CountUpNumber value={9} />
                 </div>
                 <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
                   {t("Primordial Sefirot", "大源质")}
@@ -347,7 +355,7 @@ export function LotmHero() {
         </div>
 
         {/* 4-Act Story at a Glance Strip */}
-        <div className="mt-12 sm:mt-16">
+        <Reveal className="mt-12 sm:mt-16">
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             <span>{t("Story at a Glance · 4 Acts", "全书四幕剧情总览")}</span>
             <span className="text-gold">
@@ -380,10 +388,10 @@ export function LotmHero() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
 
         {/* 3 Clickable Core World Rules */}
-        <div className="mt-12 sm:mt-14">
+        <Reveal delay={0.08} className="mt-12 sm:mt-14">
           <div className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
             {t(
               "Three Iron Laws (Tap to inspect diagram)",
@@ -419,24 +427,34 @@ export function LotmHero() {
                   <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-secondary">
                     {lang === "zh" && zh ? zh.summary : rule.summary}
                   </p>
-                  {active && (
-                    <div className="mt-4 space-y-3 border-t border-line/10 pt-3.5">
-                      <div className="flex items-center justify-between rounded-xl border border-line/10 bg-stage/70 px-3.5 py-2">
-                        <RuleDiagram id={rule.id} />
-                        <span className="text-xs font-medium text-gold">
-                          {t("Law Diagram", "法则示意")}
-                        </span>
-                      </div>
-                      <p className="text-[14px] leading-relaxed text-ink">
-                        {lang === "zh" && zh ? zh.detail : rule.detail}
-                      </p>
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {active && (
+                      <m.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-4 space-y-3 border-t border-line/10 pt-3.5">
+                          <div className="flex items-center justify-between rounded-xl border border-line/10 bg-stage/70 px-3.5 py-2">
+                            <RuleDiagram id={rule.id} />
+                            <span className="text-xs font-medium text-gold">
+                              {t("Law Diagram", "法则示意")}
+                            </span>
+                          </div>
+                          <p className="text-[14px] leading-relaxed text-ink">
+                            {lang === "zh" && zh ? zh.detail : rule.detail}
+                          </p>
+                        </div>
+                      </m.div>
+                    )}
+                  </AnimatePresence>
                 </button>
               );
             })}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

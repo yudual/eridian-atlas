@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import { RI_CORE_PRINCIPLES } from "@/data/ri";
+import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { RI_PRINCIPLES_ZH } from "@/data/zh-lore";
@@ -48,11 +50,21 @@ export function RiCorePrinciples() {
               <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-secondary">
                 {lang === "zh" && zh ? zh.summary : rule.summary}
               </p>
-              {active && (
-                <p className="mt-3.5 border-t border-cinnabar/25 pt-3.5 text-[14px] leading-relaxed text-ink">
-                  {lang === "zh" && zh ? zh.detail : rule.detail}
-                </p>
-              )}
+              <AnimatePresence initial={false}>
+                {active && (
+                  <m.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+                    className="overflow-hidden"
+                  >
+                    <p className="mt-3.5 border-t border-cinnabar/25 pt-3.5 text-[14px] leading-relaxed text-ink">
+                      {lang === "zh" && zh ? zh.detail : rule.detail}
+                    </p>
+                  </m.div>
+                )}
+              </AnimatePresence>
             </button>
           );
         })}

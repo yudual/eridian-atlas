@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 import { PATHWAYS, SEFIROT, SequenceTier } from "@/data/lotm";
 import { AnalogyCard } from "@/components/AnalogyCard";
+import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -192,7 +194,7 @@ export function PathwaySanctuary() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Header + Analogy Card */}
-        <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
+        <Reveal className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               {t("02 · The Beyonder System", "02 · 非凡途径体系")}
@@ -262,7 +264,7 @@ export function PathwaySanctuary() {
               subtext={analogyProps.subtext}
             />
           </div>
-        </div>
+        </Reveal>
 
         {/* 22-Pillar Interactive Stage */}
         <div className="surface-stage relative mt-8 overflow-hidden rounded-2xl p-4 sm:mt-10 sm:p-7">
@@ -771,53 +773,64 @@ export function PathwaySanctuary() {
                 const zhPower = pwZh?.powers[seqObj.seq];
                 const zhTip = pwZh?.actingTips?.[seqObj.seq];
                 return (
-                  <div className="mt-6 rounded-xl border border-gold/25 bg-stage/65 p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-gold">
-                        {t(`Sequence ${seqObj.seq}`, `序列 ${seqObj.seq}`)}
-                      </span>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                          TIER_STYLES[seqObj.tier]
-                        }`}
+                  <div className="mt-6">
+                    <AnimatePresence mode="wait">
+                      <m.div
+                        key={`${selectedPathway.id}-${seqObj.seq}`}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
+                        className="rounded-xl border border-gold/25 bg-stage/65 p-4"
                       >
-                        {lang === "zh" ? TIER_ZH[seqObj.tier] : seqObj.tier}
-                      </span>
-                    </div>
-                    <div className="mt-2 font-cormorant text-2xl font-bold text-ink">
-                      {lang === "zh" ? seqObj.zhName : seqObj.name}{" "}
-                      <span className="text-base font-normal text-ink-muted">
-                        ({lang === "zh" ? seqObj.name : seqObj.zhName})
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                      {lang === "zh" && zhPower ? zhPower : seqObj.power}
-                    </p>
-                    {seqObj.actingTip && (
-                      <div className="mt-3 rounded-lg border border-gold/25 bg-gold/10 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink">
-                        <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-gold" />
-                        <span className="font-semibold text-gold">
-                          {t("Acting Rule:", "扮演法则：")}{" "}
-                        </span>
-                        {lang === "zh" && zhTip ? zhTip : seqObj.actingTip}
-                      </div>
-                    )}
-                    <div className="mt-3.5 border-t border-line/12 pt-3 text-sm text-ink-muted">
-                      {t("Representative:", "代表人物：")}{" "}
-                      <SpoilerGate
-                        requiredLevel={seqObj.characterSpoiler}
-                        inline
-                        label={
-                          seqObj.characterSpoiler === "mid"
-                            ? t("Mid Lore", "中期剧透")
-                            : t("Late Lore", "后期剧透")
-                        }
-                      >
-                        <span className="font-semibold text-ink">
-                          {seqObj.notableCharacter}
-                        </span>
-                      </SpoilerGate>
-                    </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                            {t(`Sequence ${seqObj.seq}`, `序列 ${seqObj.seq}`)}
+                          </span>
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                              TIER_STYLES[seqObj.tier]
+                            }`}
+                          >
+                            {lang === "zh" ? TIER_ZH[seqObj.tier] : seqObj.tier}
+                          </span>
+                        </div>
+                        <div className="mt-2 font-cormorant text-2xl font-bold text-ink">
+                          {lang === "zh" ? seqObj.zhName : seqObj.name}{" "}
+                          <span className="text-base font-normal text-ink-muted">
+                            ({lang === "zh" ? seqObj.name : seqObj.zhName})
+                          </span>
+                        </div>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                          {lang === "zh" && zhPower ? zhPower : seqObj.power}
+                        </p>
+                        {seqObj.actingTip && (
+                          <div className="mt-3 rounded-lg border border-gold/25 bg-gold/10 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink">
+                            <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-gold" />
+                            <span className="font-semibold text-gold">
+                              {t("Acting Rule:", "扮演法则：")}{" "}
+                            </span>
+                            {lang === "zh" && zhTip ? zhTip : seqObj.actingTip}
+                          </div>
+                        )}
+                        <div className="mt-3.5 border-t border-line/12 pt-3 text-sm text-ink-muted">
+                          {t("Representative:", "代表人物：")}{" "}
+                          <SpoilerGate
+                            requiredLevel={seqObj.characterSpoiler}
+                            inline
+                            label={
+                              seqObj.characterSpoiler === "mid"
+                                ? t("Mid Lore", "中期剧透")
+                                : t("Late Lore", "后期剧透")
+                            }
+                          >
+                            <span className="font-semibold text-ink">
+                              {seqObj.notableCharacter}
+                            </span>
+                          </SpoilerGate>
+                        </div>
+                      </m.div>
+                    </AnimatePresence>
                   </div>
                 );
               })()}
@@ -846,13 +859,20 @@ export function PathwaySanctuary() {
                       playTick();
                       setTierFilter(tItem.id);
                     }}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                    className={`relative rounded-full px-3.5 py-1 text-xs font-medium transition ${
                       tierFilter === tItem.id
-                        ? "border-gold bg-gold/15 text-ink font-semibold"
-                        : "border-line/12 bg-stage/55 text-ink-secondary hover:border-line/25 hover:text-ink"
+                        ? "text-ink font-semibold"
+                        : "border border-line/12 bg-stage/55 text-ink-secondary hover:border-line/25 hover:text-ink"
                     }`}
                   >
-                    {tItem.label}
+                    {tierFilter === tItem.id && (
+                      <m.span
+                        layoutId="seq-tier-pill"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-0 rounded-full border border-gold bg-gold/15"
+                      />
+                    )}
+                    <span className="relative z-10">{tItem.label}</span>
                   </button>
                 ))}
               </div>

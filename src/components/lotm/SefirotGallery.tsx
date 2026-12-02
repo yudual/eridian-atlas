@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { SEFIROT, PATHWAYS, Sefirah } from "@/data/lotm";
 import { AnalogyCard } from "@/components/AnalogyCard";
+import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { dispatchFocus, useFocusTarget } from "@/lib/focusBus";
+import { dispatchFocus, pulseSectionHighlight, useFocusTarget } from "@/lib/focusBus";
 import { LOTM_PATHWAYS_ZH, LOTM_SEFIROT_ZH } from "@/data/zh-lore";
 
 function SefirahTotem({
@@ -149,6 +151,7 @@ export function SefirotGallery() {
     const el = document.getElementById("pathways");
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
+      pulseSectionHighlight("pathways");
     }
   };
 
@@ -159,7 +162,7 @@ export function SefirotGallery() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Header + Dynamic Analogy */}
-        <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
+        <Reveal className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               {t("03 · Above the Sequences", "03 · 序列之上 · 旧日支柱")}
@@ -189,7 +192,7 @@ export function SefirotGallery() {
               )}
             />
           </div>
-        </div>
+        </Reveal>
 
         {/* Equal-Height Sefirot Plaque Grid */}
         <div className="surface-plate mt-8 rounded-2xl p-4 sm:mt-10 sm:p-8">
@@ -328,56 +331,66 @@ export function SefirotGallery() {
 
               {/* Right: Above-the-Sequence Dossier */}
               <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-md border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-gold">
-                    {lang === "zh"
-                      ? LOTM_SEFIROT_ZH[activeSefirah.id]?.pillarStatus ?? activeSefirah.pillarStatus
-                      : activeSefirah.pillarStatus}
-                  </span>
-                  <span className="text-xs font-medium text-ink-muted">
-                    {t("Domain:", "核心领域：")}{" "}
-                    {lang === "zh"
-                      ? LOTM_SEFIROT_ZH[activeSefirah.id]?.domain ?? activeSefirah.domain
-                      : activeSefirah.domain}
-                  </span>
-                </div>
-
-                <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
-                  {lang === "zh" ? activeSefirah.zhName : activeSefirah.name}{" "}
-                  <span className="text-lg font-normal text-gold">
-                    ({lang === "zh" ? activeSefirah.name : activeSefirah.zhName})
-                  </span>
-                </h3>
-
-                <p className="mt-3 text-[15.5px] leading-relaxed text-ink-secondary">
-                  {lang === "zh"
-                    ? LOTM_SEFIROT_ZH[activeSefirah.id]?.description ?? activeSefirah.description
-                    : activeSefirah.description}
-                </p>
-
-                <div className="mt-5">
-                  <SpoilerGate
-                    requiredLevel={activeSefirah.spoilerLevel}
-                    label={t("Great Old One Title", "旧日支配者尊名剧透")}
+                <AnimatePresence mode="wait">
+                  <m.div
+                    key={activeSefirah.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
                   >
-                    <div className="rounded-xl border border-gold/30 bg-surface p-4">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-gold">
-                        {t("Above the Sequence Title", "旧日支配者位格")}
-                      </div>
-                      <div className="mt-1 font-cinzel text-xl font-bold text-ink">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="rounded-md border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-gold">
                         {lang === "zh"
-                          ? LOTM_SEFIROT_ZH[activeSefirah.id]?.greatOldOne ?? activeSefirah.greatOldOne
-                          : activeSefirah.greatOldOne}
-                      </div>
-                      <p className="mt-1.5 text-sm text-ink-secondary">
-                        {t("Governs:", "统御途径：")}{" "}
-                        {governedPathways
-                          .map((p) => (lang === "zh" ? p.zhName : p.name))
-                          .join(" · ")}
-                      </p>
+                          ? LOTM_SEFIROT_ZH[activeSefirah.id]?.pillarStatus ?? activeSefirah.pillarStatus
+                          : activeSefirah.pillarStatus}
+                      </span>
+                      <span className="text-xs font-medium text-ink-muted">
+                        {t("Domain:", "核心领域：")}{" "}
+                        {lang === "zh"
+                          ? LOTM_SEFIROT_ZH[activeSefirah.id]?.domain ?? activeSefirah.domain
+                          : activeSefirah.domain}
+                      </span>
                     </div>
-                  </SpoilerGate>
-                </div>
+
+                    <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
+                      {lang === "zh" ? activeSefirah.zhName : activeSefirah.name}{" "}
+                      <span className="text-lg font-normal text-gold">
+                        ({lang === "zh" ? activeSefirah.name : activeSefirah.zhName})
+                      </span>
+                    </h3>
+
+                    <p className="mt-3 text-[15.5px] leading-relaxed text-ink-secondary">
+                      {lang === "zh"
+                        ? LOTM_SEFIROT_ZH[activeSefirah.id]?.description ?? activeSefirah.description
+                        : activeSefirah.description}
+                    </p>
+
+                    <div className="mt-5">
+                      <SpoilerGate
+                        requiredLevel={activeSefirah.spoilerLevel}
+                        label={t("Great Old One Title", "旧日支配者尊名剧透")}
+                      >
+                        <div className="rounded-xl border border-gold/30 bg-surface p-4">
+                          <div className="text-xs font-semibold uppercase tracking-wider text-gold">
+                            {t("Above the Sequence Title", "旧日支配者位格")}
+                          </div>
+                          <div className="mt-1 font-cinzel text-xl font-bold text-ink">
+                            {lang === "zh"
+                              ? LOTM_SEFIROT_ZH[activeSefirah.id]?.greatOldOne ?? activeSefirah.greatOldOne
+                              : activeSefirah.greatOldOne}
+                          </div>
+                          <p className="mt-1.5 text-sm text-ink-secondary">
+                            {t("Governs:", "统御途径：")}{" "}
+                            {governedPathways
+                              .map((p) => (lang === "zh" ? p.zhName : p.name))
+                              .join(" · ")}
+                          </p>
+                        </div>
+                      </SpoilerGate>
+                    </div>
+                  </m.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>

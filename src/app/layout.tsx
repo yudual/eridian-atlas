@@ -5,6 +5,8 @@ import { SpoilerProvider } from "@/context/SpoilerContext";
 import { SoundProvider } from "@/context/SoundContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { MotionProvider } from "@/components/MotionPrimitives";
+import { PageTransition } from "@/components/PageTransition";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
@@ -81,12 +83,28 @@ export const metadata: Metadata = {
     title: "MERIDIAN — 诡秘之主 & 蛊真人交互式设定图鉴",
     description:
       "中英双语、防剧透的《诡秘之主》22途径/源质/塔罗会图解与《蛊真人》九转境界/五域两天/十大尊者百科。",
+    images: [
+      {
+        url: "/og-cover.png",
+        width: 1200,
+        height: 630,
+        alt: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "MERIDIAN — 诡秘之主 & 蛊真人 Visual Atlas",
     description:
       "Interactive bilingual visual atlas for Lord of the Mysteries (诡秘之主) & Reverend Insanity (蛊真人).",
+    images: [
+      {
+        url: "/og-cover.png",
+        width: 1200,
+        height: 630,
+        alt: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
+      },
+    ],
   },
   other: {
     "google-adsense-account": "ca-pub-7060661031618843",
@@ -117,18 +135,22 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-[100dvh] bg-canvas font-sans text-ink antialiased selection:bg-gold/25 selection:text-ink">
-        <ThemeProvider>
-          <LanguageProvider>
-            <SoundProvider>
-              <SpoilerProvider>
-                <Navbar />
-                <main className="min-h-[calc(100dvh-4rem)]">{children}</main>
-                <Footer />
-                <BackToTop />
-              </SpoilerProvider>
-            </SoundProvider>
-          </LanguageProvider>
-        </ThemeProvider>
+        <MotionProvider>
+          <ThemeProvider>
+            <LanguageProvider>
+              <SoundProvider>
+                <SpoilerProvider>
+                  <Navbar />
+                  <main className="min-h-[calc(100dvh-4rem)]">
+                    <PageTransition>{children}</PageTransition>
+                  </main>
+                  <Footer />
+                  <BackToTop />
+                </SpoilerProvider>
+              </SoundProvider>
+            </LanguageProvider>
+          </ThemeProvider>
+        </MotionProvider>
       </body>
     </html>
   );

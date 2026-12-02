@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LotmHero } from "@/components/lotm/LotmHero";
 import { PathwaySanctuary } from "@/components/lotm/PathwaySanctuary";
+import { PathwayQuiz } from "@/components/lotm/PathwayQuiz";
 import { SefirotGallery } from "@/components/lotm/SefirotGallery";
 import { EpochStratigraphy } from "@/components/lotm/EpochStratigraphy";
 import { TarotTable } from "@/components/lotm/TarotTable";
@@ -87,6 +88,8 @@ export default function LordOfTheMysteriesPage() {
       <LotmHero />
 
       <PathwaySanctuary />
+
+      <PathwayQuiz />
 
       <AdSlot slotLabel="In-Content Exhibition Ad Slot — Lord of the Mysteries Lore Guide" />
 
