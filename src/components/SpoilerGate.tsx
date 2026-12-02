@@ -1,0 +1,157 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { Eye, EyeOff, Lock } from "lucide-react";
+import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
+
+interface SpoilerGateProps {
+  requiredLevel: SpoilerLevel;
+  label?: string;
+  children: React.ReactNode;
+  inline?: boolean;
+  theme?: "lotm" | "ri";
+  className?: string;
+}
+
+const DEFAULT_LABELS: Record<SpoilerLevel, string> = {
+  safe: "Vol. 1 Safe",
+  mid: "Vol. 2–4 Spoiler",
+  full: "Endgame Lore Spoiler",
+};
+
+export function SpoilerGate({
+  requiredLevel,
+  label,
+  children,
+  inline = false,
+  theme = "lotm",
+  className = "",
+}: SpoilerGateProps) {
+  const { level, isRevealed } = useSpoiler();
+  const [localReveal, setLocalReveal] = useState(false);
+
+  // Reset local override if user changes global Spoiler Shield
+  useEffect(() => {
+    setLocalReveal(false);
+  }, [level]);
+
+  const globallyUnlocked = isRevealed(requiredLevel);
+  const unlocked = globallyUnlocked || localReveal;
+  const isRi = theme === "ri";
+
+  if (unlocked) {
+    // If unlocked only via manual click, allow user to re-hide cleanly
+    if (!globallyUnlocked && localReveal) {
+      if (inline) {
+        return (
+          <span className={`inline-flex items-center gap-1.5 ${className}`}>
+            <span>{children}</span>
+            <button
+              type="button"
+              onClick={() => setLocalReveal(false)}
+              title="Re-hide this spoiler"
+              className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[10px] transition ${
+                isRi
+                  ? "border-cinnabar/35 bg-cinnabar/10 text-red-200 hover:border-cinnabar"
+                  : "border-gold/30 bg-gold/10 text-gold-bright hover:border-gold"
+              }`}
+            >
+              <EyeOff className="h-2.5 w-2.5" />
+              Hide
+            </button>
+          </span>
+        );
+      }
+
+      return (
+        <div className={`relative ${className}`}>
+          <div className="mb-1.5 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setLocalReveal(false)}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider transition ${
+                isRi
+                  ? "border-cinnabar/40 bg-cinnabar/15 text-red-200 hover:border-cinnabar"
+                  : "border-gold/35 bg-gold/10 text-gold-bright hover:border-gold"
+              }`}
+            >
+              <EyeOff className="h-3 w-3" />
+              Re-hide
+            </button>
+          </div>
+          {children}
+        </div>
+      );
+    }
+
+    return <span className={className}>{children}</span>;
+  }
+
+  const badgeText = label ?? DEFAULT_LABELS[requiredLevel];
+
+  if (inline) {
+    return (
+      <button
+        type="button"
+        onClick={() => setLocalReveal(true)}
+        title="Click to reveal this spoiler"
+        className={`group inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-xs transition ${
+          isRi
+            ? "border-cinnabar/30 bg-[#170F0E]/90 text-red-200/85 hover:border-cinnabar hover:text-red-100"
+            : "border-gold/25 bg-[#121521]/90 text-gold/80 hover:border-gold/60 hover:text-gold"
+        } ${className}`}
+      >
+        <Lock className={`h-3 w-3 ${isRi ? "text-cinnabar" : "text-gold/70"}`} />
+        <span className="select-none opacity-60 blur-[3px] transition group-hover:blur-[1.5px]">
+          Redacted Lore
+        </span>
+        <span
+          className={`text-[10px] uppercase tracking-wider ${
+            isRi ? "text-red-200" : "text-gold/90"
+          }`}
+        >
+          [{badgeText}]
+        </span>
+      </button>
+    );
+  }
+
+  return (
+    <div
+      className={`relative overflow-hidden rounded-lg border p-3 ${
+        isRi
+          ? "border-cinnabar/25 bg-[#120D0C]/90"
+          : "border-white/10 bg-[#0D0F17]/90"
+      } ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none opacity-25 blur-[6px] filter"
+      >
+        {children}
+      </div>
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-gradient-to-b from-[#08090D]/70 via-[#0D0F16]/85 to-[#08090D]/80 px-3 text-center backdrop-blur-[2px]">
+        <div
+          className={`flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] ${
+            isRi ? "text-[#F2877E]" : "text-gold"
+          }`}
+        >
+          <Lock className="h-3.5 w-3.5" />
+          <span>{badgeText}</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setLocalReveal(true)}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
+            isRi
+              ? "border-cinnabar/50 bg-cinnabar/15 text-red-100 hover:border-cinnabar hover:bg-cinnabar/25"
+              : "border-gold/40 bg-gold/10 text-gold-bright hover:border-gold hover:bg-gold/20"
+          }`}
+        >
+          <Eye className="h-3.5 w-3.5" />
+          Reveal Entry
+        </button>
+      </div>
+    </div>
+  );
+}

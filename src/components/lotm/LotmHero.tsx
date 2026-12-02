@@ -1,0 +1,399 @@
+"use client";
+
+import React, { useState } from "react";
+import { CORE_RULES } from "@/data/lotm";
+import { AmbientCanvas } from "@/components/AmbientCanvas";
+import { AnalogyCard } from "@/components/AnalogyCard";
+import { SpoilerGate } from "@/components/SpoilerGate";
+import { useSound } from "@/context/SoundContext";
+
+interface StarNode {
+  id: string;
+  label: string;
+  zhLabel: string;
+  cx: number;
+  cy: number;
+  note: string;
+}
+
+const STAR_NODES: StarNode[] = [
+  {
+    id: "crimson-moon",
+    label: "Crimson Moon",
+    zhLabel: "绯红之月",
+    cx: 214,
+    cy: 42,
+    note: "Every transmigration and eldritch ritual echoes beneath Backlund's crimson moonlight.",
+  },
+  {
+    id: "sefirah-castle",
+    label: "Grey Fog & Sefirah",
+    zhLabel: "灰雾源堡",
+    cx: 130,
+    cy: 30,
+    note: "A mysterious realm above the spirit world—the origin of Klein's Luck Enhancement Ritual.",
+  },
+  {
+    id: "zhou",
+    label: "Zhou Mingrui → Klein",
+    zhLabel: "穿越者克莱恩",
+    cx: 130,
+    cy: 96,
+    note: "Awakens in 1349 Iron Age with a bullet hole in his temple and a diary in Chinese.",
+  },
+];
+
+const STORY_ACTS = [
+  {
+    act: "ACT I",
+    title: "Tingen Nighthawks",
+    sub: "Vol. 1 · Ch. 1–213",
+    desc: "Detective mystery, bread prices, and learning the Acting Method as a mortal Seer.",
+    spoiler: "safe" as const,
+  },
+  {
+    act: "ACT II",
+    title: "Grey Fog & Tarot Club",
+    sub: "Vol. 2 · Backlund",
+    desc: "Klein masquerades as 'The Fool' above the fog while surviving industrial class conspiracies.",
+    spoiler: "safe" as const,
+  },
+  {
+    act: "ACT III",
+    title: "High Seas & Demigod",
+    sub: "Vol. 3–5 · Gehrman Sparrow",
+    desc: "Bounty hunting across treacherous oceans as Angel-level factions trigger continental war.",
+    spoiler: "mid" as const,
+  },
+  {
+    act: "ACT IV",
+    title: "Apocalypse & Apotheosis",
+    sub: "Vol. 6–8 · Sequence 0",
+    desc: "Excavating Chernobyl's truth and racing Amon for the Lord of the Mysteries throne.",
+    spoiler: "full" as const,
+  },
+];
+
+function RuleDiagram({ id }: { id: string }) {
+  if (id === "acting") {
+    return (
+      <svg viewBox="0 0 120 44" className="h-10 w-28 shrink-0">
+        <circle cx="38" cy="22" r="14" fill="none" stroke="#E8C476" strokeWidth="1.4" strokeDasharray="3 2" />
+        <circle cx="54" cy="22" r="14" fill="none" stroke="#9DE2EE" strokeWidth="1.4" />
+        <text x="76" y="25" fill="#E8C476" fontSize="8" fontFamily="monospace">
+          SYNC 100%
+        </text>
+      </svg>
+    );
+  }
+  if (id === "conservation") {
+    return (
+      <svg viewBox="0 0 120 44" className="h-10 w-28 shrink-0">
+        <circle cx="30" cy="22" r="9" fill="none" stroke="#E8C476" strokeWidth="1.4" />
+        <circle cx="86" cy="22" r="9" fill="none" stroke="#D3A6F4" strokeWidth="1.4" />
+        <path d="M41 16 Q58 6 75 16" fill="none" stroke="#E8C476" strokeWidth="1.3" />
+        <path d="M75 28 Q58 38 41 28" fill="none" stroke="#D3A6F4" strokeWidth="1.3" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 120 44" className="h-10 w-28 shrink-0">
+      <rect x="12" y="16" width="96" height="10" rx="5" fill="#141622" stroke="#555C73" strokeWidth="1" />
+      <rect x="14" y="18" width="66" height="6" rx="3" fill="#D64545" />
+      <line x1="84" y1="11" x2="84" y2="31" stroke="#E8C476" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+export function LotmHero() {
+  const { playTick } = useSound();
+  const [selectedRuleId, setSelectedRuleId] = useState<string>(CORE_RULES[0].id);
+  const [selectedStarId, setSelectedStarId] = useState<string>(STAR_NODES[1].id);
+
+  const activeStar =
+    STAR_NODES.find((s) => s.id === selectedStarId) ?? STAR_NODES[1];
+
+  return (
+    <section
+      id="overview"
+      className="relative overflow-hidden bg-gradient-to-b from-[#07080D] via-[#0B0D16] to-[#08090D] pb-20 pt-14 sm:pb-24 sm:pt-20"
+    >
+      {/* Drifting Grey Fog Dust */}
+      <div className="absolute inset-0 opacity-85">
+        <AmbientCanvas accent="gold" density={55} />
+      </div>
+
+      {/* Crimson Moon Ambient Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-crimson/25 blur-3xl sm:right-12 sm:top-6 sm:h-96 sm:w-96"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          {/* Left: Title + Hook + Stats */}
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-gold-bright">
+              EXHIBITION NO. 01 · 诡秘之主
+            </div>
+
+            <h1 className="mt-5 font-cinzel text-4xl font-bold tracking-wider text-metallic-gold text-glow-gold sm:text-6xl">
+              LORD OF THE MYSTERIES
+            </h1>
+
+            <p className="mt-4 max-w-2xl font-cormorant text-xl italic leading-relaxed text-[#D8D3C8] sm:text-2xl">
+              “A Chinese history graduate wakes up in a gaslamp Victorian world
+              of steam engines, secret cults, and cosmic horror—and climbs from
+              mortal Seer to the ruler above the Grey Fog.”
+            </p>
+
+            {/* Quick Stat Strip */}
+            <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 border-y border-white/10 py-4">
+              <div>
+                <div className="font-cinzel text-2xl font-bold text-gold">
+                  22
+                </div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8E93A4]">
+                  Beyonder Pathways
+                </div>
+              </div>
+              <div>
+                <div className="font-cinzel text-2xl font-bold text-gold">
+                  220
+                </div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8E93A4]">
+                  Total Sequences
+                </div>
+              </div>
+              <div>
+                <div className="font-cinzel text-2xl font-bold text-gold">
+                  9
+                </div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8E93A4]">
+                  Primordial Sefirot
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href="#pathways"
+                onClick={() => playTick()}
+                className="btn-luxury-gold rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-gold-bright"
+              >
+                Explore 22 Pathways
+              </a>
+              <a
+                href="#tarot-club"
+                onClick={() => playTick()}
+                className="surface-plate rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#E9E4D8] hover:border-gold/50"
+              >
+                Enter Tarot Club
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Interactive Constellation Diorama + AnalogyCard */}
+          <div className="flex flex-col items-center gap-5 lg:col-span-5">
+            <div className="surface-stage relative flex w-full flex-col items-center justify-between rounded-2xl p-5">
+              <div className="flex w-full items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E93A4]">
+                <span>Interactive Constellation</span>
+                <span className="text-gold/80">Click nodes</span>
+              </div>
+
+              <svg viewBox="0 0 260 175" className="mt-2 h-44 w-full">
+                <defs>
+                  <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                {/* Three glowing pillars */}
+                <line x1="80" y1="168" x2="80" y2="90" stroke="#F3D37A" strokeWidth="9" strokeOpacity="0.16" />
+                <line x1="130" y1="168" x2="130" y2="72" stroke="#D3A6F4" strokeWidth="9" strokeOpacity="0.2" />
+                <line x1="180" y1="168" x2="180" y2="90" stroke="#9DE2EE" strokeWidth="9" strokeOpacity="0.16" />
+
+                {/* Crimson Moon orb */}
+                <circle
+                  cx="214"
+                  cy="42"
+                  r="14"
+                  fill="#9B2C2C"
+                  fillOpacity={selectedStarId === "crimson-moon" ? "0.7" : "0.35"}
+                  stroke="#D64545"
+                  strokeWidth={selectedStarId === "crimson-moon" ? "1.6" : "0.9"}
+                />
+
+                {/* Constellation Figure */}
+                <g filter="url(#starGlow)" stroke="#F6DDA0" strokeWidth="1.7" fill="none">
+                  <polygon points="130,18 140,30 130,42 120,30" />
+                  <line x1="130" y1="42" x2="130" y2="96" />
+                  <polyline points="92,76 112,56 130,54 148,56 168,76" />
+                  <polyline points="108,144 120,114 130,96 140,114 152,144" />
+                </g>
+
+                {/* Connecting tether to moon */}
+                <line
+                  x1="140"
+                  y1="30"
+                  x2="200"
+                  y2="40"
+                  stroke="#D64545"
+                  strokeOpacity="0.5"
+                  strokeDasharray="3 3"
+                />
+
+                {/* Interactive Clickable Star Anchor Nodes */}
+                {STAR_NODES.map((node) => {
+                  const active = node.id === selectedStarId;
+                  return (
+                    <g
+                      key={node.id}
+                      className="cursor-pointer"
+                      onClick={() => {
+                        playTick();
+                        setSelectedStarId(node.id);
+                      }}
+                    >
+                      <circle
+                        cx={node.cx}
+                        cy={node.cy}
+                        r={active ? 14 : 11}
+                        fill="transparent"
+                      />
+                      <circle
+                        cx={node.cx}
+                        cy={node.cy}
+                        r={active ? 6.5 : 4.5}
+                        fill={
+                          node.id === "crimson-moon"
+                            ? "#F2877E"
+                            : "#FFF4D1"
+                        }
+                        stroke={active ? "#E8C476" : "transparent"}
+                        strokeWidth="2"
+                        filter="url(#starGlow)"
+                      />
+                    </g>
+                  );
+                })}
+              </svg>
+
+              {/* Floating Annotation Bar */}
+              <div className="mt-2 w-full rounded-xl border border-white/10 bg-[#0A0C12]/90 px-3.5 py-2.5 text-left">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-gold">
+                    {activeStar.label}
+                  </span>
+                  <span className="font-mono text-[10px] text-[#7E8498]">
+                    {activeStar.zhLabel}
+                  </span>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#C8C4BA]">
+                  {activeStar.note}
+                </p>
+              </div>
+            </div>
+
+            <AnalogyCard
+              label="THE CORE PREMISE"
+              headline="Steampunk Sherlock Holmes Meets Eldritch Lovecraft"
+              subtext="No mindless power-ups. Every step toward godhood risks losing your humanity to ancient remnant wills."
+              className="w-full"
+            />
+          </div>
+        </div>
+
+        {/* 4-Act Story at a Glance Strip */}
+        <div className="mt-14">
+          <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E93A4]">
+            <span>Story at a Glance · 4 Acts</span>
+            <span className="text-gold/75">Acts III–IV Protected by Shield</span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {STORY_ACTS.map((item) => (
+              <div
+                key={item.act}
+                className="surface-plate rounded-xl p-4"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px]">
+                  <span className="text-gold">{item.act}</span>
+                  <span className="text-[#7E8498]">{item.sub}</span>
+                </div>
+                <div className="mt-1.5 font-cinzel text-sm font-bold text-[#F7F3EA]">
+                  {item.title}
+                </div>
+                <div className="mt-2">
+                  <SpoilerGate
+                    requiredLevel={item.spoiler}
+                    label={`${item.act} Plot`}
+                  >
+                    <p className="text-xs leading-relaxed text-[#A7ACB9]">
+                      {item.desc}
+                    </p>
+                  </SpoilerGate>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 3 Clickable Core World Rules with Micro-Diagrams */}
+        <div className="mt-12">
+          <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E93A4]">
+            Three Iron Laws of the Beyonder World (Click to inspect diagram)
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {CORE_RULES.map((rule) => {
+              const active = rule.id === selectedRuleId;
+              return (
+                <button
+                  key={rule.id}
+                  type="button"
+                  onClick={() => {
+                    playTick();
+                    setSelectedRuleId(rule.id);
+                  }}
+                  className={`rounded-xl p-5 text-left transition-all ${
+                    active
+                      ? "surface-plate-gold"
+                      : "surface-plate hover:border-white/25"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-cinzel text-base font-bold text-[#F7F3EA]">
+                      {rule.title}
+                    </span>
+                    <span className="font-mono text-[11px] text-gold/80">
+                      {rule.zhTitle}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[#B6BAC9]">
+                    {rule.summary}
+                  </p>
+                  {active && (
+                    <div className="mt-3 space-y-2.5 border-t border-white/10 pt-3">
+                      <div className="flex items-center justify-between rounded-lg border border-white/10 bg-black/30 px-3 py-1.5">
+                        <RuleDiagram id={rule.id} />
+                        <span className="font-mono text-[9px] uppercase tracking-wider text-gold/80">
+                          Law Diagram
+                        </span>
+                      </div>
+                      <p className="text-xs leading-relaxed text-gold-bright/90">
+                        {rule.detail}
+                      </p>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

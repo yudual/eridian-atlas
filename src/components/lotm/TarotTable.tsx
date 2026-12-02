@@ -1,0 +1,374 @@
+"use client";
+
+import React, { useCallback, useState } from "react";
+import { Network, RotateCw, Sparkles, Table2 } from "lucide-react";
+import { RELATIONSHIP_NODES, TAROT_CLUB, TarotSeat } from "@/data/lotm";
+import { SpoilerGate } from "@/components/SpoilerGate";
+import { RelationshipMap } from "@/components/lotm/RelationshipMap";
+import { useSound } from "@/context/SoundContext";
+import { useFocusTarget } from "@/lib/focusBus";
+
+export function TarotTable() {
+  const { playFlip, playTick, playChime } = useSound();
+  const [viewMode, setViewMode] = useState<"table" | "map">("table");
+  const [selectedId, setSelectedId] = useState<string>("fool-seat");
+  const [selectedRelId, setSelectedRelId] = useState<string>("klein");
+  const [flipped, setFlipped] = useState<boolean>(false);
+  const [chantActive, setChantActive] = useState<boolean>(false);
+
+  const handleTarotFocus = useCallback((id: string) => {
+    if (TAROT_CLUB.some((s) => s.id === id)) {
+      setViewMode("table");
+      setSelectedId(id);
+      setFlipped(false);
+    }
+  }, []);
+
+  const handleRelFocus = useCallback((id: string) => {
+    if (RELATIONSHIP_NODES.some((n) => n.id === id)) {
+      setViewMode("map");
+      setSelectedRelId(id);
+    }
+  }, []);
+
+  useFocusTarget("tarot", handleTarotFocus);
+  useFocusTarget("relationship", handleRelFocus);
+
+  const activeSeat: TarotSeat =
+    TAROT_CLUB.find((s) => s.id === selectedId) ?? TAROT_CLUB[0];
+
+  // Exact 1 (head) + 4 (left) + 4 (right) + 1 (foot: The World) visual symmetry
+  const headSeat = TAROT_CLUB[0]; // The Fool
+  const footSeat = TAROT_CLUB.find((s) => s.id === "world") ?? TAROT_CLUB[5];
+  const leftSeats = [
+    TAROT_CLUB.find((s) => s.id === "justice"),
+    TAROT_CLUB.find((s) => s.id === "sun"),
+    TAROT_CLUB.find((s) => s.id === "hermit"),
+    TAROT_CLUB.find((s) => s.id === "judgement"),
+  ].filter((s): s is TarotSeat => Boolean(s));
+
+  const rightSeats = [
+    TAROT_CLUB.find((s) => s.id === "hanged-man"),
+    TAROT_CLUB.find((s) => s.id === "magician"),
+    TAROT_CLUB.find((s) => s.id === "moon"),
+    TAROT_CLUB.find((s) => s.id === "star"),
+  ].filter((s): s is TarotSeat => Boolean(s));
+
+  const handleSelectSeat = (seat: TarotSeat) => {
+    playTick();
+    setSelectedId(seat.id);
+    setFlipped(false);
+  };
+
+  const toggleFlip = () => {
+    playFlip();
+    setFlipped((f) => !f);
+  };
+
+  return (
+    <section
+      id="tarot-club"
+      className="relative bg-gradient-to-b from-[#08090D] via-[#0E1019] to-[#08090D] pb-20 sm:pb-24"
+    >
+      <div className="hairline-divider mb-20 sm:mb-24" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
+              05 · ABOVE THE GREY FOG
+            </span>
+            <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
+              Tarot Club &amp; Character Constellation
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
+              Switch between the Monday Grey Fog gathering around the bronze
+              table and the full-story character relationship constellation.
+            </p>
+          </div>
+
+          {/* Dual View Switcher */}
+          <div className="inline-flex w-fit items-center gap-1 rounded-full border border-white/15 bg-[#0B0D14] p-1">
+            <button
+              type="button"
+              onClick={() => {
+                playTick();
+                setViewMode("table");
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition ${
+                viewMode === "table"
+                  ? "bg-gold/20 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.28)]"
+                  : "text-[#8E93A4] hover:text-white"
+              }`}
+            >
+              <Table2 className="h-3.5 w-3.5" />
+              Bronze Table
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playChime();
+                setViewMode("map");
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition ${
+                viewMode === "map"
+                  ? "bg-gold/20 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.28)]"
+                  : "text-[#8E93A4] hover:text-white"
+              }`}
+            >
+              <Network className="h-3.5 w-3.5" />
+              Relationship Web
+            </button>
+          </div>
+        </div>
+
+        {viewMode === "map" ? (
+          <RelationshipMap
+            selectedNodeId={selectedRelId}
+            onSelectNode={setSelectedRelId}
+          />
+        ) : (
+          <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
+            {/* Left: Symmetric 1+4+4+1 Bronze Long Table */}
+            <div className="surface-stage relative overflow-hidden rounded-2xl p-6 sm:p-8 lg:col-span-7">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(232,196,118,0.12),transparent_65%)]"
+              />
+
+              <div className="relative z-10 flex flex-col items-center">
+                {/* Head of Table: Mr. Fool */}
+                <button
+                  type="button"
+                  onClick={() => handleSelectSeat(headSeat)}
+                  className={`flex flex-col items-center rounded-lg border px-5 py-2.5 transition-all ${
+                    selectedId === headSeat.id
+                      ? "border-gold bg-gold/15 shadow-[0_0_28px_rgba(232,196,118,0.28)]"
+                      : "border-white/15 bg-[#11141E]/80 hover:border-gold/50"
+                  }`}
+                >
+                  <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-gold">
+                    Head Seat · Ruler
+                  </span>
+                  <span className="mt-0.5 font-cinzel text-sm font-bold text-white">
+                    {headSeat.codename} ({headSeat.zhCodename})
+                  </span>
+                </button>
+
+                {/* Table + Symmetric 4 Left & 4 Right Chairs */}
+                <div className="my-4 grid w-full max-w-xl grid-cols-12 items-stretch gap-3">
+                  <div className="col-span-4 flex flex-col justify-between gap-2.5">
+                    {leftSeats.map((seat) => {
+                      const active = seat.id === selectedId;
+                      return (
+                        <button
+                          key={seat.id}
+                          type="button"
+                          onClick={() => handleSelectSeat(seat)}
+                          className={`rounded-md border px-2.5 py-2 text-left transition ${
+                            active
+                              ? "border-gold bg-gold/15 text-gold-bright shadow-[0_0_18px_rgba(232,196,118,0.2)]"
+                              : "border-white/10 bg-[#10131C]/80 text-[#C8C4BA] hover:border-white/30"
+                          }`}
+                        >
+                          <div className="font-cinzel text-xs font-semibold">
+                            {seat.codename}
+                          </div>
+                          <div className="font-mono text-[9px] text-[#8E93A4]">
+                            {seat.zhCodename}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Central Luminous Bronze Long Table */}
+                  <div className="col-span-4 flex items-center justify-center py-1">
+                    <div className="relative flex h-full min-h-[220px] w-full flex-col items-center justify-center rounded-sm border-2 border-gold/65 bg-gradient-to-b from-[#3A2D18]/80 via-[#241C10]/90 to-[#18120B]/95 px-2 shadow-[0_0_40px_rgba(232,196,118,0.16)]">
+                      <div className="h-3/4 w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent" />
+                      <span className="absolute font-mono text-[9px] uppercase tracking-[0.26em] text-gold/75 [writing-mode:vertical-rl]">
+                        SEFIRAH CASTLE
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="col-span-4 flex flex-col justify-between gap-2.5">
+                    {rightSeats.map((seat) => {
+                      const active = seat.id === selectedId;
+                      return (
+                        <button
+                          key={seat.id}
+                          type="button"
+                          onClick={() => handleSelectSeat(seat)}
+                          className={`rounded-md border px-2.5 py-2 text-right transition ${
+                            active
+                              ? "border-gold bg-gold/15 text-gold-bright shadow-[0_0_18px_rgba(232,196,118,0.2)]"
+                              : "border-white/10 bg-[#10131C]/80 text-[#C8C4BA] hover:border-white/30"
+                          }`}
+                        >
+                          <div className="font-cinzel text-xs font-semibold">
+                            {seat.codename}
+                          </div>
+                          <div className="font-mono text-[9px] text-[#8E93A4]">
+                            {seat.zhCodename}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Foot of Table: The World */}
+                <button
+                  type="button"
+                  onClick={() => handleSelectSeat(footSeat)}
+                  className={`flex flex-col items-center rounded-lg border px-5 py-2 transition-all ${
+                    selectedId === footSeat.id
+                      ? "border-gold bg-gold/15 shadow-[0_0_24px_rgba(232,196,118,0.25)]"
+                      : "border-white/15 bg-[#11141E]/80 hover:border-gold/50"
+                  }`}
+                >
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E93A4]">
+                    Foot Seat · Blessed
+                  </span>
+                  <span className="mt-0.5 font-cinzel text-xs font-bold text-white">
+                    {footSeat.codename} ({footSeat.zhCodename})
+                  </span>
+                </button>
+              </div>
+
+              {/* Interactive Honorific Name Chant */}
+              <div className="relative z-10 mt-6 border-t border-white/10 pt-5 text-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playChime();
+                    setChantActive((v) => !v);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/10 px-4 py-1.5 text-xs font-medium text-gold-bright transition hover:bg-gold/20"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {chantActive
+                    ? "Hide The Fool's Honorific Name"
+                    : "Recite The Fool's Honorific Name"}
+                </button>
+
+                {chantActive && (
+                  <div className="mt-4 rounded-lg border border-gold/30 bg-[#08090D]/90 px-4 py-3 font-cormorant text-lg italic leading-relaxed text-gold-bright">
+                    “The Fool that doesn’t belong to this era;
+                    <br />
+                    The Mysterious Ruler above the Grey Fog;
+                    <br />
+                    The King of Yellow and Black who wields good luck.”
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right: Auto-Height 3D-Flippable Collector's Tarot Card */}
+            <div className="lg:col-span-5">
+              <div className="perspective-1200">
+                <div
+                  onClick={toggleFlip}
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Flip Tarot Card"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      toggleFlip();
+                    }
+                  }}
+                  className={`preserve-3d relative grid w-full cursor-pointer transition-transform duration-700 ${
+                    flipped ? "rotate-y-180" : ""
+                  }`}
+                >
+                  {/* FRONT: Public Persona (CSS Grid overlap prevents overflow clipping!) */}
+                  <div className="backface-hidden surface-plate-gold col-start-1 row-start-1 flex min-h-[390px] flex-col justify-between rounded-2xl p-7">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                          ARCANA · {activeSeat.zhCodename}
+                        </span>
+                        <span className="rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[10px] text-[#B8B4AA]">
+                          {activeSeat.pathway}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 font-cinzel text-3xl font-bold text-[#F7F3EA]">
+                        {activeSeat.codename}
+                      </h3>
+
+                      <div className="mt-5 rounded-lg border border-white/10 bg-[#08090D]/70 p-4">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                          Grey Fog Persona
+                        </div>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#D8D3C8]">
+                          {activeSeat.publicPersona}
+                        </p>
+                      </div>
+
+                      <blockquote className="mt-5 border-l-2 border-gold/60 pl-4 font-cormorant text-xl italic text-gold-bright">
+                        “{activeSeat.quote}”
+                      </blockquote>
+                    </div>
+
+                    <div className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-gold/50 bg-gold/10 py-2.5 text-xs font-semibold uppercase tracking-widest text-gold-bright transition hover:bg-gold/20">
+                      <RotateCw className="h-3.5 w-3.5" />
+                      Click Card · Reveal True Identity
+                    </div>
+                  </div>
+
+                  {/* BACK: True Identity + Chinese Fandom Nickname */}
+                  <div className="backface-hidden rotate-y-180 surface-plate-gold col-start-1 row-start-1 flex min-h-[390px] flex-col justify-between rounded-2xl p-7">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                          BEHIND THE FOG
+                        </span>
+                        <span className="font-mono text-[10px] text-[#8E93A4]">
+                          {activeSeat.faction}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 font-cinzel text-2xl font-bold text-gold-bright">
+                        {activeSeat.codename} — Unmasked
+                      </h3>
+
+                      <div
+                        className="mt-4"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <SpoilerGate
+                          requiredLevel={activeSeat.identitySpoiler}
+                          label="Identity Spoiler"
+                        >
+                          <div className="rounded-lg border border-gold/30 bg-[#08090D]/80 p-4 text-sm leading-relaxed text-[#E9E4D8]">
+                            {activeSeat.hiddenIdentity}
+                          </div>
+                        </SpoilerGate>
+                      </div>
+
+                      <div className="mt-4 rounded-lg border border-white/10 bg-white/[0.03] p-3.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                          Chinese Fandom Nickname
+                        </div>
+                        <p className="mt-1 font-cormorant text-lg font-semibold text-white">
+                          “{activeSeat.cnNickname}”
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#F4F1EA] transition hover:border-gold/50">
+                      <RotateCw className="h-3.5 w-3.5" />
+                      Click Card · Return to Front
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

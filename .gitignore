@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js build & static export outputs
+.next/
+out/
+
+# Local research notes (keep out of deployment repo)
+素材调研/
+
+# Environment & logs
+.env*
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# System & TypeScript cache
+.DS_Store
+tsconfig.tsbuildinfo

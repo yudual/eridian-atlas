@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  button:focus,
+  a:focus,
+  input:focus,
+  [tabindex]:focus {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 1.5px solid rgba(232, 196, 118, 0.72);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #08090d;
+  color: #f4f1ea;
+}
+
+body {
+  position: relative;
+  background-color: #08090d;
+  color: #f4f1ea;
+  overflow-x: hidden;
+  font-feature-settings: "ss01" on, "cv02" on;
+}
+
+/* Subtle matte stone / art-book paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Tactile museum surfaces */
+@layer components {
+  .surface-plate {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 23, 35, 0.88) 0%,
+      rgba(11, 13, 20, 0.94) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 14px 38px -18px rgba(0, 0, 0, 0.85);
+    transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+  }
+
+  .surface-plate-gold {
+    background:
+      radial-gradient(
+        120% 70% at 50% 0%,
+        rgba(232, 196, 118, 0.09) 0%,
+        transparent 62%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(22, 25, 38, 0.92) 0%,
+        rgba(10, 12, 19, 0.96) 100%
+      );
+    border: 1px solid rgba(232, 196, 118, 0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(246, 221, 160, 0.24),
+      0 16px 42px -18px rgba(0, 0, 0, 0.9),
+      0 0 28px -12px rgba(232, 196, 118, 0.16);
+    transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+  }
+
+  .surface-plate-cinnabar {
+    background:
+      radial-gradient(
+        120% 70% at 50% 0%,
+        rgba(200, 62, 55, 0.12) 0%,
+        transparent 62%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(25, 18, 17, 0.92) 0%,
+        rgba(12, 10, 9, 0.96) 100%
+      );
+    border: 1px solid rgba(200, 62, 55, 0.36);
+    box-shadow:
+      inset 0 1px 0 rgba(242, 135, 126, 0.2),
+      0 16px 42px -18px rgba(0, 0, 0, 0.92),
+      0 0 28px -12px rgba(200, 62, 55, 0.18);
+    transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+  }
+
+  .surface-stage {
+    background: radial-gradient(
+      ellipse at 50% 0%,
+      rgba(28, 33, 52, 0.5) 0%,
+      rgba(8, 9, 13, 0.96) 72%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      inset 0 2px 28px rgba(0, 0, 0, 0.78),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .surface-stage-ri {
+    background: radial-gradient(
+      ellipse at 50% 0%,
+      rgba(46, 24, 22, 0.44) 0%,
+      rgba(9, 8, 7, 0.97) 72%
+    );
+    border: 1px solid rgba(200, 62, 55, 0.22);
+    box-shadow:
+      inset 0 2px 28px rgba(0, 0, 0, 0.82),
+      inset 0 1px 0 rgba(242, 135, 126, 0.07);
+  }
+
+  .hairline-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(232, 196, 118, 0.28) 25%,
+      rgba(232, 196, 118, 0.28) 75%,
+      transparent
+    );
+  }
+
+  .hairline-divider-cinnabar {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(200, 62, 55, 0.34) 25%,
+      rgba(200, 62, 55, 0.34) 75%,
+      transparent
+    );
+  }
+
+  .text-metallic-gold {
+    background: linear-gradient(180deg, #fffdf8 0%, #f1e1be 52%, #c2a05f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-metallic-ink {
+    background: linear-gradient(180deg, #faf6ef 0%, #e7ddd0 55%, #b8a592 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-luxury-gold {
+    background: linear-gradient(
+      180deg,
+      rgba(232, 196, 118, 0.22) 0%,
+      rgba(232, 196, 118, 0.1) 100%
+    );
+    border: 1px solid rgba(232, 196, 118, 0.58);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 244, 214, 0.35),
+      0 8px 24px -10px rgba(232, 196, 118, 0.32);
+    transition: all 220ms ease;
+  }
+
+  .btn-luxury-gold:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(232, 196, 118, 0.32) 0%,
+      rgba(232, 196, 118, 0.16) 100%
+    );
+    border-color: rgba(246, 221, 160, 0.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 226, 0.45),
+      0 10px 30px -8px rgba(232, 196, 118, 0.45);
+  }
+
+  .btn-luxury-cinnabar {
+    background: linear-gradient(
+      180deg,
+      rgba(200, 62, 55, 0.22) 0%,
+      rgba(200, 62, 55, 0.1) 100%
+    );
+    border: 1px solid rgba(200, 62, 55, 0.56);
+    box-shadow:
+      inset 0 1px 0 rgba(242, 135, 126, 0.3),
+      0 8px 24px -10px rgba(200, 62, 55, 0.3);
+    transition: all 220ms ease;
+  }
+
+  .btn-luxury-cinnabar:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(200, 62, 55, 0.32) 0%,
+      rgba(200, 62, 55, 0.16) 100%
+    );
+    border-color: rgba(242, 135, 126, 0.82);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 180, 173, 0.38),
+      0 10px 30px -8px rgba(200, 62, 55, 0.42);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232738;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9e8248;
+}
+
+/* 3D card flip utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Subtle glowing text utility */
+.text-glow-gold {
+  filter: drop-shadow(0 0 22px rgba(232, 196, 118, 0.25));
+}
+
+.text-glow-crimson {
+  filter: drop-shadow(0 0 22px rgba(200, 62, 55, 0.32));
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.6s linear infinite;
+}
+
+@keyframes menuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-menu-reveal {
+  animation: menuReveal 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
