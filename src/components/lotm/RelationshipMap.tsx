@@ -51,19 +51,21 @@ export function RelationshipMap({
 
   return (
     <div className="mt-8 grid items-center gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
-      {/* Left: Interactive SVG Constellation Relationship Map */}
-      <div className="surface-stage relative overflow-hidden rounded-2xl p-4 sm:p-6 lg:col-span-7">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#8E93A4]">
-          <span>{t("KLEIN MORETTI · CONSTELLATION WEB", "克莱恩·莫雷蒂 · 人物关系星图")}</span>
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-gold">
-              <span className="h-0.5 w-3 bg-gold" /> {t("Ally", "盟友")}
+      {/* Left: Interactive Constellation Relationship Map */}
+      <div className="relative overflow-hidden rounded-2xl border border-line/15 bg-[#181F2C] p-5 text-[#F5F0E8] shadow-md dark:bg-[#101219] sm:p-6 lg:col-span-7">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#C5CCDB]">
+          <span className="font-semibold uppercase tracking-wider">
+            {t("Klein Moretti · Constellation Web", "克莱恩·莫雷蒂 · 人物关系星图")}
+          </span>
+          <div className="flex items-center gap-3 font-medium">
+            <span className="flex items-center gap-1.5 text-[#E8C476]">
+              <span className="h-0.5 w-3 bg-[#E8C476]" /> {t("Ally", "盟友")}
             </span>
-            <span className="flex items-center gap-1 text-red-300">
-              <span className="h-0.5 w-3 bg-crimson-bright" /> {t("Nemesis", "死敌")}
+            <span className="flex items-center gap-1.5 text-[#F29B96]">
+              <span className="h-0.5 w-3 bg-[#E85D5D]" /> {t("Nemesis", "死敌")}
             </span>
-            <span className="flex items-center gap-1 text-purple-300">
-              <span className="h-0.5 w-3 border-b border-dashed border-purple-300" />{" "}
+            <span className="flex items-center gap-1.5 text-[#CBB8F8]">
+              <span className="h-0.5 w-3 border-b border-dashed border-[#B79AEF]" />{" "}
               {t("Chess", "博弈")}
             </span>
           </div>
@@ -95,8 +97,8 @@ export function RelationshipMap({
                 x2={to.x}
                 y2={to.y}
                 stroke={EDGE_COLORS[edge.type]}
-                strokeWidth={isActive ? 2.2 : 1}
-                strokeOpacity={isActive ? 0.85 : 0.2}
+                strokeWidth={isActive ? 2.4 : 1.1}
+                strokeOpacity={isActive ? 0.9 : 0.25}
                 strokeDasharray={edge.type === "complex" ? "5 4" : undefined}
               />
             );
@@ -123,27 +125,24 @@ export function RelationshipMap({
                 }}
                 className="cursor-pointer"
               >
-                <circle
-                  r={26}
-                  fill="transparent"
-                />
+                <circle r={26} fill="transparent" />
                 <circle
                   r={node.isCenter ? 24 : active ? 20 : 16}
-                  fill="#090B12"
+                  fill="#101521"
                   stroke={ringColor}
-                  strokeWidth={active ? 2.4 : 1.3}
-                  strokeOpacity={related ? 1 : 0.35}
+                  strokeWidth={active ? 2.4 : 1.4}
+                  strokeOpacity={related ? 1 : 0.45}
                   filter={active ? "url(#nodeGlow)" : undefined}
                 />
                 <circle
                   r={node.isCenter ? 7 : 4.5}
                   fill={ringColor}
-                  opacity={related ? 1 : 0.45}
+                  opacity={related ? 1 : 0.55}
                 />
                 <text
                   y={node.isCenter ? 39 : 31}
                   textAnchor="middle"
-                  fill={active ? "#FFF4D1" : related ? "#E4DFD3" : "#74798D"}
+                  fill={active ? "#FFF4D1" : related ? "#ECE8DF" : "#9AA3B8"}
                   fontSize="12"
                   fontWeight={active ? "700" : "500"}
                   fontFamily="sans-serif"
@@ -155,12 +154,12 @@ export function RelationshipMap({
           })}
         </svg>
 
-        {/* Mobile Quick Character Strip (for comfortable thumb selection) */}
+        {/* Mobile Quick Character Strip */}
         <div className="mt-3 border-t border-white/10 pt-3 md:hidden">
-          <div className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#B8C0D0]">
             {t("Tap Character Node", "快速选择角色节点")}
           </div>
-          <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
             {RELATIONSHIP_NODES.map((node) => {
               const active = node.id === activeNode.id;
               return (
@@ -171,14 +170,14 @@ export function RelationshipMap({
                     playChime();
                     onSelectNode(node.id);
                   }}
-                  className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+                  className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition ${
                     active
                       ? node.relationToKlein === "nemesis"
-                        ? "border-crimson-bright bg-crimson/25 text-red-100"
+                        ? "border-[#E85D5D] bg-[#E85D5D]/25 text-[#FAD4D4]"
                         : node.relationToKlein === "complex"
-                        ? "border-purple-400 bg-purple-950/50 text-purple-200"
-                        : "border-gold bg-gold/15 text-gold-bright"
-                      : "border-white/10 bg-white/[0.03] text-[#B8B4AA]"
+                        ? "border-[#B79AEF] bg-[#B79AEF]/20 text-[#EBE2FC]"
+                        : "border-[#E8C476] bg-[#E8C476]/20 text-[#FFF4D1]"
+                      : "border-white/15 bg-white/5 text-[#D8D3C8]"
                   }`}
                 >
                   {lang === "zh" ? node.zhName : node.name}
@@ -190,7 +189,7 @@ export function RelationshipMap({
       </div>
 
       {/* Right: Character Relationship Dossier */}
-      <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-5">
+      <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-5 sm:p-7 lg:col-span-5">
         {(() => {
           const nodeZh = LOTM_REL_NODES_ZH[activeNode.id];
           return (
@@ -198,27 +197,27 @@ export function RelationshipMap({
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
+                    className={`rounded-full border px-3 py-0.5 text-xs font-semibold uppercase tracking-wider ${
                       activeNode.relationToKlein === "nemesis"
-                        ? "border-crimson-bright/60 bg-crimson/20 text-red-200"
+                        ? "border-cinnabar/45 bg-cinnabar/12 text-cinnabar"
                         : activeNode.relationToKlein === "complex"
-                        ? "border-purple-400/60 bg-purple-950/40 text-purple-200"
-                        : "border-gold/50 bg-gold/15 text-gold-bright"
+                        ? "border-purple-500/40 bg-purple-500/10 text-purple-800 dark:text-purple-200"
+                        : "border-gold/45 bg-gold/12 text-gold"
                     }`}
                   >
                     {lang === "zh" && nodeZh
                       ? nodeZh.relationLabel
                       : activeNode.relationLabel}
                   </span>
-                  <span className="font-mono text-[10px] text-[#8E93A4]">
+                  <span className="text-xs font-medium text-ink-muted">
                     {lang === "zh" && nodeZh ? nodeZh.pathway : activeNode.pathway}
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-cinzel text-2xl font-bold text-[#F7F3EA]">
+                <h3 className="mt-4 font-cinzel text-2xl font-bold text-ink">
                   {lang === "zh" ? activeNode.zhName : activeNode.name}
                 </h3>
-                <div className="mt-0.5 font-mono text-xs text-gold/80">
+                <div className="mt-1 text-xs font-medium text-gold">
                   {lang === "zh"
                     ? `${activeNode.name} · ${nodeZh?.role ?? activeNode.role}`
                     : `${activeNode.zhName} · ${activeNode.role}`}
@@ -229,21 +228,21 @@ export function RelationshipMap({
                     requiredLevel={activeNode.spoilerLevel}
                     label={t(`${activeNode.name} Bond`, `${activeNode.zhName}关系剧透`)}
                   >
-                    <div className="rounded-xl border border-white/10 bg-[#08090D]/80 p-4 text-sm leading-relaxed text-[#D8D3C8]">
+                    <div className="rounded-xl border border-line/10 bg-stage/65 p-4 text-[15px] leading-relaxed text-ink-secondary">
                       {lang === "zh" && nodeZh ? nodeZh.summary : activeNode.summary}
                     </div>
                   </SpoilerGate>
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-white/10 pt-4">
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
+              <div className="mt-5 border-t border-line/12 pt-4">
+                <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   {t(
                     `Direct Constellation Links (${connectedEdges.length})`,
                     `直接关联线 (${connectedEdges.length})`
                   )}
                 </div>
-                <div className="mt-2.5 space-y-1.5">
+                <div className="mt-2.5 space-y-2">
                   {connectedEdges.map((edge) => {
                     const peerId =
                       edge.from === activeNode.id ? edge.to : edge.from;
@@ -257,12 +256,12 @@ export function RelationshipMap({
                           playChime();
                           onSelectNode(peer.id);
                         }}
-                        className="flex w-full items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 text-left text-xs transition hover:border-gold/40"
+                        className="flex w-full items-center justify-between rounded-xl border border-line/12 bg-stage/55 px-3.5 py-2 text-left text-sm transition hover:border-gold/45 hover:bg-stage"
                       >
-                        <span className="font-medium text-[#F4F1EA]">
+                        <span className="font-medium text-ink">
                           ↔ {lang === "zh" ? peer.zhName : peer.name}
                         </span>
-                        <span className="font-mono text-[10px] text-[#9AA0B4]">
+                        <span className="text-xs text-ink-muted">
                           {lang === "zh"
                             ? LOTM_REL_EDGE_ZH[edge.label] ?? edge.label
                             : edge.label}

@@ -3,9 +3,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Languages, Search, Volume2, VolumeX } from "lucide-react";
+import { Languages, Moon, Search, Sun, Volume2, VolumeX } from "lucide-react";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
 import { BrandMark } from "@/components/BrandMark";
 import { ExhibitionSwitcher } from "@/components/ExhibitionSwitcher";
 import { SearchModal } from "@/components/SearchModal";
@@ -17,24 +18,25 @@ interface ChapterNavItem {
 }
 
 const LOTM_CHAPTERS: ChapterNavItem[] = [
-  { id: "overview", label: "OVERVIEW", zhLabel: "概览" },
-  { id: "pathways", label: "PATHWAYS", zhLabel: "22途径" },
-  { id: "sefirot", label: "SEFIROT", zhLabel: "九大源质" },
-  { id: "epochs", label: "EPOCHS", zhLabel: "五纪元" },
-  { id: "tarot-club", label: "TAROT CLUB", zhLabel: "塔罗会" },
-  { id: "culture", label: "CULTURE", zhLabel: "圈内文化" },
+  { id: "overview", label: "Overview", zhLabel: "概览" },
+  { id: "pathways", label: "Pathways", zhLabel: "22途径" },
+  { id: "sefirot", label: "Sefirot", zhLabel: "九大源质" },
+  { id: "epochs", label: "Epochs", zhLabel: "五纪元" },
+  { id: "tarot-club", label: "Tarot Club", zhLabel: "塔罗会" },
+  { id: "culture", label: "Culture", zhLabel: "圈内文化" },
 ];
 
 const RI_CHAPTERS: ChapterNavItem[] = [
-  { id: "overview", label: "OVERVIEW", zhLabel: "概览" },
-  { id: "nine-ranks", label: "NINE RANKS", zhLabel: "一至九转" },
-  { id: "fang-yuan", label: "FANG YUAN", zhLabel: "方源" },
-  { id: "culture", label: "CULTURE", zhLabel: "读者文化" },
+  { id: "overview", label: "Overview", zhLabel: "概览" },
+  { id: "nine-ranks", label: "Nine Ranks", zhLabel: "一至九转" },
+  { id: "fang-yuan", label: "Fang Yuan", zhLabel: "方源" },
+  { id: "culture", label: "Culture", zhLabel: "读者文化" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const { lang, toggleLang, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const { enabled: soundEnabled, toggleSound, playTick } = useSound();
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeId, setActiveId] = useState("overview");
@@ -131,14 +133,15 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#090A0E]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 px-3 sm:h-16 sm:gap-3 sm:px-6">
-          {/* Control 1: Geometric BrandMark + MERIDIAN + Visual Exhibition Switcher */}
-          <div className="relative flex min-w-0 items-center gap-1.5 sm:gap-3">
+      <header className="sticky top-0 z-50 border-b border-line/10 bg-canvas/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
+          {/* Control 1: BrandMark + MERIDIAN + Bookshelf Drawer Trigger */}
+          <div className="relative flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href="/"
               onClick={() => playTick()}
-              className={`group flex shrink-0 items-center gap-1.5 font-cinzel text-[11px] font-semibold tracking-[0.12em] text-[#F4F1EA] transition sm:gap-2.5 sm:text-[15px] sm:tracking-[0.28em] ${
+              aria-label="MERIDIAN Home"
+              className={`group flex shrink-0 items-center gap-2 font-cinzel text-[15px] font-semibold tracking-[0.22em] text-ink transition ${
                 isRi ? "hover:text-cinnabar" : "hover:text-gold"
               }`}
             >
@@ -147,10 +150,10 @@ export function Navbar() {
                 size="sm"
                 className="transition-transform duration-300 group-hover:rotate-12"
               />
-              <span className="hidden min-[355px]:inline">MERIDIAN</span>
+              <span className="hidden min-[410px]:inline">MERIDIAN</span>
             </Link>
 
-            <span className="hidden h-4 w-px bg-white/15 sm:inline-block" />
+            <span className="hidden h-4 w-px bg-line/15 sm:inline-block" />
 
             <ExhibitionSwitcher
               pathname={pathname}
@@ -163,39 +166,60 @@ export function Navbar() {
           {chapters.length > 0 && (
             <nav
               aria-label="Exhibition Sections"
-              className="hidden items-center gap-1 xl:flex"
+              className="hidden items-center gap-3 xl:flex"
             >
-              {chapters.map((item, idx) => {
+              {chapters.map((item) => {
                 const active = activeId === item.id;
                 return (
-                  <React.Fragment key={item.id}>
-                    {idx > 0 && (
-                      <span className="px-1 text-[10px] text-white/20">·</span>
-                    )}
-                    <a
-                      href={`#${item.id}`}
-                      onClick={() => {
-                        playTick();
-                        setActiveId(item.id);
-                      }}
-                      className={`border-b pb-0.5 font-mono text-[11px] tracking-[0.16em] transition ${
-                        active
-                          ? isRi
-                            ? "border-cinnabar text-cinnabar"
-                            : "border-gold text-gold"
-                          : "border-transparent text-[#8E93A4] hover:text-[#F4F1EA]"
-                      }`}
-                    >
-                      {t(item.label, item.zhLabel)}
-                    </a>
-                  </React.Fragment>
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => {
+                      playTick();
+                      setActiveId(item.id);
+                    }}
+                    className={`border-b-2 pb-1 text-[13px] font-medium tracking-wide transition ${
+                      active
+                        ? isRi
+                          ? "border-cinnabar text-cinnabar"
+                          : "border-gold text-gold"
+                        : "border-transparent text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {t(item.label, item.zhLabel)}
+                  </a>
                 );
               })}
             </nav>
           )}
 
-          {/* Control 3, 4 & 5: Sound Toggle + Spotlight Search + Language Switcher */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          {/* Right Controls: Theme Toggle, Sound (desktop), Search, Language */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                playTick();
+                toggleTheme();
+              }}
+              aria-label={
+                theme === "dark"
+                  ? t("Switch to light paper theme", "切换为浅色典籍主题")
+                  : t("Switch to dark ink theme", "切换为深色夜读主题")
+              }
+              title={
+                theme === "dark"
+                  ? t("Light Paper Mode", "浅色典籍模式")
+                  : t("Dark Ink Mode", "深色夜读模式")
+              }
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line/12 bg-surface/80 text-ink-secondary transition hover:border-line/25 hover:text-ink"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4 text-gold" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={toggleSound}
@@ -209,10 +233,10 @@ export function Navbar() {
                   ? t("Tactile Audio: On", "音效：开")
                   : t("Tactile Audio: Muted", "音效：关")
               }
-              className={`flex h-8 w-8 items-center justify-center rounded-lg transition ${
+              className={`hidden h-9 w-9 items-center justify-center rounded-xl border border-line/12 bg-surface/80 transition sm:flex ${
                 soundEnabled
-                  ? "text-[#E9E4D8] hover:bg-white/[0.06]"
-                  : "text-[#6E7387] hover:bg-white/[0.05] hover:text-[#B8B4AA]"
+                  ? "text-ink hover:border-line/25"
+                  : "text-ink-muted hover:border-line/25 hover:text-ink"
               }`}
             >
               {soundEnabled ? (
@@ -229,10 +253,10 @@ export function Navbar() {
                 setSearchOpen(true);
               }}
               aria-label={t("Search archive", "全站搜索")}
-              className="flex h-8 w-8 items-center justify-center gap-1.5 rounded-lg text-xs text-[#9A9EA9] transition hover:bg-white/[0.06] hover:text-[#F4F1EA] sm:w-auto sm:border sm:border-white/10 sm:bg-white/[0.02] sm:px-2.5 sm:py-1.5"
+              className="flex h-9 w-9 items-center justify-center gap-1.5 rounded-xl border border-line/12 bg-surface/80 text-ink-secondary transition hover:border-line/25 hover:text-ink sm:w-auto sm:px-3"
             >
-              <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-              <span className="hidden font-mono text-[10px] text-[#7E8394] md:inline">
+              <Search className="h-4 w-4" />
+              <span className="hidden text-xs font-medium text-ink-muted md:inline">
                 ⌘K
               </span>
             </button>
@@ -245,14 +269,14 @@ export function Navbar() {
               }}
               aria-label={t("Switch to Chinese", "切换为英文")}
               title={t("Switch language: EN / 中文", "切换语言：中文 / EN")}
-              className="flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] tracking-wide text-[#B8B4AA] transition hover:border-white/25 hover:text-white sm:px-2.5 sm:py-1.5 sm:text-[11px]"
+              className="flex h-9 items-center gap-1 rounded-xl border border-line/12 bg-surface/80 px-2.5 text-xs font-semibold text-ink-secondary transition hover:border-line/25 hover:text-ink"
             >
-              <Languages className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-              <span className={lang === "zh" ? "font-bold text-white" : "opacity-55"}>
+              <Languages className="h-3.5 w-3.5 shrink-0" />
+              <span className={lang === "zh" ? "text-ink" : "opacity-55"}>
                 中
               </span>
               <span className="opacity-30">/</span>
-              <span className={lang === "en" ? "font-bold text-white" : "opacity-55"}>
+              <span className={lang === "en" ? "text-ink" : "opacity-55"}>
                 EN
               </span>
             </button>
@@ -261,10 +285,10 @@ export function Navbar() {
 
         {/* Compact mobile/tablet section bar */}
         {chapters.length > 0 && (
-          <div className="relative border-t border-white/5 xl:hidden">
+          <div className="relative border-t border-line/10 xl:hidden">
             <div
               ref={mobileNavRef}
-              className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3 py-1.5 pr-8 sm:px-6"
+              className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3 py-2 pr-8 sm:px-6"
             >
               {chapters.map((item) => {
                 const active = activeId === item.id;
@@ -277,12 +301,12 @@ export function Navbar() {
                       playTick();
                       setActiveId(item.id);
                     }}
-                    className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] transition ${
+                    className={`shrink-0 rounded-full border px-3 py-1 text-[13px] font-medium transition ${
                       active
                         ? isRi
-                          ? "border-cinnabar/55 bg-cinnabar/15 text-red-200"
-                          : "border-gold/45 bg-gold/12 text-gold-bright"
-                        : "border-transparent text-[#8E93A4] active:bg-white/5"
+                          ? "border-cinnabar/45 bg-cinnabar/12 text-cinnabar"
+                          : "border-gold/45 bg-gold/12 text-gold"
+                        : "border-transparent text-ink-muted hover:text-ink"
                     }`}
                   >
                     {t(item.label, item.zhLabel)}
@@ -292,7 +316,7 @@ export function Navbar() {
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#07080C] to-transparent"
+              className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-canvas to-transparent"
             />
           </div>
         )}

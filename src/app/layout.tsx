@@ -4,6 +4,7 @@ import "./globals.css";
 import { SpoilerProvider } from "@/context/SpoilerContext";
 import { SoundProvider } from "@/context/SoundContext";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
@@ -35,7 +36,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#08090D",
+  themeColor: "#F6F2EA",
 };
 
 export const metadata: Metadata = {
@@ -100,26 +101,34 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${cinzel.variable} ${cormorant.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem('meridian_theme')==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`,
+          }}
+        />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060661031618843"
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-[100dvh] bg-[#08090D] font-sans text-[#F4F1EA] antialiased selection:bg-gold/30 selection:text-gold-bright">
-        <LanguageProvider>
-          <SoundProvider>
-            <SpoilerProvider>
-              <Navbar />
-              <main className="min-h-[calc(100dvh-4rem)]">{children}</main>
-              <Footer />
-              <BackToTop />
-            </SpoilerProvider>
-          </SoundProvider>
-        </LanguageProvider>
+      <body className="min-h-[100dvh] bg-canvas font-sans text-ink antialiased selection:bg-gold/25 selection:text-ink">
+        <ThemeProvider>
+          <LanguageProvider>
+            <SoundProvider>
+              <SpoilerProvider>
+                <Navbar />
+                <main className="min-h-[calc(100dvh-4rem)]">{children}</main>
+                <Footer />
+                <BackToTop />
+              </SpoilerProvider>
+            </SoundProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

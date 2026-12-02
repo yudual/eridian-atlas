@@ -23,12 +23,12 @@ export function SpoilerBanner({ theme = "lotm" }: SpoilerBannerProps) {
         playTick();
         toggleAllSpoilers();
       }}
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[10.5px] transition active:scale-95 ${
+      className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition active:scale-95 ${
         showAllSpoilers
           ? isRi
-            ? "border-cinnabar/60 bg-cinnabar/15 text-red-200"
-            : "border-gold/60 bg-gold/15 text-gold-bright"
-          : "border-emerald-500/35 bg-emerald-950/35 text-emerald-300 hover:border-emerald-400/60"
+            ? "border-cinnabar/45 bg-cinnabar/12 text-cinnabar"
+            : "border-gold/45 bg-gold/12 text-gold"
+          : "border-emerald-600/30 bg-emerald-600/10 text-emerald-800 hover:border-emerald-600/50 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300"
       }`}
     >
       {showAllSpoilers ? (
@@ -36,8 +36,8 @@ export function SpoilerBanner({ theme = "lotm" }: SpoilerBannerProps) {
           <Eye className="h-3.5 w-3.5 shrink-0" />
           <span>
             {t(
-              "All Spoilers Shown · Click to Shield",
-              "剧透已全部展开 · 点击重新遮罩"
+              "Spoilers Visible · Click to Shield",
+              "剧透已全显 · 点击重新遮罩"
             )}
           </span>
         </>
@@ -47,7 +47,7 @@ export function SpoilerBanner({ theme = "lotm" }: SpoilerBannerProps) {
           <span>
             {t(
               "Spoiler Shield On · Click to Reveal All",
-              "防剧透已开启（可单条点开）· 一键全显"
+              "防剧透已开启 · 一键全部显示"
             )}
           </span>
         </>

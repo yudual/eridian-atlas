@@ -24,14 +24,13 @@ import {
 type TierFilter = "all" | "mortal" | "high" | "god";
 
 const TIER_STYLES: Record<SequenceTier, string> = {
-  Low: "border-slate-500/40 bg-slate-800/40 text-slate-200",
-  Mid: "border-sky-400/40 bg-sky-950/40 text-sky-200",
-  Demigod: "border-purple-400/40 bg-purple-950/40 text-purple-200",
-  Angel: "border-gold/50 bg-gold/15 text-gold-bright",
-  "True God": "border-amber-300/80 bg-amber-500/20 text-amber-200",
+  Low: "border-slate-500/35 bg-slate-500/10 text-slate-700 dark:text-slate-200",
+  Mid: "border-sky-600/35 bg-sky-500/10 text-sky-800 dark:text-sky-200",
+  Demigod: "border-purple-600/35 bg-purple-500/10 text-purple-800 dark:text-purple-200",
+  Angel: "border-gold/45 bg-gold/12 text-gold",
+  "True God": "border-amber-600/45 bg-amber-500/15 text-amber-900 dark:text-amber-200",
 };
 
-// Sefirot column spans matching PATHWAYS array order (total = 22 columns)
 const SEFIRAH_GROUPS = [
   { id: "sefirah-castle", label: "Sefirah Castle", span: 3, leadId: "fool" },
   { id: "chaos-sea", label: "Chaos Sea", span: 5, leadId: "visionary" },
@@ -142,7 +141,7 @@ export function PathwaySanctuary() {
 
     if (isCompatibleSwitch) {
       return {
-        label: t("PATHWAY SWITCH SIMULATION", "相邻途径转职模拟"),
+        label: t("Pathway Switch Simulation", "相邻途径转职模拟"),
         headline: t(
           "Neighboring Pathways ≈ Switching Majors Within One College",
           "相邻途径互换 ≈ 同一学院内部转专业"
@@ -155,7 +154,7 @@ export function PathwaySanctuary() {
     }
     if (isIncompatibleSwitch) {
       return {
-        label: t("PATHWAY SWITCH WARNING", "非相邻转职警告"),
+        label: t("Pathway Switch Warning", "非相邻转职警告"),
         headline: t(
           "Non-Neighboring Switch ≈ Jumping Colleges With Zero Credits",
           "跨源质换途 ≈ 零学分强行跨院转专业，必疯无疑"
@@ -167,13 +166,13 @@ export function PathwaySanctuary() {
       };
     }
     return {
-      label: t("THINK OF IT AS", "通俗类比"),
+      label: t("Think of It As", "通俗类比"),
       headline: t(
         "22 Pathways ≈ 22 Majors Grouped Into 9 Colleges",
         "22 条非凡途径 ≈ 分属 9 所学院的 22 个专业"
       ),
       subtext: t(
-        "Click any individual segment on a pillar (bottom = Seq 9, top = Seq 0) to inspect that exact Sequence.",
+        "Click any segment on a pillar (bottom = Seq 9, top = Seq 0) to inspect that Sequence, or test switching pathways.",
         "选择任意途径与序列（从序列 9 凡人到序列 0 真神），或点击“测试途径互换”体验相邻规则。"
       ),
     };
@@ -187,26 +186,28 @@ export function PathwaySanctuary() {
   ]);
 
   return (
-    <section id="pathways" className="relative bg-[#08090D] pb-14 sm:pb-24">
-      <div className="hairline-divider mb-12 sm:mb-24" />
+    <section
+      id="pathways"
+      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Section Header + Video-style Analogy Card */}
+        {/* Section Header + Analogy Card */}
         <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
-              {t("02 · THE BEYONDER SYSTEM", "02 · 非凡途径体系")}
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              {t("02 · The Beyonder System", "02 · 非凡途径体系")}
             </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
+            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
               {t("The 22 Luminous Pathways", "二十二条神之途径全图谱")}
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-secondary sm:text-base">
               {t(
-                "Every road toward divinity climbs ten rungs—from mortal Sequence 9 up to Sequence 0 True God. Click any pillar segment to jump straight to that Sequence, or test switching pathways.",
-                "每一条成神之路都要攀登十级阶梯——从凡人序列 9 一路晋升至序列 0 真神。点击任意途径与序列节点，或开启“测试途径互换”查看相邻途径规则。"
+                "Every road toward divinity climbs ten rungs—from mortal Sequence 9 up to Sequence 0 True God. Click any pillar segment or test switching pathways.",
+                "每一条成神之路都要攀登十级阶梯——从凡人序列 9 一路晋升至序列 0 真神。点击任意途径与序列节点，或开启“测试途径互换”查看相邻规则。"
               )}
             </p>
 
-            {/* Interactive Controls + Unified Dual-Slot Switch Bar */}
+            {/* Interactive Controls */}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -214,25 +215,25 @@ export function PathwaySanctuary() {
                   playTick();
                   setCompareMode((v) => !v);
                 }}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition ${
+                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition ${
                   compareMode
-                    ? "border-gold bg-gold/20 text-gold-bright shadow-[0_0_20px_rgba(232,196,118,0.25)]"
-                    : "border-white/15 bg-white/[0.03] text-[#D5D1C8] hover:border-gold/50 hover:text-white"
+                    ? "border-gold bg-gold/15 text-ink"
+                    : "border-line/15 bg-surface text-ink-secondary hover:border-gold/50 hover:text-ink"
                 }`}
               >
-                <ArrowLeftRight className="h-3.5 w-3.5" />
+                <ArrowLeftRight className="h-4 w-4 text-gold" />
                 {compareMode
                   ? t("Exit Switch Test", "退出转职测试")
                   : t("Test Pathway Switch", "测试途径互换")}
               </button>
 
               {compareMode && (
-                <div className="flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-[#0D0F16] px-3.5 py-1.5 text-xs">
-                  <span className="font-mono text-[11px] text-gold-bright">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line/15 bg-surface px-3.5 py-2 text-xs font-medium">
+                  <span className="text-gold">
                     {lang === "zh" ? selectedPathway.zhName : selectedPathway.name}
                   </span>
-                  <ArrowRight className="h-3 w-3 text-[#8E93A4]" />
-                  <span className="font-mono text-[11px] text-[#E9E4D8]">
+                  <ArrowRight className="h-3.5 w-3.5 text-ink-muted" />
+                  <span className="text-ink">
                     {comparePathway.id === selectedPathway.id
                       ? t("Pick 2nd pillar", "请选择第 2 条途径")
                       : lang === "zh"
@@ -240,13 +241,13 @@ export function PathwaySanctuary() {
                       : comparePathway.name}
                   </span>
                   {isCompatibleSwitch && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-950/60 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                      <CheckCircle2 className="h-3 w-3" /> {t("COMPATIBLE", "相邻可换")}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> {t("Compatible", "相邻可换")}
                     </span>
                   )}
                   {isIncompatibleSwitch && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-crimson/30 px-2 py-0.5 font-mono text-[10px] text-red-200">
-                      <AlertTriangle className="h-3 w-3" /> {t("MADNESS", "跨组必疯")}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-cinnabar/15 px-2.5 py-0.5 text-xs font-semibold text-cinnabar">
+                      <AlertTriangle className="h-3.5 w-3.5" /> {t("Madness", "跨组必疯")}
                     </span>
                   )}
                 </div>
@@ -263,34 +264,31 @@ export function PathwaySanctuary() {
           </div>
         </div>
 
-        {/* Curved 22-Pillar Interactive Amphitheater */}
-        <div className="surface-stage relative mt-8 overflow-hidden rounded-2xl p-3.5 sm:mt-10 sm:p-8">
-          {/* Full Bilingual Floating Nameplate Bar (Zero truncation!) */}
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#07080D]/80 px-3 py-2 sm:px-4 sm:py-2.5">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        {/* 22-Pillar Interactive Stage */}
+        <div className="surface-stage relative mt-8 overflow-hidden rounded-2xl p-4 sm:mt-10 sm:p-7">
+          {/* Full Bilingual Floating Nameplate Bar */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/12 bg-surface px-4 py-3 shadow-sm">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{
-                  backgroundColor: displayNameplate.color,
-                  boxShadow: `0 0 12px ${displayNameplate.color}`,
-                }}
+                className="h-3 w-3 shrink-0 rounded-full border border-line/20"
+                style={{ backgroundColor: displayNameplate.color }}
               />
-              <span className="font-cinzel text-sm font-bold text-[#F7F3EA]">
+              <span className="font-cinzel text-base font-bold text-ink">
                 {lang === "zh" ? displayNameplate.zhName : displayNameplate.name}
               </span>
-              <span className="font-mono text-xs text-gold/85">
+              <span className="text-xs font-medium text-gold">
                 {lang === "zh" ? displayNameplate.name : displayNameplate.zhName}
               </span>
-              <span className="hidden text-xs text-[#8E93A4] sm:inline">
+              <span className="hidden text-sm text-ink-muted sm:inline">
                 ·{" "}
                 {lang === "zh"
                   ? LOTM_PATHWAYS_ZH[displayNameplate.id]?.archetype ?? displayNameplate.archetype
                   : displayNameplate.archetype}
               </span>
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[#9AA0B4]">
+            <div className="text-xs font-medium text-ink-muted">
               {t("College", "所属源质")}:{" "}
-              <span className="text-gold">
+              <span className="font-semibold text-gold">
                 {lang === "zh"
                   ? displayNameplateSefirah.zhName
                   : displayNameplateSefirah.name}
@@ -300,18 +298,18 @@ export function PathwaySanctuary() {
           </div>
 
           {/* Mobile Mode Toggle: Touch Selector vs 22-Pillar Panorama */}
-          <div className="relative z-10 mb-3 flex items-center justify-between gap-2 md:hidden">
-            <div className="inline-flex w-full rounded-xl border border-white/10 bg-black/40 p-1">
+          <div className="relative z-10 mb-4 flex items-center justify-between gap-2 md:hidden">
+            <div className="inline-flex w-full rounded-xl border border-line/12 bg-surface p-1">
               <button
                 type="button"
                 onClick={() => {
                   playTick();
                   setMobileStageView("selector");
                 }}
-                className={`flex-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition ${
+                className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                   mobileStageView === "selector"
-                    ? "bg-gold/20 text-gold-bright"
-                    : "text-[#8E93A4]"
+                    ? "bg-gold/15 text-ink"
+                    : "text-ink-muted"
                 }`}
               >
                 {t("Touch Selector", "触控选择器")}
@@ -322,10 +320,10 @@ export function PathwaySanctuary() {
                   playTick();
                   setMobileStageView("panorama");
                 }}
-                className={`flex-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition ${
+                className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                   mobileStageView === "panorama"
-                    ? "bg-gold/20 text-gold-bright"
-                    : "text-[#8E93A4]"
+                    ? "bg-gold/15 text-ink"
+                    : "text-ink-muted"
                 }`}
               >
                 {t("22-Pillar Panorama ↔", "22光柱全景 ↔")}
@@ -335,13 +333,13 @@ export function PathwaySanctuary() {
 
           {/* Mobile Touch-First Pathway & Sequence Picker */}
           {mobileStageView === "selector" && (
-            <div className="relative z-10 space-y-3 md:hidden">
+            <div className="relative z-10 space-y-4 md:hidden">
               {/* 9 Colleges Strip */}
               <div>
-                <div className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   {t("1. Sefirot Colleges (9)", "1. 九大源质分组")}
                 </div>
-                <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+                <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
                   {SEFIRAH_GROUPS.map((grp) => {
                     const isGrpActive = selectedSefirah.id === grp.id;
                     return (
@@ -357,10 +355,10 @@ export function PathwaySanctuary() {
                             setActiveSeq(9);
                           }
                         }}
-                        className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] transition ${
+                        className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                           isGrpActive
-                            ? "border-gold/70 bg-gold/15 text-gold-bright"
-                            : "border-white/10 bg-white/[0.03] text-[#9AA0B4]"
+                            ? "border-gold bg-gold/15 text-ink font-semibold"
+                            : "border-line/12 bg-surface text-ink-secondary"
                         }`}
                       >
                         {lang === "zh" ? SEFIRAH_GROUP_ZH[grp.id] ?? grp.label : grp.label}
@@ -372,17 +370,17 @@ export function PathwaySanctuary() {
 
               {/* 22 Pathways 2-Row Swipeable Grid */}
               <div>
-                <div className="mb-1.5 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   <span>
                     {compareMode
                       ? t("Pick 2nd Pathway", "选择第 2 条对照途径")
                       : t("2. 22 Pathways (Swipe ↔)", "2. 22 条途径（左右滑动 ↔）")}
                   </span>
-                  <span className="text-gold/80">
+                  <span className="text-gold">
                     #{String(selectedPathway.pillarIndex + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <div className="no-scrollbar grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto pb-1">
+                <div className="no-scrollbar grid grid-flow-col grid-rows-2 gap-2 overflow-x-auto pb-1">
                   {PATHWAYS.map((pathway, idx) => {
                     const isSelected = pathway.id === selectedId;
                     const isCompare = compareMode && pathway.id === compareId;
@@ -392,33 +390,30 @@ export function PathwaySanctuary() {
                         key={pathway.id}
                         type="button"
                         onClick={() => handleSegmentClick(pathway.id, activeSeq)}
-                        className={`flex w-[142px] items-center gap-2 rounded-lg border px-2.5 py-2 text-left transition ${
+                        className={`flex w-[156px] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition ${
                           isSelected
-                            ? "border-gold bg-gold/15 text-gold-bright shadow-[0_0_16px_rgba(232,196,118,0.2)]"
+                            ? "border-gold bg-gold/15 text-ink shadow-sm"
                             : isCompare
                             ? isCompatibleSwitch
-                              ? "border-emerald-400 bg-emerald-950/70 text-emerald-200"
-                              : "border-crimson-bright bg-crimson/35 text-red-200"
+                              ? "border-emerald-500 bg-emerald-500/15 text-emerald-900 dark:text-emerald-200"
+                              : "border-cinnabar bg-cinnabar/15 text-cinnabar"
                             : isNeighbor && !compareMode
-                            ? "border-white/25 bg-[#131622] text-[#F4F1EA]"
-                            : "border-white/10 bg-[#0B0D14]/85 text-[#B8B4AA]"
+                            ? "border-line/25 bg-surface text-ink"
+                            : "border-line/10 bg-surface/80 text-ink-secondary"
                         }`}
                       >
                         <span
-                          className="h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{
-                            backgroundColor: pathway.color,
-                            boxShadow: isSelected ? `0 0 10px ${pathway.color}` : "none",
-                          }}
+                          className="h-2.5 w-2.5 shrink-0 rounded-full border border-line/15"
+                          style={{ backgroundColor: pathway.color }}
                         />
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-[11px] font-semibold leading-tight">
+                          <div className="truncate text-[13px] font-semibold leading-tight text-ink">
                             {String(idx + 1).padStart(2, "0")} ·{" "}
                             {lang === "zh"
                               ? LOTM_PATHWAYS_ZH[pathway.id]?.name ?? pathway.zhName
                               : pathway.name}
                           </div>
-                          <div className="truncate font-mono text-[9px] text-[#8E93A4]">
+                          <div className="truncate text-xs text-ink-muted">
                             {lang === "zh" ? pathway.name : pathway.zhName}
                           </div>
                         </div>
@@ -428,15 +423,15 @@ export function PathwaySanctuary() {
                 </div>
               </div>
 
-              {/* 10-Rung Tappable Sequence Pad (Seq 9 -> Seq 0) */}
+              {/* 10-Rung Tappable Sequence Pad */}
               <div>
-                <div className="mb-1.5 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
-                  <span>{t("3. Select Sequence Rung", "3. 点击选择序列")}</span>
-                  <span className="text-gold/80">
-                    {t("Seq 9 (Base) → Seq 0 (God)", "序列 9 起点 → 序列 0 真神")}
+                <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  <span>{t("3. Select Sequence", "3. 点击选择序列")}</span>
+                  <span className="text-gold">
+                    {t("Seq 9 → Seq 0", "序列 9 → 序列 0")}
                   </span>
                 </div>
-                <div className="grid grid-cols-5 gap-1.5">
+                <div className="grid grid-cols-5 gap-2">
                   {selectedPathway.sequences.map((s) => {
                     const active = s.seq === activeSeq;
                     return (
@@ -448,20 +443,20 @@ export function PathwaySanctuary() {
                           setActiveSeq(s.seq);
                           setTierFilter("all");
                         }}
-                        className={`flex flex-col items-center justify-center rounded-lg border py-2 text-center transition active:scale-95 ${
+                        className={`flex flex-col items-center justify-center rounded-xl border py-2.5 text-center transition active:scale-95 ${
                           active
-                            ? "border-gold bg-gold/20 text-gold-bright shadow-[0_0_16px_rgba(232,196,118,0.28)]"
-                            : "border-white/10 bg-[#0B0D14]/85 text-[#C8C4BA]"
+                            ? "border-gold bg-gold/18 text-ink font-semibold shadow-sm"
+                            : "border-line/12 bg-surface text-ink-secondary"
                         }`}
                       >
                         <span
-                          className="mb-1 h-1.5 w-6 rounded-full"
+                          className="mb-1.5 h-1.5 w-7 rounded-full border border-line/10"
                           style={{
-                            backgroundColor: active ? "#FFFFFF" : selectedPathway.color,
-                            opacity: active ? 1 : s.seq <= 4 ? 0.85 : 0.5,
+                            backgroundColor: active ? "rgb(var(--rgb-gold))" : selectedPathway.color,
+                            opacity: active ? 1 : s.seq <= 4 ? 0.85 : 0.55,
                           }}
                         />
-                        <span className="font-mono text-[10px] font-bold">
+                        <span className="font-mono text-xs font-bold">
                           S{s.seq}
                         </span>
                       </button>
@@ -472,19 +467,13 @@ export function PathwaySanctuary() {
             </div>
           )}
 
-          {/* Drifting grey fog floor glow */}
+          {/* Panorama Light-Pillar Theater (mounted on crisp observatory slate for optical luminous pillars) */}
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[radial-gradient(ellipse_at_bottom,rgba(232,196,118,0.12),transparent_70%)]"
-          />
-
-          <div
-            className={`overflow-x-auto pb-2 ${
+            className={`overflow-x-auto rounded-2xl border border-line/15 bg-[#171C28] p-4 text-[#F5F0E8] dark:bg-[#101218] sm:p-6 ${
               mobileStageView === "panorama" ? "block" : "hidden md:block"
             }`}
           >
             <div className="relative mx-auto min-w-[780px] max-w-[1100px] pt-6">
-              {/* SVG Energy Arc Overlay */}
               <svg
                 viewBox="0 0 1100 280"
                 className="pointer-events-none absolute inset-0 h-full w-full"
@@ -546,7 +535,7 @@ export function PathwaySanctuary() {
                   })()}
               </svg>
 
-              {/* 22 Luminous Pillars with Individual Segment Clicking */}
+              {/* 22 Pillars */}
               <div
                 className="relative z-10 grid gap-1 sm:gap-1.5"
                 style={{ gridTemplateColumns: "repeat(22, minmax(0, 1fr))" }}
@@ -556,7 +545,6 @@ export function PathwaySanctuary() {
                   const isCompare = compareMode && pathway.id === compareId;
                   const isNeighbor = neighborIds.includes(pathway.id);
                   const arcDrop = getPillarArcOffsetY(idx);
-
                   const highlighted =
                     isSelected || isCompare || (!compareMode && isNeighbor);
 
@@ -573,42 +561,40 @@ export function PathwaySanctuary() {
                           ? "-translate-y-1.5"
                           : highlighted
                           ? "opacity-95"
-                          : "opacity-45 hover:opacity-90"
+                          : "opacity-55 hover:opacity-95"
                       }`}
                     >
-                      {/* Clean Index Plaque (no awkward word cutoffs) */}
                       <button
                         type="button"
                         onClick={() => handleSegmentClick(pathway.id, 9)}
                         title={`${pathway.name} (${pathway.zhName})`}
-                        className={`mb-2 rounded-sm border px-1.5 py-0.5 font-mono text-[9px] leading-none transition-all ${
+                        className={`mb-2 rounded-md border px-1.5 py-1 font-mono text-xs leading-none transition-all ${
                           isSelected
-                            ? "border-gold bg-[#141722] text-gold-bright shadow-[0_0_12px_rgba(232,196,118,0.35)]"
+                            ? "border-[#E8C476] bg-[#141722] text-[#F6DDA0]"
                             : isCompare
                             ? isCompatibleSwitch
                               ? "border-emerald-400 bg-emerald-950/80 text-emerald-200"
-                              : "border-crimson-bright bg-crimson/40 text-red-200"
+                              : "border-[#E85D5D] bg-[#3A1717] text-red-200"
                             : isNeighbor
                             ? "border-white/25 bg-[#12141E] text-[#E9E4D8]"
-                            : "border-transparent bg-transparent text-[#6E7387] group-hover:border-white/20 group-hover:bg-[#11131D] group-hover:text-[#F4F1EA]"
+                            : "border-transparent bg-transparent text-[#A0A8BD] group-hover:border-white/20 group-hover:bg-[#11131D] group-hover:text-white"
                         }`}
                       >
                         {String(idx + 1).padStart(2, "0")}
                       </button>
 
-                      {/* 10 Individually Clickable Segments (Seq 0 top -> Seq 9 base) */}
                       <div
                         className="relative flex w-full max-w-[30px] flex-col gap-[2px] rounded-t-sm p-[2px] transition-all duration-300"
                         style={{
                           boxShadow: isSelected
-                            ? `0 0 28px ${pathway.color}66`
+                            ? `0 0 24px ${pathway.color}66`
                             : highlighted
-                            ? `0 0 14px ${pathway.color}33`
+                            ? `0 0 12px ${pathway.color}33`
                             : "none",
                         }}
                       >
                         {Array.from({ length: 10 }, (_, segIdx) => {
-                          const seqNum = segIdx; // 0 at top -> 9 at bottom
+                          const seqNum = segIdx;
                           const isTopHalf = seqNum <= 4;
                           const isActiveSeq = isSelected && activeSeq === seqNum;
                           return (
@@ -618,13 +604,11 @@ export function PathwaySanctuary() {
                               aria-label={`${pathway.name} Sequence ${seqNum}`}
                               title={`${pathway.name} · Seq ${seqNum}`}
                               onClick={() => handleSegmentClick(pathway.id, seqNum)}
-                              className={`h-3.5 w-full rounded-[1px] transition-all duration-200 hover:brightness-125 sm:h-4 ${
+                              className={`h-3.5 w-full rounded-[2px] transition-all duration-200 hover:brightness-125 sm:h-4 ${
                                 isActiveSeq ? "ring-1 ring-white scale-x-110" : ""
                               }`}
                               style={{
-                                backgroundColor: isActiveSeq
-                                  ? "#FFFFFF"
-                                  : pathway.color,
+                                backgroundColor: isActiveSeq ? "#FFFFFF" : pathway.color,
                                 opacity: isActiveSeq
                                   ? 1
                                   : isSelected
@@ -635,7 +619,7 @@ export function PathwaySanctuary() {
                                   ? isTopHalf
                                     ? 0.75
                                     : 0.45
-                                  : 0.35,
+                                  : 0.4,
                               }}
                             />
                           );
@@ -648,7 +632,7 @@ export function PathwaySanctuary() {
 
               {/* 9 Sefirot Grouping Base Rail */}
               <div
-                className="mt-3 grid gap-1 sm:gap-1.5"
+                className="mt-3.5 grid gap-1 sm:gap-1.5"
                 style={{ gridTemplateColumns: "repeat(22, minmax(0, 1fr))" }}
               >
                 {SEFIRAH_GROUPS.map((grp) => {
@@ -667,10 +651,10 @@ export function PathwaySanctuary() {
                         }
                       }}
                       style={{ gridColumn: `span ${grp.span} / span ${grp.span}` }}
-                      className={`truncate rounded-b-md border-t-2 px-1 py-1.5 text-center font-mono text-[9px] transition ${
+                      className={`truncate rounded-b-lg border-t-2 px-1.5 py-2 text-center text-xs font-medium transition ${
                         isGrpActive
-                          ? "border-gold bg-gold/10 text-gold-bright"
-                          : "border-white/15 bg-white/[0.02] text-[#7D8296] hover:border-white/35 hover:text-[#D5D1C8]"
+                          ? "border-[#E8C476] bg-[#E8C476]/15 text-[#F6DDA0]"
+                          : "border-white/20 bg-white/[0.04] text-[#9EA7BC] hover:border-white/40 hover:text-white"
                       }`}
                       title={`Select ${grp.label} College`}
                     >
@@ -685,9 +669,9 @@ export function PathwaySanctuary() {
           </div>
 
           {/* Quick Neighbor Pills under the stage */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line/12 pt-4 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
+              <span className="font-semibold uppercase tracking-wider text-ink-muted">
                 {lang === "zh"
                   ? `${selectedSefirah.zhName} 源质同组:`
                   : `${selectedSefirah.name} College:`}
@@ -702,12 +686,12 @@ export function PathwaySanctuary() {
                     key={p.id}
                     type="button"
                     onClick={() => handleSegmentClick(p.id, 9)}
-                    className={`rounded-full border px-3 py-1 text-xs transition ${
+                    className={`rounded-full border px-3.5 py-1 text-xs font-medium transition ${
                       isSelected
-                        ? "border-gold bg-gold/15 text-gold-bright"
+                        ? "border-gold bg-gold/15 text-ink font-semibold"
                         : isComp
-                        ? "border-emerald-400 bg-emerald-950/60 text-emerald-200"
-                        : "border-white/10 bg-white/[0.03] text-[#C8C4BA] hover:border-white/30"
+                        ? "border-emerald-500 bg-emerald-500/15 text-emerald-900 dark:text-emerald-200"
+                        : "border-line/12 bg-surface text-ink-secondary hover:border-line/30 hover:text-ink"
                     }`}
                   >
                     {lang === "zh" ? p.zhName : `${p.name} (${p.zhName})`}
@@ -715,7 +699,7 @@ export function PathwaySanctuary() {
                 );
               })}
             </div>
-            <span className="hidden font-mono text-[11px] text-[#7D8296] md:inline">
+            <span className="hidden text-xs text-ink-muted md:inline">
               {t(
                 "Tip: Click top segments for Seq 0–4, bottom for Seq 5–9",
                 "提示：光柱顶端为序列 0–4，底端为序列 5–9"
@@ -725,43 +709,40 @@ export function PathwaySanctuary() {
         </div>
 
         {/* 10-Sequence Ladder Inspector */}
-        <div className="mt-6 grid gap-5 sm:mt-8 sm:gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid gap-6 lg:grid-cols-12">
           {/* Pathway Dossier Summary */}
-          <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-4">
+          <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-5 sm:p-6 lg:col-span-4">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="inline-block h-2.5 w-2.5 rounded-full"
-                  style={{
-                    backgroundColor: selectedPathway.color,
-                    boxShadow: `0 0 12px ${selectedPathway.color}`,
-                  }}
+                  className="inline-block h-3 w-3 rounded-full border border-line/20"
+                  style={{ backgroundColor: selectedPathway.color }}
                 />
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E93A4]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   {lang === "zh"
                     ? LOTM_PATHWAYS_ZH[selectedPathway.id]?.archetype ?? selectedPathway.archetype
                     : selectedPathway.archetype}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-cinzel text-2xl font-bold text-[#F7F3EA]">
+              <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink">
                 {lang === "zh"
                   ? selectedPathway.zhName
                   : `${selectedPathway.name} Pathway`}
               </h3>
-              <p className="font-mono text-xs text-gold/80">
+              <p className="mt-1 text-xs font-medium text-gold">
                 {lang === "zh"
                   ? `${selectedPathway.name} · 源质：${selectedSefirah.zhName}`
                   : `${selectedPathway.zhName} · Sefirah: ${selectedSefirah.name}`}
               </p>
 
-              <p className="mt-3 text-sm leading-relaxed text-[#B6BAC9] sm:mt-4">
+              <p className="mt-3.5 text-[15px] leading-relaxed text-ink-secondary">
                 {lang === "zh"
                   ? `${LOTM_PATHWAYS_ZH[selectedPathway.id]?.shortRole ?? selectedPathway.shortRole}。`
                   : `${selectedPathway.shortRole}.`}
               </p>
 
-              {/* Quick Seq Stepper on mobile/tablet inside Dossier */}
+              {/* Quick Seq Stepper on mobile/tablet */}
               <div className="mt-4 flex flex-wrap gap-1.5 lg:hidden">
                 {selectedPathway.sequences.map((s) => (
                   <button
@@ -771,10 +752,10 @@ export function PathwaySanctuary() {
                       playTick();
                       setActiveSeq(s.seq);
                     }}
-                    className={`rounded-md border px-2 py-1 font-mono text-[10px] transition ${
+                    className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-medium transition ${
                       s.seq === activeSeq
-                        ? "border-gold bg-gold/20 text-gold-bright"
-                        : "border-white/10 bg-white/[0.03] text-[#9AA0B4]"
+                        ? "border-gold bg-gold/18 text-ink font-semibold"
+                        : "border-line/12 bg-stage/60 text-ink-secondary"
                     }`}
                   >
                     S{s.seq}
@@ -790,36 +771,38 @@ export function PathwaySanctuary() {
                 const zhPower = pwZh?.powers[seqObj.seq];
                 const zhTip = pwZh?.actingTips?.[seqObj.seq];
                 return (
-                  <div className="mt-6 rounded-lg border border-gold/30 bg-[#08090D]/80 p-4">
+                  <div className="mt-6 rounded-xl border border-gold/25 bg-stage/65 p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-gold">
-                        {t(`SEQUENCE ${seqObj.seq}`, `序列 ${seqObj.seq}`)}
+                      <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                        {t(`Sequence ${seqObj.seq}`, `序列 ${seqObj.seq}`)}
                       </span>
                       <span
-                        className={`rounded-full border px-2 py-0.5 font-mono text-[10px] ${
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                           TIER_STYLES[seqObj.tier]
                         }`}
                       >
                         {lang === "zh" ? TIER_ZH[seqObj.tier] : seqObj.tier}
                       </span>
                     </div>
-                    <div className="mt-1.5 font-cormorant text-2xl font-semibold text-white">
+                    <div className="mt-2 font-cormorant text-2xl font-bold text-ink">
                       {lang === "zh" ? seqObj.zhName : seqObj.name}{" "}
-                      <span className="text-base font-normal text-[#9AA0B4]">
+                      <span className="text-base font-normal text-ink-muted">
                         ({lang === "zh" ? seqObj.name : seqObj.zhName})
                       </span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#C9C5BB]">
+                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                       {lang === "zh" && zhPower ? zhPower : seqObj.power}
                     </p>
                     {seqObj.actingTip && (
-                      <div className="mt-3 rounded border border-gold/20 bg-gold/5 px-2.5 py-2 text-[11px] text-gold-bright">
-                        <Sparkles className="mr-1 inline h-3 w-3" />
-                        {t("Acting Rule:", "扮演法则：")}{" "}
+                      <div className="mt-3 rounded-lg border border-gold/25 bg-gold/10 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink">
+                        <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-gold" />
+                        <span className="font-semibold text-gold">
+                          {t("Acting Rule:", "扮演法则：")}{" "}
+                        </span>
                         {lang === "zh" && zhTip ? zhTip : seqObj.actingTip}
                       </div>
                     )}
-                    <div className="mt-3 border-t border-white/10 pt-2.5 text-[11px] text-[#8E93A4]">
+                    <div className="mt-3.5 border-t border-line/12 pt-3 text-sm text-ink-muted">
                       {t("Representative:", "代表人物：")}{" "}
                       <SpoilerGate
                         requiredLevel={seqObj.characterSpoiler}
@@ -830,7 +813,7 @@ export function PathwaySanctuary() {
                             : t("Late Lore", "后期剧透")
                         }
                       >
-                        <span className="font-medium text-[#F4F1EA]">
+                        <span className="font-semibold text-ink">
                           {seqObj.notableCharacter}
                         </span>
                       </SpoilerGate>
@@ -841,10 +824,10 @@ export function PathwaySanctuary() {
             </div>
           </div>
 
-          {/* Interactive 10-Rung Sequence Grid with Tier Filter */}
-          <div className="surface-plate rounded-2xl p-4 sm:p-6 lg:col-span-8">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E93A4]">
+          {/* Interactive 10-Rung Sequence Grid */}
+          <div className="surface-plate rounded-2xl p-5 sm:p-6 lg:col-span-8">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 {t("Sequence Ladder", "十级序列阶梯")}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -863,10 +846,10 @@ export function PathwaySanctuary() {
                       playTick();
                       setTierFilter(tItem.id);
                     }}
-                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] transition ${
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                       tierFilter === tItem.id
-                        ? "border-gold/70 bg-gold/15 text-gold-bright"
-                        : "border-white/10 bg-white/[0.02] text-[#8E93A4] hover:border-white/25 hover:text-white"
+                        ? "border-gold bg-gold/15 text-ink font-semibold"
+                        : "border-line/12 bg-stage/55 text-ink-secondary hover:border-line/25 hover:text-ink"
                     }`}
                   >
                     {tItem.label}
@@ -875,7 +858,7 @@ export function PathwaySanctuary() {
               </div>
             </div>
 
-            <div className="grid gap-2.5 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               {filteredSequences.map((seq) => {
                 const active = seq.seq === activeSeq;
                 const zhPower = LOTM_PATHWAYS_ZH[selectedPathway.id]?.powers[seq.seq];
@@ -887,27 +870,27 @@ export function PathwaySanctuary() {
                       playTick();
                       setActiveSeq(seq.seq);
                     }}
-                    className={`flex flex-col justify-between rounded-xl p-3.5 text-left transition ${
+                    className={`flex flex-col justify-between rounded-xl p-4 text-left transition ${
                       active
                         ? "surface-plate-gold"
-                        : "surface-plate hover:border-white/25"
+                        : "surface-plate hover:border-line/25"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-gold">
+                      <span className="text-sm font-semibold text-gold">
                         {lang === "zh"
                           ? `序列 ${seq.seq} · ${seq.zhName}`
                           : `SEQ ${seq.seq} · ${seq.name}`}
                       </span>
                       <span
-                        className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                           TIER_STYLES[seq.tier]
                         }`}
                       >
                         {lang === "zh" ? TIER_ZH[seq.tier] : seq.tier}
                       </span>
                     </div>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#A7ACB9]">
+                    <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-ink-secondary">
                       {lang === "zh" && zhPower ? zhPower : seq.power}
                     </p>
                   </button>

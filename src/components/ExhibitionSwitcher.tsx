@@ -7,12 +7,17 @@ import {
   ArrowUpRight,
   BookOpen,
   ChevronsUpDown,
+  Moon,
   Search,
+  Sun,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { NOVEL_CATALOG } from "@/data/catalog";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
 
 interface ExhibitionSwitcherProps {
   pathname: string | null;
@@ -30,7 +35,8 @@ export function ExhibitionSwitcher({
   onBeforeOpen,
 }: ExhibitionSwitcherProps) {
   const { lang, t } = useLanguage();
-  const { playTick } = useSound();
+  const { theme, toggleTheme } = useTheme();
+  const { enabled: soundEnabled, toggleSound, playTick } = useSound();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [filterQuery, setFilterQuery] = useState("");
@@ -51,7 +57,15 @@ export function ExhibitionSwitcher({
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 60);
+
+    // Only auto-focus search input on desktop/mouse devices so touch screens don't jump-scroll
+    let timer: number | undefined;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: fine)").matches
+    ) {
+      timer = window.setTimeout(() => inputRef.current?.focus(), 60);
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -62,7 +76,7 @@ export function ExhibitionSwitcher({
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.clearTimeout(timer);
+      if (timer) window.clearTimeout(timer);
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = prevOverflow;
     };
@@ -80,7 +94,11 @@ export function ExhibitionSwitcher({
     ? t("RI", "蛊真人")
     : t("Atlas", "书架");
 
-  const dotColor = isRi ? "#C84B43" : isLotm ? "#DFC180" : "#9A9EA9";
+  const dotColor = isRi
+    ? "rgb(var(--rgb-cinnabar))"
+    : isLotm
+    ? "rgb(var(--rgb-gold))"
+    : "rgb(var(--rgb-ink-muted))";
 
   const liveCount = useMemo(
     () => NOVEL_CATALOG.filter((n) => n.status === "live").length,
@@ -108,7 +126,7 @@ export function ExhibitionSwitcher({
 
   return (
     <>
-      {/* Minimal Trigger Button */}
+      {/* Trigger Button */}
       <button
         type="button"
         aria-expanded={open}
@@ -119,27 +137,27 @@ export function ExhibitionSwitcher({
           if (!open) onBeforeOpen?.();
           setOpen((prev) => !prev);
         }}
-        className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-medium transition sm:gap-2 sm:px-2.5 sm:py-1.5 sm:text-xs ${
+        className={`flex h-9 shrink-0 items-center gap-2 rounded-xl border px-2.5 text-xs font-medium transition sm:px-3 sm:text-[13px] ${
           open
             ? isRi
-              ? "border-cinnabar/50 bg-cinnabar/10 text-white"
-              : "border-gold/45 bg-gold/10 text-white"
-            : "border-white/10 bg-white/[0.03] text-[#D5D1C8] hover:border-white/25 hover:text-white"
+              ? "border-cinnabar/50 bg-cinnabar/10 text-ink"
+              : "border-gold/50 bg-gold/10 text-ink"
+            : "border-line/12 bg-surface text-ink-secondary hover:border-line/25 hover:text-ink"
         }`}
       >
         <span
           aria-hidden="true"
-          className="h-1.5 w-1.5 shrink-0 rounded-full"
+          className="h-2 w-2 shrink-0 rounded-full"
           style={{ backgroundColor: dotColor }}
         />
         <span className="sm:hidden">{mobileTitle}</span>
-        <span className="hidden max-w-[170px] truncate sm:inline">
+        <span className="hidden max-w-[175px] truncate sm:inline">
           {currentTitle}
         </span>
-        <ChevronsUpDown className="h-3 w-3 shrink-0 text-[#8E93A4]" />
+        <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
       </button>
 
-      {/* Slide-Over Bookshelf Drawer (portaled to document.body) */}
+      {/* Slide-Over Bookshelf Drawer */}
       {mounted &&
         open &&
         createPortal(
@@ -152,39 +170,39 @@ export function ExhibitionSwitcher({
             {/* Backdrop */}
             <div
               aria-hidden="true"
-              className="fixed inset-0 bg-black/65 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/45 backdrop-blur-sm dark:bg-black/70"
               onClick={() => setOpen(false)}
             />
 
             {/* Left Drawer Panel */}
-            <aside className="animate-drawer-in relative z-10 flex h-full w-[88vw] max-w-[360px] flex-col border-r border-white/10 bg-[#0B0C10]">
-              {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5 sm:px-5">
+            <aside className="animate-drawer-in relative z-10 flex h-full w-[88vw] max-w-[380px] flex-col border-r border-line/12 bg-surface text-ink shadow-2xl">
+              {/* Drawer Header (safe-area aware so heading never clips) */}
+              <div className="flex items-start justify-between border-b border-line/10 px-5 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
                 <div>
-                  <div className="font-cinzel text-sm font-semibold tracking-wide text-[#F4EFE4]">
+                  <h2 className="font-cinzel text-base font-semibold tracking-wide text-ink">
                     {t("Atlas Index", "书架目录")}
-                  </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-[#7E8394]">
+                  </h2>
+                  <p className="mt-0.5 text-xs text-ink-muted">
                     {t(
                       `${liveCount} Live · ${upcomingCount} Upcoming`,
                       `已上线 ${liveCount} 部 · 筹备中 ${upcomingCount} 部`
                     )}
-                  </div>
+                  </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label={t("Close bookshelf", "关闭书架")}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-[#8E93A4] transition hover:bg-white/[0.06] hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted transition hover:bg-stage hover:text-ink"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4.5 w-4.5" />
                 </button>
               </div>
 
-              {/* Filter Input + Status Chips */}
-              <div className="space-y-2.5 border-b border-white/[0.07] px-4 py-3 sm:px-5">
-                <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#101218] px-3 py-2 focus-within:border-white/25">
-                  <Search className="h-3.5 w-3.5 shrink-0 text-[#7E8394]" />
+              {/* Search & Segmented Status Filter */}
+              <div className="space-y-3 border-b border-line/10 px-5 py-3.5">
+                <div className="flex items-center gap-2.5 rounded-xl border border-line/15 bg-stage/70 px-3.5 py-2.5 transition focus-within:border-gold focus-within:bg-surface focus-within:ring-2 focus-within:ring-gold/15">
+                  <Search className="h-4 w-4 shrink-0 text-ink-muted" />
                   <input
                     ref={inputRef}
                     type="text"
@@ -194,21 +212,21 @@ export function ExhibitionSwitcher({
                       "Filter novels, authors...",
                       "筛选小说名、作者、题材..."
                     )}
-                    className="w-full bg-transparent text-base text-[#F4F1EA] placeholder:text-[#666B7D] sm:text-sm"
+                    className="w-full bg-transparent text-[15px] text-ink placeholder:text-ink-muted outline-none"
                   />
                   {filterQuery && (
                     <button
                       type="button"
                       onClick={() => setFilterQuery("")}
                       aria-label={t("Clear filter", "清空筛选")}
-                      className="text-[#7E8394] hover:text-white"
+                      className="rounded-md p-0.5 text-ink-muted hover:text-ink"
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <X className="h-4 w-4" />
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="grid grid-cols-3 gap-1 rounded-xl bg-stage/80 p-1">
                   {(
                     [
                       { id: "all", en: "All", zh: "全部" },
@@ -225,165 +243,192 @@ export function ExhibitionSwitcher({
                           playTick();
                           setStatusFilter(chip.id);
                         }}
-                        className={`rounded-md border px-2.5 py-1 font-mono text-[10px] transition ${
+                        className={`rounded-lg py-1.5 text-[13px] font-medium transition ${
                           active
-                            ? "border-gold/45 bg-gold/10 text-[#F4EFE4]"
-                            : "border-white/[0.07] bg-transparent text-[#7E8394] hover:text-[#D5D1C8]"
+                            ? "bg-surface text-ink shadow-sm"
+                            : "text-ink-muted hover:text-ink"
                         }`}
                       >
-                        {t(chip.en, chip.zh)}
+                        {lang === "zh" ? chip.zh : chip.en}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Scrollable Novel List */}
-              <div className="flex-1 space-y-1.5 overflow-y-auto px-3 py-3 sm:px-4">
-                {/* Home Gallery Shortcut */}
+              {/* Scrollable Bookshelf List */}
+              <div className="flex-1 space-y-2.5 overflow-y-auto px-5 py-4">
                 <Link
                   href="/"
                   onClick={() => {
                     playTick();
                     setOpen(false);
                   }}
-                  className={`flex items-center justify-between rounded-xl border px-3 py-2.5 transition ${
+                  className={`flex items-center gap-3.5 rounded-xl border px-4 py-3 transition ${
                     pathname === "/"
-                      ? "border-gold/40 bg-white/[0.05] text-white"
-                      : "border-transparent text-[#B8B4AA] hover:border-white/[0.08] hover:bg-white/[0.03] hover:text-white"
+                      ? "border-gold/40 bg-gold/10 text-ink"
+                      : "border-transparent bg-stage/55 text-ink-secondary hover:border-line/15 hover:bg-stage"
                   }`}
                 >
-                  <div className="flex items-center gap-2.5">
-                    <BookOpen className="h-4 w-4 text-gold/80" />
-                    <div>
-                      <div className="text-xs font-semibold">
-                        {t("Exhibition Gallery", "总览首页")}
-                      </div>
-                      <div className="font-mono text-[10px] text-[#7E8394]">
-                        {t("All exhibitions overview", "查看全部展厅索引")}
-                      </div>
+                  <BookOpen className="h-4 w-4 shrink-0 text-gold" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[15px] font-semibold text-ink">
+                      {t("Exhibition Gallery", "总览主展厅")}
+                    </div>
+                    <div className="text-[13px] text-ink-muted">
+                      {t("All exhibits overview", "全部作品导览")}
                     </div>
                   </div>
-                  {pathname === "/" && (
-                    <span className="font-mono text-[9.5px] text-gold">
-                      {t("Current", "当前")}
-                    </span>
-                  )}
                 </Link>
 
-                <div className="my-2 h-px bg-white/[0.06]" />
+                <div className="pt-1 text-xs font-medium uppercase tracking-wider text-ink-muted">
+                  {t("Novels", "收录书目")}
+                </div>
 
                 {filteredNovels.length === 0 ? (
-                  <div className="px-3 py-10 text-center text-xs text-[#7E8394]">
-                    {t(
-                      `No exhibits matching “${filterQuery}”.`,
-                      `未找到匹配“${filterQuery}”的作品。`
-                    )}
+                  <div className="rounded-xl border border-line/10 bg-stage/50 px-4 py-8 text-center text-sm text-ink-muted">
+                    {t("No matching novels found.", "暂无匹配书目。")}
                   </div>
                 ) : (
                   filteredNovels.map((item) => {
-                    const isCurrent = item.href ? pathname?.startsWith(item.href) : false;
-                    const primaryTitle = lang === "zh" ? item.zhTitle : item.title;
-                    const secondaryTitle = lang === "zh" ? item.title : item.zhTitle;
-                    const authorName = lang === "zh" ? item.zhAuthor : item.author;
-                    const genreName = lang === "zh" ? item.zhGenreLabel : item.genreLabel;
-
-                    const inner = (
-                      <>
-                        {/* Crisp spine bar */}
-                        <span
-                          aria-hidden="true"
-                          className="h-9 w-[3px] shrink-0 rounded-full"
-                          style={{
-                            backgroundColor: item.accentHex,
-                            opacity: item.status === "live" ? 0.9 : 0.45,
-                          }}
-                        />
-
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[10px] text-[#6E7385]">
-                              {item.index}
-                            </span>
-                            <span className="truncate text-[13px] font-semibold text-[#F4F1EA]">
-                              {primaryTitle}
-                            </span>
-                          </div>
-                          <div className="mt-0.5 truncate text-[11px] text-[#8E93A4]">
-                            {secondaryTitle} · {authorName}
-                          </div>
-                          <div className="mt-1 font-mono text-[9.5px] text-[#6E7385]">
-                            {genreName}
-                          </div>
-                        </div>
-
-                        <div className="shrink-0">
-                          {item.status === "live" ? (
-                            isCurrent ? (
-                              <span className="rounded border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-[9.5px] text-[#E5E0D5]">
-                                {t("Viewing", "当前")}
-                              </span>
-                            ) : (
-                              <ArrowUpRight className="h-3.5 w-3.5 text-[#7E8394] transition group-hover:text-white" />
-                            )
-                          ) : (
-                            <span className="rounded border border-white/[0.08] px-2 py-0.5 font-mono text-[9.5px] text-[#6E7385]">
-                              {t("Soon", "筹备中")}
-                            </span>
-                          )}
-                        </div>
-                      </>
+                    const isCurrent = Boolean(
+                      item.href && pathname?.startsWith(item.href)
                     );
+                    const isLive = item.status === "live" && item.href;
+                    const primaryTitle =
+                      lang === "zh" ? item.zhTitle : item.title;
+                    const author = lang === "zh" ? item.zhAuthor : item.author;
+                    const accentBar =
+                      theme === "dark" ? item.accentHex : item.accentLightHex;
 
-                    if (item.href && item.status === "live") {
+                    if (!isLive || !item.href) {
                       return (
-                        <Link
+                        <div
                           key={item.id}
-                          href={item.href}
-                          onClick={() => {
-                            playTick();
-                            setOpen(false);
-                          }}
-                          className={`group flex items-center gap-3 rounded-xl border px-3 py-2.5 transition ${
-                            isCurrent
-                              ? "border-white/20 bg-white/[0.05]"
-                              : "border-transparent hover:border-white/10 hover:bg-white/[0.03]"
-                          }`}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-line/10 bg-stage/40 p-4 opacity-70"
                         >
-                          {inner}
-                        </Link>
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span
+                              aria-hidden="true"
+                              className="h-9 w-[3px] shrink-0 rounded-full"
+                              style={{ backgroundColor: accentBar }}
+                            />
+                            <div className="min-w-0">
+                              <div className="truncate text-[15px] font-semibold text-ink">
+                                {primaryTitle}
+                              </div>
+                              <div className="truncate text-[13px] text-ink-muted">
+                                {author}
+                              </div>
+                            </div>
+                          </div>
+                          <span className="shrink-0 rounded-md border border-line/15 bg-surface px-2 py-0.5 text-xs font-medium text-ink-muted">
+                            {t("Soon", "筹备")}
+                          </span>
+                        </div>
                       );
                     }
 
                     return (
-                      <div
+                      <Link
                         key={item.id}
-                        className="flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 opacity-60"
+                        href={item.href}
+                        onClick={() => {
+                          playTick();
+                          setOpen(false);
+                        }}
+                        className={`group flex items-center justify-between gap-3 rounded-xl border p-4 transition ${
+                          isCurrent
+                            ? item.theme === "cinnabar"
+                              ? "border-cinnabar/45 bg-cinnabar/10"
+                              : "border-gold/45 bg-gold/10"
+                            : "border-line/10 bg-surface hover:border-line/25 hover:bg-stage/55"
+                        }`}
                       >
-                        {inner}
-                      </div>
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="h-9 w-[3px] shrink-0 rounded-full"
+                            style={{ backgroundColor: accentBar }}
+                          />
+                          <div className="min-w-0">
+                            <div className="truncate text-[15px] font-semibold text-ink">
+                              {primaryTitle}
+                            </div>
+                            <div className="truncate text-[13px] text-ink-muted">
+                              {author}
+                            </div>
+                          </div>
+                        </div>
+                        {isCurrent ? (
+                          <span
+                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                              item.theme === "cinnabar"
+                                ? "bg-cinnabar/15 text-cinnabar"
+                                : "bg-gold/15 text-gold"
+                            }`}
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{ backgroundColor: accentBar }}
+                            />
+                            {t("Viewing", "浏览中")}
+                          </span>
+                        ) : (
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+                        )}
+                      </Link>
                     );
                   })
                 )}
               </div>
 
-              {/* Drawer Footer */}
-              <div className="border-t border-white/[0.08] px-4 py-3 sm:px-5">
+              {/* Drawer Footer with Theme, Sound, and Submissions link */}
+              <div className="space-y-3 border-t border-line/10 px-5 py-4">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTick();
+                      toggleTheme();
+                    }}
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-line/12 bg-stage/70 px-3 py-2 text-[13px] font-medium text-ink transition hover:border-line/25"
+                  >
+                    {theme === "dark" ? (
+                      <>
+                        <Sun className="h-4 w-4 text-gold" />
+                        <span>{t("Light Paper", "典籍浅色")}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Moon className="h-4 w-4 text-gold" />
+                        <span>{t("Dark Ink", "夜读深墨")}</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    aria-label={t("Toggle tactile audio", "切换交互音效")}
+                    className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-line/12 bg-stage/70 px-3 text-[13px] font-medium text-ink-secondary transition hover:border-line/25 hover:text-ink"
+                  >
+                    {soundEnabled ? (
+                      <Volume2 className="h-4 w-4" />
+                    ) : (
+                      <VolumeX className="h-4 w-4" />
+                    )}
+                    <span>{soundEnabled ? t("SFX On", "音效") : t("Muted", "静音")}</span>
+                  </button>
+                </div>
+
                 <Link
                   href="/contact"
-                  onClick={() => {
-                    playTick();
-                    setOpen(false);
-                  }}
-                  className="flex items-center justify-between text-xs text-[#9A9EA9] transition hover:text-[#F4EFE4]"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-1 py-1 text-sm text-ink-muted transition hover:text-ink"
                 >
-                  <span>
-                    {t(
-                      "Suggest a novel or correction",
-                      "投稿许愿下一部小说 / 勘误"
-                    )}
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span>{t("Suggest a novel or correction", "投稿新书 / 勘误反馈")}</span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             </aside>

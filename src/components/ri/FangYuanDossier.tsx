@@ -78,13 +78,12 @@ export function FangYuanDossier() {
     <>
       <section
         id="fang-yuan"
-        className="relative bg-gradient-to-b from-[#0A0908] via-[#110D0C] to-[#0A0908] pb-14 sm:pb-24"
+        className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
       >
-        <div className="hairline-divider-cinnabar mb-12 sm:mb-24" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           {/* Spring Autumn Cicada + Fang Yuan Core Philosophy */}
           <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
-            <div className="surface-stage-ri flex flex-col items-center justify-center rounded-2xl p-5 text-center sm:p-8 lg:col-span-5">
+            <div className="surface-stage-ri flex flex-col items-center justify-center rounded-2xl p-6 text-center sm:p-8 lg:col-span-5">
               <svg
                 viewBox="0 0 180 180"
                 className="h-32 w-32 animate-float-slow sm:h-44 sm:w-44"
@@ -94,7 +93,7 @@ export function FangYuanDossier() {
                   cy="90"
                   r="76"
                   fill="none"
-                  stroke="#C83E37"
+                  stroke="rgb(var(--rgb-cinnabar))"
                   strokeWidth="1.2"
                   strokeDasharray="6 4"
                 />
@@ -103,39 +102,39 @@ export function FangYuanDossier() {
                   cy="90"
                   r="60"
                   fill="none"
-                  stroke="#5BA890"
+                  stroke="rgb(var(--rgb-jade))"
                   strokeWidth="1"
-                  opacity="0.6"
+                  opacity="0.65"
                 />
                 <ellipse
                   cx="90"
                   cy="92"
                   rx="14"
                   ry="34"
-                  fill="#291513"
-                  stroke="#C83E37"
+                  fill="rgb(var(--rgb-surface))"
+                  stroke="rgb(var(--rgb-cinnabar))"
                   strokeWidth="1.8"
                 />
                 <path
                   d="M78 72 C42 48, 34 86, 74 102 M102 72 C138 48, 146 86, 106 102"
-                  fill="#5BA890"
-                  fillOpacity="0.18"
-                  stroke="#5BA890"
+                  fill="rgb(var(--rgb-jade))"
+                  fillOpacity="0.16"
+                  stroke="rgb(var(--rgb-jade))"
                   strokeWidth="1.6"
                 />
                 <path
                   d="M76 92 C48 92, 46 122, 78 118 M104 92 C132 92, 134 122, 102 118"
                   fill="none"
-                  stroke="#E8C476"
-                  strokeWidth="1.3"
+                  stroke="rgb(var(--rgb-gold))"
+                  strokeWidth="1.4"
                 />
-                <circle cx="84" cy="64" r="3" fill="#C83E37" />
-                <circle cx="96" cy="64" r="3" fill="#C83E37" />
+                <circle cx="84" cy="64" r="3" fill="rgb(var(--rgb-cinnabar))" />
+                <circle cx="96" cy="64" r="3" fill="rgb(var(--rgb-cinnabar))" />
               </svg>
-              <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.24em] text-cinnabar">
-                {t("SPRING AUTUMN CICADA · 春秋蝉", "六转仙蛊 · 春秋蝉")}
+              <span className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-cinnabar">
+                {t("Spring Autumn Cicada · 春秋蝉", "六转仙蛊 · 春秋蝉")}
               </span>
-              <p className="mt-1.5 text-xs text-[#A8A096]">
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                 {t(
                   "Rank 6 Time Path Gu — Carry one’s will backward upstream along the River of Time.",
                   "六转宙道仙蛊 —— 携带个人意志逆着光阴长河上游穿梭五百年。"
@@ -144,16 +143,16 @@ export function FangYuanDossier() {
             </div>
 
             <div className="lg:col-span-7">
-              <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-cinnabar">
-                {t("03 · GU YUE FANG YUAN (古月方源)", "03 · 古月方源")}
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cinnabar">
+                {t("03 · Gu Yue Fang Yuan (古月方源)", "03 · 古月方源")}
               </span>
-              <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-ink sm:text-4xl">
+              <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
                 {t("The Unbending Demon of Eternal Life", "追寻永生、永不妥协的大魔头")}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#A8A096]">
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary sm:text-base">
                 {t(
-                  "Fang Yuan is arguably the most polarising protagonist in modern Chinese web fiction—free of plot armor morality, operating solely on cold calculation and terrifying perseverance.",
-                  "方源是中国网文界最具辨识度的主角之一——没有廉价的圣母光环，只凭借极致冷酷的利益算计与令人敬畏的恐怖毅力一步步破局前行。"
+                  "Free of plot-armor morality, Fang Yuan operates solely on cold calculation and terrifying perseverance.",
+                  "没有廉价的圣母光环，只凭借极致冷酷的利益算计与令人敬畏的恐怖毅力一步步破局前行。"
                 )}
               </p>
 
@@ -168,10 +167,10 @@ export function FangYuanDossier() {
                         playTick();
                         setSelectedMomentId(m.id);
                       }}
-                      className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition sm:px-4 ${
+                      className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium transition ${
                         m.id === activeMoment.id
-                          ? "border-cinnabar bg-cinnabar/20 text-red-100"
-                          : "border-white/15 bg-white/[0.03] text-[#BFB8AC] hover:border-cinnabar/50"
+                          ? "border-cinnabar bg-cinnabar/15 text-cinnabar font-semibold"
+                          : "border-line/12 bg-surface text-ink-secondary hover:border-cinnabar/45 hover:text-ink"
                       }`}
                     >
                       {lang === "zh" && mZh ? mZh.title : m.title}
@@ -183,12 +182,12 @@ export function FangYuanDossier() {
               {(() => {
                 const mZh = RI_MOMENTS_ZH[activeMoment.id];
                 return (
-                  <div className="surface-plate-cinnabar mt-4 rounded-2xl p-4 sm:mt-5 sm:p-6">
+                  <div className="surface-plate-cinnabar mt-5 rounded-2xl p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-cinzel text-lg font-bold text-white sm:text-xl">
+                      <span className="font-cinzel text-xl font-bold text-ink">
                         {lang === "zh" && mZh ? mZh.title : activeMoment.title}
                       </span>
-                      <span className="font-mono text-[11px] text-jade sm:text-xs">
+                      <span className="text-xs font-semibold text-jade">
                         {lang === "zh" && mZh ? mZh.guName : activeMoment.guName}
                       </span>
                     </div>
@@ -199,17 +198,17 @@ export function FangYuanDossier() {
                           theme="ri"
                           label={t("Mid-Story Moment", "中期高光剧透")}
                         >
-                          <p className="text-sm leading-relaxed text-[#CFC8BE]">
+                          <p className="text-[15px] leading-relaxed text-ink-secondary">
                             {lang === "zh" && mZh ? mZh.summary : activeMoment.summary}
                           </p>
                         </SpoilerGate>
                       ) : (
-                        <p className="text-sm leading-relaxed text-[#CFC8BE]">
+                        <p className="text-[15px] leading-relaxed text-ink-secondary">
                           {lang === "zh" && mZh ? mZh.summary : activeMoment.summary}
                         </p>
                       )}
                     </div>
-                    <blockquote className="mt-4 border-l-2 border-cinnabar pl-4 font-cormorant text-xl italic text-red-200">
+                    <blockquote className="mt-4 border-l-2 border-cinnabar pl-4 font-cormorant text-xl italic text-cinnabar">
                       {lang === "zh" && mZh ? mZh.quote : `“${activeMoment.quote}”`}
                     </blockquote>
                   </div>
@@ -219,22 +218,22 @@ export function FangYuanDossier() {
           </div>
 
           {/* Interactive 500-Year Regression Timeline */}
-          <div className="surface-plate mt-10 rounded-2xl p-4 sm:mt-14 sm:p-8">
+          <div className="surface-plate mt-10 rounded-2xl p-5 sm:mt-14 sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-cinnabar">
-                  {t("CHRONICLE OF REGRESSION", "五百年逆流编年史")}
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-cinnabar">
+                  {t("Chronicle of Regression", "五百年逆流编年史")}
                 </span>
-                <h3 className="mt-1 font-cinzel text-xl font-bold text-[#F4EFE6] sm:text-2xl">
+                <h3 className="mt-1 font-cinzel text-xl font-bold text-ink sm:text-2xl">
                   {t("Fang Yuan’s 500-Year March Timeline", "方源成尊之路关键节点")}
                 </h3>
               </div>
-              <span className="font-mono text-xs text-[#8E867B]">
+              <span className="text-xs font-medium text-ink-muted">
                 {t("Protected by Spoiler Shield", "中后期节点已设防剧透遮罩")}
               </span>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 lg:grid-cols-6">
               {FANG_YUAN_TIMELINE.map((step, idx) => {
                 const active = step.id === activeTimeline.id;
                 const tZh = RI_TIMELINE_ZH[step.id];
@@ -246,19 +245,19 @@ export function FangYuanDossier() {
                       playStone();
                       setSelectedTimelineId(step.id);
                     }}
-                    className={`rounded-xl border p-3 text-left transition ${
+                    className={`rounded-xl border p-3.5 text-left transition ${
                       active
-                        ? "border-cinnabar bg-cinnabar/15 shadow-[0_0_18px_rgba(200,62,55,0.2)]"
-                        : "border-white/10 bg-[#0B0A09] hover:border-cinnabar/40"
+                        ? "border-cinnabar bg-cinnabar/12 shadow-sm"
+                        : "border-line/12 bg-stage/60 hover:border-cinnabar/40"
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[9px] text-cinnabar">
+                    <div className="flex items-center justify-between text-xs font-semibold text-cinnabar">
                       <span>0{idx + 1}</span>
-                      <span className="text-[#8E867B]">
+                      <span className="text-ink-muted">
                         {lang === "zh" && tZh ? tZh.rank : step.rank}
                       </span>
                     </div>
-                    <div className="mt-1.5 font-cinzel text-xs font-bold leading-snug text-[#F4EFE6]">
+                    <div className="mt-1.5 font-cinzel text-[13px] font-bold leading-snug text-ink">
                       {lang === "zh" && tZh ? tZh.title : step.title}
                     </div>
                   </button>
@@ -269,18 +268,18 @@ export function FangYuanDossier() {
             {(() => {
               const tZh = RI_TIMELINE_ZH[activeTimeline.id];
               return (
-                <div className="mt-5 rounded-xl border border-cinnabar/35 bg-[#0C0A09] p-5">
+                <div className="mt-5 rounded-xl border border-cinnabar/30 bg-stage/65 p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cinnabar">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
                       {lang === "zh" && tZh ? tZh.era : activeTimeline.era}
                     </span>
-                    <span className="rounded-full border border-jade/40 bg-jade/10 px-2.5 py-0.5 font-mono text-[10px] text-jade-bright">
+                    <span className="rounded-full border border-jade/40 bg-jade/12 px-3 py-0.5 text-xs font-medium text-jade">
                       {lang === "zh" && tZh ? tZh.rank : activeTimeline.rank}
                     </span>
                   </div>
-                  <h4 className="mt-2 font-cinzel text-xl font-bold text-white">
+                  <h4 className="mt-2 font-cinzel text-xl font-bold text-ink">
                     {lang === "zh" && tZh ? tZh.title : activeTimeline.title}{" "}
-                    <span className="font-mono text-xs font-normal text-[#9E958A]">
+                    <span className="text-xs font-normal text-ink-muted">
                       ({lang === "zh" ? activeTimeline.title : activeTimeline.zhTitle})
                     </span>
                   </h4>
@@ -293,7 +292,7 @@ export function FangYuanDossier() {
                         `${tZh?.rank ?? activeTimeline.rank}节点剧透`
                       )}
                     >
-                      <p className="text-sm leading-relaxed text-[#CFC8BE]">
+                      <p className="text-[15px] leading-relaxed text-ink-secondary">
                         {lang === "zh" && tZh ? tZh.summary : activeTimeline.summary}
                       </p>
                     </SpoilerGate>
@@ -303,19 +302,19 @@ export function FangYuanDossier() {
             })()}
           </div>
 
-          {/* Five Regions & Two Heavens Interactive Ink-Wash Map */}
-          <div className="surface-plate mt-10 rounded-2xl p-4 sm:mt-12 sm:p-8">
+          {/* Five Regions & Two Heavens Map */}
+          <div className="surface-plate mt-10 rounded-2xl p-5 sm:mt-12 sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-jade">
-                  {t("INTERACTIVE COSMOGRAPHY · 五域两天", "地理格局交互图 · 五域两天")}
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-jade">
+                  {t("Interactive Cosmography · 五域两天", "地理格局交互图 · 五域两天")}
                 </span>
-                <h3 className="mt-1 font-cinzel text-xl font-bold text-[#F4EFE6] sm:text-2xl">
+                <h3 className="mt-1 font-cinzel text-xl font-bold text-ink sm:text-2xl">
                   {t("The Five Regions & Two Heavens", "五域两天大地图")}
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#8E93A4]">
-                <Compass className="h-3.5 w-3.5 text-cinnabar" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                <Compass className="h-4 w-4 text-cinnabar" />
                 {t("Tap any territory to inspect", "点击任意大域查看势力与足迹")}
               </span>
             </div>
@@ -337,17 +336,17 @@ export function FangYuanDossier() {
                         <path
                           d={reg.svgPath}
                           fill={reg.color}
-                          fillOpacity={active ? 0.34 : 0.11}
+                          fillOpacity={active ? 0.3 : 0.12}
                           stroke={reg.color}
-                          strokeWidth={active ? 2.2 : 1.1}
-                          strokeOpacity={active ? 1 : 0.55}
+                          strokeWidth={active ? 2.2 : 1.2}
+                          strokeOpacity={active ? 1 : 0.65}
                         />
                         <text
                           x={reg.labelX}
                           y={reg.labelY}
                           textAnchor="middle"
-                          fill={active ? "#FAF6EF" : "#B8B0A4"}
-                          fontSize={reg.id === "two-heavens" ? "9.5" : "10"}
+                          fill={active ? "rgb(var(--rgb-ink))" : "rgb(var(--rgb-ink-secondary))"}
+                          fontSize={reg.id === "two-heavens" ? "10.5" : "11"}
                           fontWeight={active ? "700" : "500"}
                           fontFamily="sans-serif"
                         >
@@ -359,7 +358,7 @@ export function FangYuanDossier() {
                 </svg>
 
                 {/* Mobile Quick Region Pills */}
-                <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto border-t border-white/10 pt-3 md:hidden">
+                <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto border-t border-line/12 pt-3 md:hidden">
                   {FIVE_REGIONS.map((reg) => {
                     const active = reg.id === activeRegion.id;
                     return (
@@ -370,10 +369,10 @@ export function FangYuanDossier() {
                           playChime();
                           setSelectedRegionId(reg.id);
                         }}
-                        className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] transition ${
+                        className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition ${
                           active
-                            ? "border-cinnabar bg-cinnabar/20 text-red-100"
-                            : "border-white/10 bg-white/[0.03] text-[#BFB8AC]"
+                            ? "border-cinnabar bg-cinnabar/15 text-cinnabar font-semibold"
+                            : "border-line/12 bg-surface text-ink-secondary"
                         }`}
                       >
                         {lang === "zh" ? reg.zhName : reg.name}
@@ -386,28 +385,25 @@ export function FangYuanDossier() {
               {(() => {
                 const regZh = RI_REGIONS_ZH[activeRegion.id];
                 return (
-                  <div className="surface-plate-cinnabar rounded-2xl p-4 sm:p-6 lg:col-span-6">
+                  <div className="surface-plate-cinnabar rounded-2xl p-5 sm:p-6 lg:col-span-6">
                     <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="font-mono text-xs uppercase tracking-[0.2em]"
-                        style={{ color: activeRegion.color }}
-                      >
+                      <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
                         {lang === "zh" ? activeRegion.name : activeRegion.zhName}
                       </span>
-                      <span className="font-mono text-[10px] text-[#9E958A]">
+                      <span className="text-xs font-medium text-ink-muted">
                         {lang === "zh" && regZh ? regZh.terrain : activeRegion.terrain}
                       </span>
                     </div>
 
-                    <h4 className="mt-2 font-cinzel text-2xl font-bold text-white">
+                    <h4 className="mt-2 font-cinzel text-2xl font-bold text-ink">
                       {lang === "zh" ? activeRegion.zhName : activeRegion.name}
                     </h4>
 
-                    <div className="mt-4 rounded-lg border border-white/10 bg-[#0A0908]/80 p-3.5">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#8E867B]">
+                    <div className="mt-4 rounded-xl border border-line/12 bg-stage/65 p-4">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                         {t("Dominant Superpowers", "主导超级势力")}
                       </div>
-                      <p className="mt-1 text-xs text-[#E7DDD0]">
+                      <p className="mt-1 text-sm text-ink">
                         {lang === "zh" && regZh
                           ? regZh.rulingPower
                           : activeRegion.rulingPower}
@@ -415,7 +411,7 @@ export function FangYuanDossier() {
                     </div>
 
                     <div className="mt-4">
-                      <div className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-cinnabar">
+                      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-cinnabar">
                         {t("Fang Yuan’s Defining Footprint", "方源在此域的关键足迹")}
                       </div>
                       <SpoilerGate
@@ -426,7 +422,7 @@ export function FangYuanDossier() {
                           `${activeRegion.zhName}篇剧透`
                         )}
                       >
-                        <div className="rounded-lg border border-cinnabar/30 bg-[#0A0908]/80 p-3.5 text-sm leading-relaxed text-[#CFC8BE]">
+                        <div className="rounded-xl border border-cinnabar/25 bg-stage/65 p-4 text-[15px] leading-relaxed text-ink-secondary">
                           {lang === "zh" && regZh
                             ? regZh.fangYuanArc
                             : activeRegion.fangYuanArc}
@@ -439,19 +435,19 @@ export function FangYuanDossier() {
             </div>
           </div>
 
-          {/* Truly Expandable Legends of Ren Zu Parables */}
-          <div className="surface-plate mt-10 rounded-2xl p-4 sm:mt-12 sm:p-8">
+          {/* Legends of Ren Zu Parables */}
+          <div className="surface-plate mt-10 rounded-2xl p-5 sm:mt-12 sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-jade">
-                  {t("BOOK-WITHIN-A-BOOK PHILOSOPHY", "书中书 · 哲理史诗")}
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-jade">
+                  {t("Book-Within-a-Book Philosophy", "书中书 · 哲理史诗")}
                 </span>
-                <h3 className="mt-1 font-cinzel text-xl font-bold text-[#F4EFE6] sm:text-2xl">
+                <h3 className="mt-1 font-cinzel text-xl font-bold text-ink sm:text-2xl">
                   {t("The Legends of Ren Zu (《人祖传》)", "《人祖传》核心寓言")}
                 </h3>
               </div>
-              <span className="font-mono text-xs text-[#8E867B]">
-                {t("Tap any parable to read full allegory", "点击展开寓言全文与哲理")}
+              <span className="text-xs font-medium text-ink-muted">
+                {t("Tap any parable to expand", "点击展开寓言全文与哲理")}
               </span>
             </div>
 
@@ -468,20 +464,20 @@ export function FangYuanDossier() {
                       playTick();
                       setExpandedParableId(expanded ? null : p.id);
                     }}
-                    className={`rounded-xl border p-4 text-left transition ${
+                    className={`rounded-2xl border p-5 text-left transition ${
                       expanded
                         ? "border-jade bg-jade/10"
-                        : "border-white/10 bg-[#0A0908]/80 hover:border-jade/40"
+                        : "border-line/12 bg-stage/50 hover:border-jade/45"
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-[10px] text-jade">
+                    <div className="flex items-center justify-between text-xs font-semibold text-jade">
                       <span>{lang === "zh" && pZh ? pZh.guFeatured : p.guFeatured}</span>
                       <span>{p.zhTitle}</span>
                     </div>
-                    <div className="mt-1.5 font-cinzel text-base font-bold text-white">
+                    <div className="mt-2 font-cinzel text-lg font-bold text-ink">
                       {lang === "zh" && pZh ? pZh.title : p.title}
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#BFB8AC]">
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-ink-secondary">
                       {expanded
                         ? lang === "zh" && pZh
                           ? pZh.parable
@@ -491,19 +487,19 @@ export function FangYuanDossier() {
                         : p.teaser}
                     </p>
                     {expanded ? (
-                      <div className="mt-3 space-y-2 border-t border-white/10 pt-2.5">
-                        <p className="text-[11px] text-emerald-200/90">
-                          {t("Takeaway:", "深意：")}{" "}
+                      <div className="mt-3.5 space-y-2 border-t border-line/12 pt-3">
+                        <p className="text-sm leading-relaxed text-jade">
+                          <span className="font-semibold">{t("Takeaway:", "深意：")}</span>{" "}
                           {lang === "zh" && pZh ? pZh.meaning : p.meaning}
                         </p>
-                        <div className="flex items-center justify-end gap-1 font-mono text-[10px] text-jade">
-                          {t("Collapse", "收起")} <ChevronDown className="h-3 w-3 rotate-180" />
+                        <div className="flex items-center justify-end gap-1 text-xs font-semibold text-jade">
+                          {t("Collapse", "收起")} <ChevronDown className="h-3.5 w-3.5 rotate-180" />
                         </div>
                       </div>
                     ) : (
-                      <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2.5 font-mono text-[10px] text-jade/85">
+                      <div className="mt-3.5 flex items-center justify-between border-t border-line/10 pt-3 text-xs font-semibold text-jade">
                         <span>{t("Read Parable", "阅读寓言")}</span>
-                        <ChevronDown className="h-3.5 w-3.5" />
+                        <ChevronDown className="h-4 w-4" />
                       </div>
                     )}
                   </button>
@@ -515,21 +511,23 @@ export function FangYuanDossier() {
       </section>
 
       {/* Chinese Fandom & Hiatus Context */}
-      <section id="culture" className="bg-[#0A0908] pb-14 sm:pb-24">
-        <div className="hairline-divider-cinnabar mb-12 sm:mb-24" />
+      <section
+        id="culture"
+        className="border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-cinnabar">
-            {t("04 · CHINESE READER CONTEXT", "04 · 读者文化与停更始末")}
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cinnabar">
+            {t("04 · Chinese Reader Context", "04 · 读者文化与停更始末")}
           </span>
-          <h2 className="mt-2 font-cinzel text-2xl font-bold text-metallic-ink sm:text-4xl">
+          <h2 className="mt-2 font-cinzel text-2xl font-bold text-ink sm:text-4xl">
             {t(
               "Why It Became a Cult Phenomenon—And Stopped at Ch. 2,334",
               "为什么它能封神出圈——以及 2334 章的遗憾"
             )}
           </h2>
 
-          {/* Truly Expandable RI Culture Cards */}
-          <div className="mt-6 grid items-start gap-3.5 sm:mt-8 sm:gap-4 md:grid-cols-2">
+          {/* Expandable RI Culture Cards */}
+          <div className="mt-8 grid items-start gap-4 md:grid-cols-2">
             {RI_CULTURE_MEMES.map((item) => {
               const expanded = item.id === expandedMemeId;
               const mZh = RI_MEMES_ZH[item.id];
@@ -542,44 +540,44 @@ export function FangYuanDossier() {
                     playTick();
                     setExpandedMemeId(expanded ? null : item.id);
                   }}
-                  className={`rounded-2xl p-5 text-left transition ${
+                  className={`rounded-2xl p-6 text-left transition ${
                     expanded
                       ? "surface-plate-cinnabar"
                       : "surface-plate hover:border-cinnabar/40"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cinnabar">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
                       {lang === "zh" && mZh ? mZh.tag : item.tag}
                     </span>
-                    <span className="font-mono text-xs text-[#8E867B]">
+                    <span className="text-xs font-medium text-ink-muted">
                       {item.zhTerm}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-cinzel text-lg font-bold text-[#F4EFE6]">
+                  <h3 className="mt-2.5 font-cinzel text-xl font-bold text-ink">
                     {lang === "zh" && mZh ? mZh.title : item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#BFB8AC]">
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink-secondary">
                     {lang === "zh" && mZh ? mZh.teaser : item.teaser}
                   </p>
 
                   {expanded ? (
-                    <div className="mt-4 space-y-2.5 border-t border-white/10 pt-3.5">
-                      <div className="flex items-start gap-2 text-xs leading-relaxed text-red-100/90">
-                        <MessageSquareQuote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cinnabar" />
+                    <div className="mt-4 space-y-3 border-t border-line/12 pt-4">
+                      <div className="flex items-start gap-2.5 text-[14px] leading-relaxed text-ink">
+                        <MessageSquareQuote className="mt-0.5 h-4 w-4 shrink-0 text-cinnabar" />
                         <span>{lang === "zh" && mZh ? mZh.deepDive : item.deepDive}</span>
                       </div>
-                      <div className="rounded-lg border border-white/10 bg-[#0A0908]/80 px-3 py-2 font-cormorant text-sm italic text-[#E7DDD0]">
+                      <div className="rounded-xl border border-line/10 bg-stage/70 px-3.5 py-2.5 font-cormorant text-base italic text-ink">
                         {lang === "zh" && mZh ? mZh.classicQuote : item.classicQuote}
                       </div>
-                      <div className="flex justify-end font-mono text-[10px] text-cinnabar">
+                      <div className="flex justify-end text-xs font-semibold text-cinnabar">
                         {t("Collapse ↑", "收起 ↑")}
                       </div>
                     </div>
                   ) : (
-                    <div className="mt-3.5 flex items-center justify-between border-t border-white/5 pt-2.5 font-mono text-[10px] uppercase tracking-wider text-cinnabar/85">
-                      <span>{t("Expand Chinese Reader Context", "展开读者文化解读")}</span>
-                      <ChevronDown className="h-3.5 w-3.5" />
+                    <div className="mt-4 flex items-center justify-between border-t border-line/10 pt-3.5 text-xs font-semibold text-cinnabar">
+                      <span>{t("Expand Reader Context", "展开读者文化解读")}</span>
+                      <ChevronDown className="h-4 w-4" />
                     </div>
                   )}
                 </button>
@@ -587,31 +585,31 @@ export function FangYuanDossier() {
             })}
           </div>
 
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-8">
             <a
               href="https://www.reddit.com/r/ReverendInsanity/"
               target="_blank"
               rel="noopener noreferrer"
-              className="surface-plate-cinnabar group flex items-center justify-between gap-4 rounded-2xl p-4 transition hover:border-cinnabar sm:p-6"
+              className="surface-plate-cinnabar group flex items-center justify-between gap-4 rounded-2xl p-6 transition hover:border-cinnabar"
             >
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-cinnabar">
-                  {t("GLOBAL COMMUNITY", "海内外读者社区")}
+                <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
+                  {t("Global Community", "海内外读者社区")}
                 </span>
-                <h3 className="mt-1 font-cinzel text-lg font-bold text-white">
+                <h3 className="mt-1.5 font-cinzel text-xl font-bold text-ink">
                   {t(
                     "r/ReverendInsanity & International Reader Hub",
                     "r/ReverendInsanity 海外读者讨论区"
                   )}
                 </h3>
-                <p className="mt-1 text-xs text-[#BFB8AC]">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                   {t(
                     "Ren Zu memes, Venerable power rankings, and philosophical debates.",
                     "《人祖传》讨论、十大尊者战力分析与中外书友对方源哲学的长文解析。"
                   )}
                 </p>
               </div>
-              <ExternalLink className="h-4 w-4 shrink-0 text-[#8E867B] group-hover:text-cinnabar" />
+              <ExternalLink className="h-5 w-5 shrink-0 text-ink-muted group-hover:text-cinnabar" />
             </a>
           </div>
         </div>

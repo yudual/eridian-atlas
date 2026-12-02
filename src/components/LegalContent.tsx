@@ -9,29 +9,29 @@ export function PrivacyContent() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
-      <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
-        {t("PRIVACY & ADVERTISING DISCLOSURE", "隐私与广告披露")}
+      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+        {t("Privacy & Advertising Disclosure", "隐私与广告披露")}
       </span>
-      <h1 className="mt-3 font-cinzel text-3xl font-bold text-metallic-gold sm:text-4xl">
+      <h1 className="mt-3 font-cinzel text-3xl font-bold text-ink sm:text-4xl">
         {t("Privacy Policy", "隐私政策")}
       </h1>
-      <div className="surface-plate mt-8 space-y-5 rounded-2xl p-6 text-sm leading-relaxed text-[#B6BAC9] sm:p-8">
+      <div className="surface-plate mt-8 space-y-5 rounded-2xl p-6 text-[15.5px] leading-relaxed text-ink-secondary sm:p-8">
         <p>
           {t(
             "MERIDIAN Atlas is a static informational website. We do not require user registration, accounts, or personal data submissions to browse our exhibitions.",
             "MERIDIAN Atlas 是一个静态科普图鉴网站，浏览全部内容无需注册账号或提交任何个人身份信息。"
           )}
         </p>
-        <h2 className="pt-2 font-cinzel text-lg font-semibold text-white">
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
           {t("1. Local Preferences", "1. 本地偏好存储")}
         </h2>
         <p>
           {t(
-            "Your Spoiler Shield, audio, and language settings are saved locally inside your browser’s localStorage and are never transmitted to external servers.",
-            "您的防剧透开关、音效与语言偏好仅保存在本地浏览器的 localStorage 中，不会上传至任何服务器。"
+            "Your theme, Spoiler Shield, audio, and language settings are saved locally inside your browser’s localStorage and are never transmitted to external servers.",
+            "您的主题外观、防剧透开关、音效与语言偏好仅保存在本地浏览器的 localStorage 中，不会上传至任何服务器。"
           )}
         </p>
-        <h2 className="pt-2 font-cinzel text-lg font-semibold text-white">
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
           {t("2. Third-Party Advertising (Google AdSense)", "2. 第三方广告说明（Google AdSense）")}
         </h2>
         <p>
@@ -44,7 +44,7 @@ export function PrivacyContent() {
       <div className="mt-10">
         <Link
           href="/"
-          className="font-mono text-xs uppercase tracking-widest text-gold hover:underline"
+          className="text-sm font-medium text-gold hover:underline"
         >
           ← {t("Back to Exhibition Gallery", "返回主展厅")}
         </Link>
@@ -58,19 +58,19 @@ export function CopyrightContent() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
-      <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
-        {t("INTELLECTUAL PROPERTY & FAIR USE", "知识产权与合理使用声明")}
+      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+        {t("Intellectual Property & Fair Use", "知识产权与合理使用声明")}
       </span>
-      <h1 className="mt-3 font-cinzel text-3xl font-bold text-metallic-gold sm:text-4xl">
+      <h1 className="mt-3 font-cinzel text-3xl font-bold text-ink sm:text-4xl">
         {t("Copyright & DMCA Policy", "版权与 DMCA 声明")}
       </h1>
-      <div className="surface-plate mt-8 space-y-5 rounded-2xl p-6 text-sm leading-relaxed text-[#B6BAC9] sm:p-8">
+      <div className="surface-plate mt-8 space-y-5 rounded-2xl p-6 text-[15.5px] leading-relaxed text-ink-secondary sm:p-8">
         <p>
           {t(
             "MERIDIAN Atlas strictly respects authors, publishers, and official translators. ",
             "MERIDIAN Atlas 严格尊重原作者、出版方及官方译者的合法权益。"
           )}
-          <strong>
+          <strong className="text-ink">
             {t(
               "We do not host, mirror, or distribute copyrighted novel chapters, EPUB/PDF files, or unauthorized third-party illustrations.",
               "本站绝不托管、镜像或分发任何受版权保护的小说正文章节、TXT/EPUB 电子书或未经授权的第三方插画。"
@@ -80,7 +80,7 @@ export function CopyrightContent() {
         <p>
           {t(
             "All visual diagrams, SVG emblems, animations, summaries, and cultural commentary on this site are original educational and transformative works created to guide readers toward official, licensed editions.",
-            "站内所有交互式 SVG 图解、世界观梳理、动态展示与书友文化解读均为原创转化评论内容，旨在引导读者前往正版平台阅读原著。"
+            "站内所有交互式图解、世界观梳理、动态展示与书友文化解读均为原创转化评论内容，旨在引导读者前往正版平台阅读原著。"
           )}
         </p>
         <p>
@@ -93,7 +93,7 @@ export function CopyrightContent() {
       <div className="mt-10">
         <Link
           href="/"
-          className="font-mono text-xs uppercase tracking-widest text-gold hover:underline"
+          className="text-sm font-medium text-gold hover:underline"
         >
           ← {t("Back to Exhibition Gallery", "返回主展厅")}
         </Link>

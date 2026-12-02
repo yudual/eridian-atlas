@@ -78,7 +78,7 @@ export default function LordOfTheMysteriesPage() {
   ];
 
   return (
-    <div className="bg-[#08090D]">
+    <div className="bg-canvas text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -40,8 +40,7 @@ export function TarotTable() {
   const activeSeat: TarotSeat =
     TAROT_CLUB.find((s) => s.id === selectedId) ?? TAROT_CLUB[0];
 
-  // Exact 1 (head) + 4 (left) + 4 (right) + 1 (foot: The World) visual symmetry
-  const headSeat = TAROT_CLUB[0]; // The Fool
+  const headSeat = TAROT_CLUB[0];
   const footSeat = TAROT_CLUB.find((s) => s.id === "world") ?? TAROT_CLUB[5];
   const leftSeats = [
     TAROT_CLUB.find((s) => s.id === "justice"),
@@ -71,22 +70,21 @@ export function TarotTable() {
   return (
     <section
       id="tarot-club"
-      className="relative bg-gradient-to-b from-[#08090D] via-[#0E1019] to-[#08090D] pb-14 sm:pb-24"
+      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
     >
-      <div className="hairline-divider mb-12 sm:mb-24" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
-              {t("05 · ABOVE THE GREY FOG", "05 · 灰雾之上 · 每周一下午三点")}
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              {t("05 · Above the Grey Fog", "05 · 灰雾之上 · 每周一下午三点")}
             </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
+            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
               {t(
                 "Tarot Club & Character Constellation",
                 "塔罗会青铜长桌 & 人物关系星图"
               )}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary sm:text-base">
               {t(
                 "Switch between the Monday Grey Fog gathering around the bronze table and the full-story character relationship constellation.",
                 "在灰雾之上的塔罗会聚会与全书人物关系星图之间自由切换，翻转卡牌查看每一位成员的真实身份与外号。"
@@ -95,20 +93,20 @@ export function TarotTable() {
           </div>
 
           {/* Dual View Switcher */}
-          <div className="flex w-full items-center gap-1 rounded-full border border-white/15 bg-[#0B0D14] p-1 sm:inline-flex sm:w-fit">
+          <div className="flex w-full items-center gap-1 rounded-xl border border-line/12 bg-stage/80 p-1 sm:inline-flex sm:w-fit">
             <button
               type="button"
               onClick={() => {
                 playTick();
                 setViewMode("table");
               }}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 font-mono text-[10.5px] uppercase tracking-wider transition sm:flex-none sm:px-4 sm:py-1.5 sm:text-[11px] ${
+              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
                 viewMode === "table"
-                  ? "bg-gold/20 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.28)]"
-                  : "text-[#8E93A4] hover:text-white"
+                  ? "bg-surface text-ink shadow-sm"
+                  : "text-ink-muted hover:text-ink"
               }`}
             >
-              <Table2 className="h-3.5 w-3.5" />
+              <Table2 className="h-4 w-4" />
               {t("Bronze Table", "青铜长桌")}
             </button>
             <button
@@ -117,13 +115,13 @@ export function TarotTable() {
                 playChime();
                 setViewMode("map");
               }}
-              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 font-mono text-[10.5px] uppercase tracking-wider transition sm:flex-none sm:px-4 sm:py-1.5 sm:text-[11px] ${
+              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
                 viewMode === "map"
-                  ? "bg-gold/20 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.28)]"
-                  : "text-[#8E93A4] hover:text-white"
+                  ? "bg-surface text-ink shadow-sm"
+                  : "text-ink-muted hover:text-ink"
               }`}
             >
-              <Network className="h-3.5 w-3.5" />
+              <Network className="h-4 w-4" />
               {t("Relationship Web", "人物关系网")}
             </button>
           </div>
@@ -138,26 +136,21 @@ export function TarotTable() {
           <div className="mt-8 grid items-center gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
             {/* Left: Symmetric 1+4+4+1 Bronze Long Table */}
             <div className="surface-stage relative overflow-hidden rounded-2xl p-4 sm:p-8 lg:col-span-7">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(232,196,118,0.12),transparent_65%)]"
-              />
-
               <div className="relative z-10 flex flex-col items-center">
                 {/* Head of Table: Mr. Fool */}
                 <button
                   type="button"
                   onClick={() => handleSelectSeat(headSeat)}
-                  className={`flex flex-col items-center rounded-lg border px-4 py-2 transition-all sm:px-5 sm:py-2.5 ${
+                  className={`flex flex-col items-center rounded-xl border px-5 py-2.5 transition-all ${
                     selectedId === headSeat.id
-                      ? "border-gold bg-gold/15 shadow-[0_0_28px_rgba(232,196,118,0.28)]"
-                      : "border-white/15 bg-[#11141E]/80 hover:border-gold/50"
+                      ? "border-gold bg-gold/15 shadow-sm"
+                      : "border-line/15 bg-surface hover:border-gold/50"
                   }`}
                 >
-                  <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-gold">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-gold">
                     {t("Head Seat · Ruler", "上首主位 · 灰雾之主")}
                   </span>
-                  <span className="mt-0.5 font-cinzel text-xs font-bold text-white sm:text-sm">
+                  <span className="mt-0.5 font-cinzel text-sm font-bold text-ink">
                     {lang === "zh"
                       ? `${headSeat.zhCodename} (${headSeat.codename})`
                       : `${headSeat.codename} (${headSeat.zhCodename})`}
@@ -165,8 +158,8 @@ export function TarotTable() {
                 </button>
 
                 {/* Table + Symmetric 4 Left & 4 Right Chairs */}
-                <div className="my-3.5 grid w-full max-w-xl grid-cols-[1fr_44px_1fr] items-stretch gap-2 sm:my-4 sm:grid-cols-12 sm:gap-3">
-                  <div className="flex flex-col justify-between gap-2 sm:col-span-4 sm:gap-2.5">
+                <div className="my-4 grid w-full max-w-xl grid-cols-[1fr_48px_1fr] items-stretch gap-2.5 sm:grid-cols-12 sm:gap-3">
+                  <div className="flex flex-col justify-between gap-2.5 sm:col-span-4">
                     {leftSeats.map((seat) => {
                       const active = seat.id === selectedId;
                       return (
@@ -174,16 +167,16 @@ export function TarotTable() {
                           key={seat.id}
                           type="button"
                           onClick={() => handleSelectSeat(seat)}
-                          className={`rounded-md border px-2 py-2 text-left transition sm:px-2.5 ${
+                          className={`rounded-xl border px-3 py-2.5 text-left transition ${
                             active
-                              ? "border-gold bg-gold/15 text-gold-bright shadow-[0_0_18px_rgba(232,196,118,0.2)]"
-                              : "border-white/10 bg-[#10131C]/80 text-[#C8C4BA] hover:border-white/30"
+                              ? "border-gold bg-gold/15 text-ink shadow-sm"
+                              : "border-line/12 bg-surface text-ink-secondary hover:border-line/25 hover:text-ink"
                           }`}
                         >
-                          <div className="font-cinzel text-[11px] font-semibold leading-tight sm:text-xs">
+                          <div className="font-cinzel text-[13px] font-semibold leading-tight text-ink">
                             {lang === "zh" ? seat.zhCodename : seat.codename}
                           </div>
-                          <div className="mt-0.5 font-mono text-[9px] text-[#8E93A4]">
+                          <div className="mt-0.5 text-xs text-ink-muted">
                             {lang === "zh" ? seat.codename : seat.zhCodename}
                           </div>
                         </button>
@@ -191,17 +184,17 @@ export function TarotTable() {
                     })}
                   </div>
 
-                  {/* Central Luminous Bronze Long Table */}
+                  {/* Central Bronze Long Table */}
                   <div className="flex items-center justify-center py-1 sm:col-span-4">
-                    <div className="relative flex h-full min-h-[190px] w-full flex-col items-center justify-center rounded-sm border-2 border-gold/65 bg-gradient-to-b from-[#3A2D18]/80 via-[#241C10]/90 to-[#18120B]/95 px-1 shadow-[0_0_40px_rgba(232,196,118,0.16)] sm:min-h-[220px] sm:px-2">
-                      <div className="h-3/4 w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent" />
-                      <span className="absolute font-mono text-[8px] uppercase tracking-[0.22em] text-gold/75 [writing-mode:vertical-rl] sm:text-[9px] sm:tracking-[0.26em]">
-                        {t("SEFIRAH CASTLE", "源堡青铜长桌")}
+                    <div className="relative flex h-full min-h-[200px] w-full flex-col items-center justify-center rounded-lg border-2 border-gold/65 bg-gradient-to-b from-[#4B391E] via-[#312414] to-[#23190D] px-1.5 shadow-md sm:min-h-[230px] sm:px-2">
+                      <div className="h-3/4 w-px bg-gradient-to-b from-transparent via-[#DFC180]/50 to-transparent" />
+                      <span className="absolute font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#F2DAA0]/85 [writing-mode:vertical-rl]">
+                        {t("Sefirah Table", "源堡青铜长桌")}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-between gap-2 sm:col-span-4 sm:gap-2.5">
+                  <div className="flex flex-col justify-between gap-2.5 sm:col-span-4">
                     {rightSeats.map((seat) => {
                       const active = seat.id === selectedId;
                       return (
@@ -209,16 +202,16 @@ export function TarotTable() {
                           key={seat.id}
                           type="button"
                           onClick={() => handleSelectSeat(seat)}
-                          className={`rounded-md border px-2 py-2 text-right transition sm:px-2.5 ${
+                          className={`rounded-xl border px-3 py-2.5 text-right transition ${
                             active
-                              ? "border-gold bg-gold/15 text-gold-bright shadow-[0_0_18px_rgba(232,196,118,0.2)]"
-                              : "border-white/10 bg-[#10131C]/80 text-[#C8C4BA] hover:border-white/30"
+                              ? "border-gold bg-gold/15 text-ink shadow-sm"
+                              : "border-line/12 bg-surface text-ink-secondary hover:border-line/25 hover:text-ink"
                           }`}
                         >
-                          <div className="font-cinzel text-[11px] font-semibold leading-tight sm:text-xs">
+                          <div className="font-cinzel text-[13px] font-semibold leading-tight text-ink">
                             {lang === "zh" ? seat.zhCodename : seat.codename}
                           </div>
-                          <div className="mt-0.5 font-mono text-[9px] text-[#8E93A4]">
+                          <div className="mt-0.5 text-xs text-ink-muted">
                             {lang === "zh" ? seat.codename : seat.zhCodename}
                           </div>
                         </button>
@@ -231,16 +224,16 @@ export function TarotTable() {
                 <button
                   type="button"
                   onClick={() => handleSelectSeat(footSeat)}
-                  className={`flex flex-col items-center rounded-lg border px-5 py-2 transition-all ${
+                  className={`flex flex-col items-center rounded-xl border px-5 py-2.5 transition-all ${
                     selectedId === footSeat.id
-                      ? "border-gold bg-gold/15 shadow-[0_0_24px_rgba(232,196,118,0.25)]"
-                      : "border-white/15 bg-[#11141E]/80 hover:border-gold/50"
+                      ? "border-gold bg-gold/15 shadow-sm"
+                      : "border-line/15 bg-surface hover:border-gold/50"
                   }`}
                 >
-                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E93A4]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                     {t("Foot Seat · Blessed", "最下首 · 愚者眷者")}
                   </span>
-                  <span className="mt-0.5 font-cinzel text-xs font-bold text-white">
+                  <span className="mt-0.5 font-cinzel text-sm font-bold text-ink">
                     {lang === "zh"
                       ? `${footSeat.zhCodename} (${footSeat.codename})`
                       : `${footSeat.codename} (${footSeat.zhCodename})`}
@@ -249,23 +242,23 @@ export function TarotTable() {
               </div>
 
               {/* Interactive Honorific Name Chant */}
-              <div className="relative z-10 mt-6 border-t border-white/10 pt-5 text-center">
+              <div className="relative z-10 mt-6 border-t border-line/12 pt-5 text-center">
                 <button
                   type="button"
                   onClick={() => {
                     playChime();
                     setChantActive((v) => !v);
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/10 px-4 py-1.5 text-xs font-medium text-gold-bright transition hover:bg-gold/20"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/12 px-5 py-2 text-xs font-semibold text-gold transition hover:bg-gold/20"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Sparkles className="h-4 w-4" />
                   {chantActive
                     ? t("Hide The Fool's Honorific Name", "收起愚者尊名")
                     : t("Recite The Fool's Honorific Name", "诵念“愚者”三段式尊名")}
                 </button>
 
                 {chantActive && (
-                  <div className="mt-4 rounded-lg border border-gold/30 bg-[#08090D]/90 px-4 py-3 font-cormorant text-lg italic leading-relaxed text-gold-bright">
+                  <div className="mt-4 rounded-xl border border-gold/30 bg-surface px-4 py-3.5 font-cormorant text-xl italic leading-relaxed text-ink">
                     {lang === "zh" ? (
                       <>
                         “不属于这个时代的愚者；
@@ -288,7 +281,7 @@ export function TarotTable() {
               </div>
             </div>
 
-            {/* Right: Auto-Height 3D-Flippable Collector's Tarot Card */}
+            {/* Right: 3D-Flippable Collector's Tarot Card */}
             <div className="lg:col-span-5">
               {(() => {
                 const seatZh = LOTM_TAROT_ZH[activeSeat.id];
@@ -310,57 +303,57 @@ export function TarotTable() {
                       }`}
                     >
                       {/* FRONT: Public Persona */}
-                      <div className="backface-hidden surface-plate-gold col-start-1 row-start-1 flex min-h-[320px] flex-col justify-between rounded-2xl p-5 sm:min-h-[390px] sm:p-7">
+                      <div className="backface-hidden surface-plate-gold col-start-1 row-start-1 flex min-h-[340px] flex-col justify-between rounded-2xl p-6 sm:min-h-[400px] sm:p-7">
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                              {t("ARCANA", "塔罗代号")} ·{" "}
+                            <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                              {t("Arcana", "塔罗代号")} ·{" "}
                               {lang === "zh" ? activeSeat.codename : activeSeat.zhCodename}
                             </span>
-                            <span className="rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[10px] text-[#B8B4AA]">
+                            <span className="rounded-full border border-line/15 bg-stage/70 px-3 py-0.5 text-xs font-medium text-ink-secondary">
                               {lang === "zh" && seatZh ? seatZh.pathway : activeSeat.pathway}
                             </span>
                           </div>
 
-                          <h3 className="mt-3 font-cinzel text-2xl font-bold text-[#F7F3EA] sm:mt-4 sm:text-3xl">
+                          <h3 className="mt-4 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
                             {lang === "zh" ? activeSeat.zhCodename : activeSeat.codename}
                           </h3>
 
-                          <div className="mt-4 rounded-lg border border-white/10 bg-[#08090D]/70 p-3.5 sm:mt-5 sm:p-4">
-                            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                          <div className="mt-4 rounded-xl border border-line/10 bg-stage/60 p-4">
+                            <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                               {t("Grey Fog Persona", "灰雾之上人设")}
                             </div>
-                            <p className="mt-1.5 text-[13px] leading-relaxed text-[#D8D3C8] sm:text-sm">
+                            <p className="mt-1.5 text-[15px] leading-relaxed text-ink-secondary">
                               {lang === "zh" && seatZh
                                 ? seatZh.publicPersona
                                 : activeSeat.publicPersona}
                             </p>
                           </div>
 
-                          <blockquote className="mt-4 border-l-2 border-gold/60 pl-3.5 font-cormorant text-lg italic text-gold-bright sm:mt-5 sm:pl-4 sm:text-xl">
+                          <blockquote className="mt-5 border-l-2 border-gold pl-4 font-cormorant text-xl italic text-ink">
                             “{lang === "zh" && seatZh ? seatZh.quote : activeSeat.quote}”
                           </blockquote>
                         </div>
 
-                        <div className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-gold/50 bg-gold/10 py-2.5 text-[11px] font-semibold uppercase tracking-widest text-gold-bright transition hover:bg-gold/20 sm:mt-6 sm:text-xs">
-                          <RotateCw className="h-3.5 w-3.5" />
-                          {t("Tap Card · Reveal True Identity", "点击翻转卡牌 · 揭晓真实身份")}
+                        <div className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-gold/45 bg-gold/12 py-2.5 text-xs font-semibold uppercase tracking-wider text-ink transition hover:bg-gold/20">
+                          <RotateCw className="h-4 w-4 text-gold" />
+                          {t("Tap Card · Reveal Identity", "点击翻转卡牌 · 揭晓真身")}
                         </div>
                       </div>
 
-                      {/* BACK: True Identity + Chinese Fandom Nickname */}
-                      <div className="backface-hidden rotate-y-180 surface-plate-gold col-start-1 row-start-1 flex min-h-[320px] flex-col justify-between rounded-2xl p-5 sm:min-h-[390px] sm:p-7">
+                      {/* BACK: True Identity */}
+                      <div className="backface-hidden rotate-y-180 surface-plate-gold col-start-1 row-start-1 flex min-h-[340px] flex-col justify-between rounded-2xl p-6 sm:min-h-[400px] sm:p-7">
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                              {t("BEHIND THE FOG", "灰雾之下真身")}
+                            <span className="text-xs font-semibold uppercase tracking-wider text-gold">
+                              {t("Behind the Fog", "灰雾之下真身")}
                             </span>
-                            <span className="font-mono text-[10px] text-[#8E93A4]">
+                            <span className="text-xs font-medium text-ink-muted">
                               {lang === "zh" && seatZh ? seatZh.faction : activeSeat.faction}
                             </span>
                           </div>
 
-                          <h3 className="mt-3 font-cinzel text-2xl font-bold text-gold-bright">
+                          <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink">
                             {lang === "zh"
                               ? `${activeSeat.zhCodename} — 身份揭秘`
                               : `${activeSeat.codename} — Unmasked`}
@@ -374,7 +367,7 @@ export function TarotTable() {
                               requiredLevel={activeSeat.identitySpoiler}
                               label={t("Identity Spoiler", "真实身份剧透")}
                             >
-                              <div className="rounded-lg border border-gold/30 bg-[#08090D]/80 p-4 text-sm leading-relaxed text-[#E9E4D8]">
+                              <div className="rounded-xl border border-gold/25 bg-stage/70 p-4 text-[15px] leading-relaxed text-ink">
                                 {lang === "zh" && seatZh
                                   ? seatZh.hiddenIdentity
                                   : activeSeat.hiddenIdentity}
@@ -382,18 +375,18 @@ export function TarotTable() {
                             </SpoilerGate>
                           </div>
 
-                          <div className="mt-4 rounded-lg border border-white/10 bg-white/[0.03] p-3.5">
-                            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                          <div className="mt-4 rounded-xl border border-line/10 bg-stage/60 p-4">
+                            <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                               {t("Chinese Fandom Nickname", "书友圈经典爱称")}
                             </div>
-                            <p className="mt-1 font-cormorant text-lg font-semibold text-white">
+                            <p className="mt-1 font-cormorant text-xl font-semibold text-ink">
                               “{lang === "zh" && seatZh ? seatZh.cnNickname : activeSeat.cnNickname}”
                             </p>
                           </div>
                         </div>
 
-                        <div className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#F4F1EA] transition hover:border-gold/50">
-                          <RotateCw className="h-3.5 w-3.5" />
+                        <div className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-line/20 bg-stage py-2.5 text-xs font-semibold uppercase tracking-wider text-ink transition hover:border-gold/50">
+                          <RotateCw className="h-4 w-4" />
                           {t("Tap Card · Return to Front", "点击翻回正面")}
                         </div>
                       </div>

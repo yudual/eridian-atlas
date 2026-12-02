@@ -79,7 +79,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
         part.toLowerCase() === q.toLowerCase() ? (
           <mark
             key={i}
-            className="rounded-[2px] bg-gold/20 px-0.5 text-gold-bright"
+            className="rounded-[2px] bg-gold/20 px-0.5 text-ink"
           >
             {part}
           </mark>
@@ -418,7 +418,13 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
+    let timer: number | undefined;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: fine)").matches
+    ) {
+      timer = window.setTimeout(() => inputRef.current?.focus(), 20);
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -429,7 +435,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.clearTimeout(timer);
+      if (timer) window.clearTimeout(timer);
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = prevOverflow;
     };
@@ -498,31 +504,31 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         type="button"
         onMouseEnter={() => setSelectedIdx(flatIndex)}
         onClick={() => navigateToEntry(item)}
-        className={`group flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-          active ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
+        className={`group flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left transition ${
+          active ? "bg-stage" : "hover:bg-stage/60"
         }`}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 rounded-full"
+            className="h-2 w-2 shrink-0 rounded-full"
             style={{ backgroundColor: item.accentColor }}
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
-              <span className="truncate text-[13.5px] font-medium text-[#F4F1EA]">
+              <span className="truncate text-[15px] font-medium text-ink">
                 <HighlightMatch text={primaryTitle} query={query} />
               </span>
               {secondaryTitle && (
-                <span className="hidden truncate font-mono text-[10px] text-[#787E92] sm:inline">
+                <span className="hidden truncate text-xs text-ink-muted sm:inline">
                   {secondaryTitle}
                 </span>
               )}
             </div>
-            <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-[#8E93A4]">
+            <p className="mt-0.5 flex items-center gap-1.5 truncate text-[13px] text-ink-secondary">
               {locked ? (
                 <>
-                  <Lock className="h-2.5 w-2.5 shrink-0 text-gold/75" />
+                  <Lock className="h-3 w-3 shrink-0 text-gold" />
                   <span>{t("Spoiler shielded", "防剧透已遮罩")}</span>
                 </>
               ) : (
@@ -533,10 +539,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="font-mono text-[10px] text-[#72778C]">
+          <span className="rounded-md border border-line/10 bg-surface px-2 py-0.5 text-xs text-ink-muted">
             {item.category}
           </span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-[#5D6275] transition group-hover:text-[#F4F1EA]" />
+          <ArrowUpRight className="h-4 w-4 text-ink-muted transition group-hover:text-ink" />
         </div>
       </button>
     );
@@ -547,16 +553,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label={t("Search MERIDIAN Atlas", "搜索图鉴")}
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/75 px-3 pt-4 pb-4 backdrop-blur-sm sm:px-4 sm:pt-20"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/50 px-3 pt-4 pb-4 backdrop-blur-sm dark:bg-black/75 sm:px-4 sm:pt-20"
       onClick={onClose}
     >
       <div
-        className="animate-menu-reveal flex max-h-[82dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0D0F14] shadow-2xl"
+        className="animate-menu-reveal flex max-h-[82dvh] w-full max-w-[580px] flex-col overflow-hidden rounded-2xl border border-line/15 bg-surface text-ink shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Clean Search Input Header */}
-        <div className="flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.08] px-4">
-          <Search className="h-4 w-4 shrink-0 text-[#8E93A4]" />
+        <div className="flex h-14 shrink-0 items-center gap-3 border-b border-line/10 px-4">
+          <Search className="h-4 w-4 shrink-0 text-ink-muted" />
           <input
             ref={inputRef}
             type="text"
@@ -567,14 +573,14 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               "Search pathways, characters, Gu ranks...",
               "搜索途径、角色、源质、境界..."
             )}
-            className="w-full bg-transparent text-base text-[#F4F1EA] placeholder:text-[#666B7D] sm:text-sm"
+            className="w-full bg-transparent text-base text-ink placeholder:text-ink-muted outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label={t("Clear query", "清空")}
-              className="rounded-lg p-1 text-[#7D8296] hover:bg-white/[0.06] hover:text-white"
+              className="rounded-lg p-1 text-ink-muted hover:bg-stage hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -583,15 +589,15 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             type="button"
             onClick={onClose}
             aria-label={t("Close search", "关闭搜索")}
-            className="shrink-0 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[10px] text-[#8E93A4] hover:text-white"
+            className="shrink-0 rounded-lg border border-line/15 bg-stage/70 px-2.5 py-1 text-xs font-medium text-ink-secondary hover:text-ink"
           >
-            {t("ESC", "关闭")}
+            {t("Esc", "关闭")}
           </button>
         </div>
 
         {/* Quick Chips when Query Empty */}
         {!query.trim() && (
-          <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-white/[0.06] px-4 py-2.5">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-line/10 px-4 py-3">
             {QUICK_CHIPS.map((chip) => (
               <button
                 key={chip.query}
@@ -600,7 +606,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                   playTick();
                   setQuery(lang === "zh" ? chip.zh : chip.query);
                 }}
-                className="rounded-md border border-white/[0.08] bg-white/[0.02] px-2 py-1 font-mono text-[10px] text-[#9A9EA9] transition hover:border-white/20 hover:text-white"
+                className="rounded-lg border border-line/12 bg-stage/70 px-3 py-1.5 text-[13px] font-medium text-ink-secondary transition hover:border-line/25 hover:text-ink"
               >
                 {t(chip.en, chip.zh)}
               </button>
@@ -611,7 +617,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         {/* Single-Column Scrollable Results */}
         <div className="min-h-0 flex-1 overflow-y-auto p-2.5">
           {groupedResults.flat.length === 0 ? (
-            <div className="px-4 py-12 text-center text-xs text-[#8E93A4]">
+            <div className="px-4 py-12 text-center text-sm text-ink-muted">
               {t(
                 `No entries match “${query}”.`,
                 `未找到与“${query}”匹配的词条。`
@@ -621,10 +627,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             <div className="space-y-4">
               {groupedResults.lotm.length > 0 && (
                 <div>
-                  <div className="mb-1 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7E8394]">
+                  <div className="mb-1.5 px-3.5 text-xs font-semibold uppercase tracking-wider text-ink-muted">
                     {t("Lord of the Mysteries", "诡秘之主")}
                   </div>
-                  <div className="space-y-0.5">
+                  <div className="space-y-1">
                     {groupedResults.lotm.map((item, i) => renderRow(item, i))}
                   </div>
                 </div>
@@ -632,10 +638,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
               {groupedResults.ri.length > 0 && (
                 <div>
-                  <div className="mb-1 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#7E8394]">
+                  <div className="mb-1.5 px-3.5 text-xs font-semibold uppercase tracking-wider text-ink-muted">
                     {t("Reverend Insanity", "蛊真人")}
                   </div>
-                  <div className="space-y-0.5">
+                  <div className="space-y-1">
                     {groupedResults.ri.map((item, i) =>
                       renderRow(item, groupedResults.lotm.length + i)
                     )}
@@ -647,7 +653,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         </div>
 
         {/* Minimal 1-Line Status Footer */}
-        <div className="flex shrink-0 items-center justify-between border-t border-white/[0.07] px-4 py-2 font-mono text-[10px] text-[#6E7385]">
+        <div className="flex shrink-0 items-center justify-between border-t border-line/10 bg-stage/40 px-4 py-2.5 text-xs text-ink-muted">
           <span>
             {t(
               `${groupedResults.flat.length} result${

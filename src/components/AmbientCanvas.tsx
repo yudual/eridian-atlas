@@ -106,7 +106,7 @@ export function AmbientCanvas({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`pointer-events-none h-full w-full ${className}`}
+      className={`pointer-events-none hidden h-full w-full dark:block ${className}`}
     />
   );
 }

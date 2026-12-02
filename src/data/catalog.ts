@@ -13,6 +13,7 @@ export interface NovelCatalogItem {
   genreLabel: string;
   zhGenreLabel: string;
   accentHex: string;
+  accentLightHex: string;
   theme: "gold" | "cinnabar" | "neutral";
   tagline: string;
   zhTagline: string;
@@ -37,18 +38,18 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
     genreLabel: "Xuanhuan · Mystery",
     zhGenreLabel: "西幻 · 诡秘悬疑",
     accentHex: "#DFC180",
+    accentLightHex: "#94681E",
     theme: "gold",
     tagline: "22 Pathways · 9 Sefirot · Tarot Club",
     zhTagline: "22条途径 · 九大源质 · 塔罗会",
     summary:
-      "Explore all 22 Beyonder Pathways across 220 sequences, uncover the 9 Sefirot, trace the Five Epochs, and inspect the Tarot Club and character bonds.",
+      "22 Beyonder Pathways, 9 Sefirot, Five Epochs, and the Tarot Club mapped in spoiler-safe clarity.",
     zhSummary:
-      "完整拆解 22 条非凡途径与 220 级序列、九大源质归属、五纪元隐秘历史地层，以及灰雾之上的塔罗会与人物关系星图。",
+      "完整拆解 22 条非凡途径、九大源质归属、五纪元历史地层与灰雾之上的塔罗会人物关系。",
     highlights: [
-      { en: "22 Pathways / 220 Seq", zh: "22 途径 · 220 序列" },
+      { en: "22 Pathways", zh: "22 条途径" },
       { en: "9 Sefirot", zh: "九大源质" },
-      { en: "Five Epochs", zh: "五纪元地层" },
-      { en: "Tarot Club", zh: "塔罗会卡牌" },
+      { en: "Tarot Club", zh: "塔罗会图鉴" },
     ],
   },
   {
@@ -63,25 +64,25 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
     genre: "cultivation",
     genreLabel: "Dark Xianxia",
     zhGenreLabel: "黑暗仙侠 · 蛊道",
-    accentHex: "#C84B43",
+    accentHex: "#D95850",
+    accentLightHex: "#AE2F29",
     theme: "cinnabar",
     tagline: "9 Gu Ranks · 10 Venerables · Five Regions",
     zhTagline: "一至九转 · 十大尊者 · 五域两天",
     summary:
-      "Climb Ranks 1–9 of Gu cultivation, explore the Five Regions and Two Heavens, follow Fang Yuan’s 500-year march, and read the Legends of Ren Zu.",
+      "Ranks 1–9 Gu progression, Ten Venerables, the Five Regions map, and Fang Yuan’s 500-year chronicle.",
     zhSummary:
-      "系统梳理一至九转真元与仙元体系、古今十大尊者档案、五域两天地理格局、方源五百年逆流时间线与《人祖传》寓言。",
+      "梳理一至九转修仙阶梯、古今十大尊者、五域两天与方源五百年逆流时间线。",
     highlights: [
-      { en: "Ranks 1–9 Gu", zh: "一至九转境界" },
-      { en: "10 Venerables", zh: "十大九转尊者" },
-      { en: "Five Regions", zh: "五域两天地图" },
-      { en: "Legends of Ren Zu", zh: "《人祖传》寓言" },
+      { en: "Ranks 1–9 Gu", zh: "一至九转" },
+      { en: "10 Venerables", zh: "十大尊者" },
+      { en: "Legends of Ren Zu", zh: "人祖传寓言" },
     ],
   },
   {
     id: "rmji",
     index: "03",
-    title: "A Record of a Mortal’s Journey to Immortality",
+    title: "A Record of a Mortal’s Journey",
     zhTitle: "凡人修仙传",
     author: "Wang Yu",
     zhAuthor: "忘语",
@@ -89,18 +90,19 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
     status: "upcoming",
     genre: "cultivation",
     genreLabel: "Classic Xianxia",
-    zhGenreLabel: "经典凡人流修仙",
-    accentHex: "#6CA892",
+    zhGenreLabel: "经典凡人流",
+    accentHex: "#68BBA2",
+    accentLightHex: "#1F6A54",
     theme: "neutral",
-    tagline: "Human Realm → Spirit Realm → Immortal Realm",
-    zhTagline: "人界 · 灵界 · 仙界修真体系",
+    tagline: "Human · Spirit · Immortal Realms",
+    zhTagline: "人界 · 灵界 · 仙界",
     summary:
-      "Han Li’s pragmatic ascension across realms, iconic treasures, and the classic Qi-to-Mahayana cultivation hierarchy.",
+      "Han Li’s grounded realm-by-realm cultivation path, iconic treasures, and classic formations.",
     zhSummary:
-      "韩立从七玄门起步跨越人界、灵界至仙界的修炼境界、核心法宝与经典阵法图谱。",
+      "韩立跨越人界、灵界至仙界的修真境界、法宝与经典阵法图谱。",
     highlights: [
-      { en: "Cultivation Realms", zh: "经典修真境界" },
-      { en: "Heavenly Treasures", zh: "玄天之宝" },
+      { en: "Realms Guide", zh: "修真境界" },
+      { en: "Treasures", zh: "核心法宝" },
     ],
   },
   {
@@ -114,18 +116,19 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
     status: "upcoming",
     genre: "horror",
     genreLabel: "Folk Horror Xianxia",
-    zhGenreLabel: "中式民俗克系",
-    accentHex: "#A87C7C",
+    zhGenreLabel: "民俗克系修仙",
+    accentHex: "#B58383",
+    accentLightHex: "#875353",
     theme: "neutral",
-    tagline: "Siming · Dual-Reality Delusions · Sit-Forgetting Dao",
-    zhTagline: "司命体系 · 双重现实 · 坐忘道",
+    tagline: "Siming · Dual Reality · Sit-Forgetting",
+    zhTagline: "司命 · 双重现实 · 坐忘道",
     summary:
-      "A visual guide to Li Huowang’s fractured worlds, the Siming hierarchy, and Chinese folk-horror sects.",
+      "Li Huowang’s fractured realities, the Siming hierarchy, and folk-horror cultivation sects.",
     zhSummary:
-      "李火旺的双重现实对照、大傩司命位格体系与坐忘道、监天司等势力图解。",
+      "李火旺的双重现实对照、大傩司命位格与坐忘道、监天司势力图解。",
     highlights: [
-      { en: "Siming Hierarchy", zh: "司命位格" },
-      { en: "Dual Reality", zh: "双重世界线" },
+      { en: "Siming Tiers", zh: "司命位格" },
+      { en: "Dual Reality", zh: "双重世界" },
     ],
   },
 ];

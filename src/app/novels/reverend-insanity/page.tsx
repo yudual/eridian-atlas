@@ -75,7 +75,7 @@ export default function ReverendInsanityPage() {
   ];
 
   return (
-    <div className="bg-[#0A0908] text-[#F4EFE6]">
+    <div className="bg-canvas text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

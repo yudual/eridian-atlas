@@ -19,36 +19,35 @@ export function AnalogyCard({
 
   return (
     <aside
-      className={`relative overflow-hidden rounded-xl border bg-[#0E1016] px-4 py-4 sm:px-5 sm:py-5 ${
-        isRi ? "border-cinnabar/25 bg-[#120D0C]" : "border-white/10"
+      className={`relative overflow-hidden rounded-2xl border bg-surface px-5 py-5 shadow-sm sm:px-6 sm:py-6 ${
+        isRi ? "border-cinnabar/25" : "border-line/12"
       } ${className}`}
     >
-      {/* Clean vertical accent rule */}
       <span
         aria-hidden="true"
-        className={`absolute inset-y-4 left-0 w-[2px] rounded-r-full ${
-          isRi ? "bg-cinnabar/80" : "bg-gold/75"
+        className={`absolute inset-y-5 left-0 w-[3px] rounded-r-full ${
+          isRi ? "bg-cinnabar" : "bg-gold"
         }`}
       />
 
       <div className="flex items-center justify-between gap-3">
         <span
-          className={`font-mono text-[10px] uppercase tracking-[0.2em] ${
-            isRi ? "text-[#E47870]" : "text-gold/80"
+          className={`text-xs font-semibold uppercase tracking-[0.16em] ${
+            isRi ? "text-cinnabar" : "text-gold"
           }`}
         >
           {label}
         </span>
         {isRi && (
-          <span className="font-mono text-[10px] text-cinnabar/80">蛊</span>
+          <span className="text-xs font-semibold text-cinnabar/80">蛊</span>
         )}
       </div>
 
-      <p className="mt-2 font-cormorant text-lg font-semibold leading-snug text-[#F4F1EA] sm:text-xl">
+      <p className="mt-2.5 font-cormorant text-xl font-semibold leading-snug text-ink sm:text-[22px]">
         {headline}
       </p>
       {subtext && (
-        <p className="mt-1.5 text-xs leading-relaxed text-[#9A9EA9] sm:text-[13px]">
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-secondary">
           {subtext}
         </p>
       )}

@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,26 +10,33 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#08090D",
-        "obsidian-elevated": "#0D0F16",
-        "obsidian-ink": "#0A0908",
-        fog: "#161925",
+        canvas: "rgb(var(--rgb-canvas) / <alpha-value>)",
+        surface: "rgb(var(--rgb-surface) / <alpha-value>)",
+        stage: "rgb(var(--rgb-stage) / <alpha-value>)",
+        ink: "rgb(var(--rgb-ink) / <alpha-value>)",
+        "ink-secondary": "rgb(var(--rgb-ink-secondary) / <alpha-value>)",
+        "ink-muted": "rgb(var(--rgb-ink-muted) / <alpha-value>)",
+        line: "rgb(var(--rgb-line) / <alpha-value>)",
+        obsidian: "rgb(var(--rgb-canvas) / <alpha-value>)",
+        "obsidian-elevated": "rgb(var(--rgb-surface) / <alpha-value>)",
+        "obsidian-ink": "rgb(var(--rgb-canvas) / <alpha-value>)",
+        fog: "rgb(var(--rgb-stage) / <alpha-value>)",
         gold: {
-          DEFAULT: "#E8C476",
-          dim: "#9E8248",
-          bright: "#F6DDA0",
+          DEFAULT: "rgb(var(--rgb-gold) / <alpha-value>)",
+          dim: "rgb(var(--rgb-gold-dim) / <alpha-value>)",
+          bright: "rgb(var(--rgb-gold-bright) / <alpha-value>)",
         },
         crimson: {
-          DEFAULT: "#9B2C2C",
-          bright: "#D64545",
+          DEFAULT: "rgb(var(--rgb-crimson) / <alpha-value>)",
+          bright: "rgb(var(--rgb-cinnabar) / <alpha-value>)",
         },
         cinnabar: {
-          DEFAULT: "#C83E37",
-          dim: "#842621",
+          DEFAULT: "rgb(var(--rgb-cinnabar) / <alpha-value>)",
+          dim: "rgb(var(--rgb-crimson) / <alpha-value>)",
         },
         jade: {
-          DEFAULT: "#5BA890",
-          bright: "#82CEB6",
+          DEFAULT: "rgb(var(--rgb-jade) / <alpha-value>)",
+          bright: "rgb(var(--rgb-jade) / <alpha-value>)",
         },
       },
       fontFamily: {
