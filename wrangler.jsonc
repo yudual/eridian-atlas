@@ -1,6 +1,9 @@
 {
   "name": "eridian-atlas",
   "compatibility_date": "2025-11-01",
+  "build": {
+    "command": "pnpm build"
+  },
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
