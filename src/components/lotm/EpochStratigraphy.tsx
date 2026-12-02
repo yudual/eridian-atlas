@@ -5,7 +5,9 @@ import { EPOCHS, ORTHODOX_DEITIES } from "@/data/lotm";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { AnalogyCard } from "@/components/AnalogyCard";
 import { useSound } from "@/context/SoundContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
+import { LOTM_DEITIES_ZH, LOTM_EPOCHS_ZH } from "@/data/zh-lore";
 
 const STRATA_GRADIENTS = [
   "from-[#22162A] to-[#170F1E] border-[#4A2D5C]/60",
@@ -107,6 +109,7 @@ function EpochIllustration({ type }: { type: string }) {
 
 export function EpochStratigraphy() {
   const { playStone, playTick } = useSound();
+  const { lang, t } = useLanguage();
   const [selectedEpochId, setSelectedEpochId] = useState<string>("epoch-5");
   const [selectedDeityName, setSelectedDeityName] = useState<string>(
     ORTHODOX_DEITIES[0].name
@@ -143,22 +146,29 @@ export function EpochStratigraphy() {
         <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
-              04 · ARCHAEOLOGICAL HISTORY
+              {t("04 · ARCHAEOLOGICAL HISTORY", "04 · 考古式五纪元史观")}
             </span>
             <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
-              Five Epochs Beneath the Crimson Moon
+              {t("Five Epochs Beneath the Crimson Moon", "绯红之月下的五纪元地层")}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
-              Official church scriptures tell one story; the buried geological
-              strata tell another. Dig downward from modern gaslight Backlund to
-              uncover what was erased from history.
+              {t(
+                "Official church scriptures tell one story; the buried geological strata tell another. Dig downward from modern gaslight Backlund to uncover what was erased from history.",
+                "教会圣典书写了一套光明叙事，而地底埋藏的遗迹却揭示了另一套残酷真相。点击地质层向下挖掘，揭开被抹去的五纪元隐秘历史。"
+              )}
             </p>
           </div>
           <div className="lg:col-span-5">
             <AnalogyCard
-              label="HISTORY AS STRATIGRAPHY"
-              headline="Every Church Scripture Crossed Out in Red"
-              subtext="Click any geological stratum to excavate deeper, or click the 7 Orthodox Deities below to reveal who betrayed the Ancient Sun God."
+              label={t("HISTORY AS STRATIGRAPHY", "地质层隐喻")}
+              headline={t(
+                "Every Church Scripture Crossed Out in Red",
+                "圣典上每一行字，都被红笔划掉了"
+              )}
+              subtext={t(
+                "Click any geological stratum to excavate deeper, or click the 7 Orthodox Deities below to reveal who betrayed the Ancient Sun God.",
+                "点击任意地层向下挖掘真相；也可点击下方七大正神，查看当年谁参与了背叛盛宴。"
+              )}
             />
           </div>
         </div>
@@ -182,7 +192,7 @@ export function EpochStratigraphy() {
                 />
               </svg>
               <span className="absolute right-3 top-2.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-red-200/80 sm:text-[10px] sm:tracking-[0.2em]">
-                Surface · 1349 Iron Age
+                {t("Surface · 1349 Iron Age", "地表 · 1349 黑铁纪元")}
               </span>
             </div>
 
@@ -190,6 +200,7 @@ export function EpochStratigraphy() {
               {strataOrder.map((epoch, idx) => {
                 const active = epoch.id === activeEpoch.id;
                 const grad = STRATA_GRADIENTS[4 - idx];
+                const epZh = LOTM_EPOCHS_ZH[epoch.id];
                 return (
                   <button
                     key={epoch.id}
@@ -210,21 +221,21 @@ export function EpochStratigraphy() {
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-gold/80 sm:text-[10px] sm:tracking-[0.2em]">
-                          <span>{epoch.number}</span>
+                          <span>{lang === "zh" && epZh ? epZh.number : epoch.number}</span>
                           <span className="text-[#9AA0B4] sm:hidden">
                             · {DEPTH_LABELS[idx]}
                           </span>
                         </div>
                         <div className="mt-0.5 truncate font-cinzel text-sm font-semibold text-[#F4F1EA] sm:text-base">
-                          {epoch.name}{" "}
+                          {lang === "zh" && epZh ? epZh.name : epoch.name}{" "}
                           <span className="text-xs font-normal text-[#A3A7B8]">
-                            ({epoch.zhName})
+                            ({lang === "zh" ? epoch.name : epoch.zhName})
                           </span>
                         </div>
                       </div>
                     </div>
                     <span className="shrink-0 rounded-full border border-white/15 bg-black/30 px-2.5 py-0.5 font-mono text-[10px] text-[#D0CCC2]">
-                      {active ? "Inspecting" : "Excavate"}
+                      {active ? t("Inspecting", "已挖掘") : t("Excavate", "挖掘")}
                     </span>
                   </button>
                 );
@@ -237,15 +248,19 @@ export function EpochStratigraphy() {
             <div>
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                  {activeEpoch.number}
+                  {lang === "zh"
+                    ? LOTM_EPOCHS_ZH[activeEpoch.id]?.number ?? activeEpoch.number
+                    : activeEpoch.number}
                 </span>
                 <span className="font-mono text-xs text-[#8E93A4]">
-                  {activeEpoch.zhName}
+                  {lang === "zh" ? activeEpoch.name : activeEpoch.zhName}
                 </span>
               </div>
 
               <h3 className="mt-2 font-cinzel text-2xl font-bold text-white sm:text-3xl">
-                {activeEpoch.name}
+                {lang === "zh"
+                  ? LOTM_EPOCHS_ZH[activeEpoch.id]?.name ?? activeEpoch.name
+                  : activeEpoch.name}
               </h3>
 
               <div className="mt-4 overflow-hidden rounded-lg border border-white/10">
@@ -254,27 +269,37 @@ export function EpochStratigraphy() {
 
               <div className="mt-5 rounded-lg border border-crimson/35 bg-[#120D10]/90 p-4">
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-red-300/80">
-                  Official Church Narrative
+                  {t("Official Church Narrative", "教会官方圣典叙事")}
                 </div>
                 <p className="mt-1.5 font-cormorant text-lg italic text-[#D9D4CA] line-through decoration-crimson-bright decoration-2">
-                  {activeEpoch.officialScripture}
+                  {lang === "zh"
+                    ? LOTM_EPOCHS_ZH[activeEpoch.id]?.officialScripture ?? activeEpoch.officialScripture
+                    : activeEpoch.officialScripture}
                 </p>
               </div>
 
               <div className="mt-4">
                 <div className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
-                  Excavated Historical Truth
+                  {t("Excavated Historical Truth", "出土的真实历史")}
                 </div>
                 <SpoilerGate
                   requiredLevel={activeEpoch.spoilerLevel}
-                  label={`${activeEpoch.name} Truth`}
+                  label={t(
+                    `${activeEpoch.name} Truth`,
+                    `${LOTM_EPOCHS_ZH[activeEpoch.id]?.name ?? activeEpoch.name}真相`
+                  )}
                 >
                   <div className="rounded-lg border border-gold/30 bg-[#090B12] p-4">
                     <p className="text-sm leading-relaxed text-[#E9E4D8]">
-                      {activeEpoch.buriedTruth}
+                      {lang === "zh"
+                        ? LOTM_EPOCHS_ZH[activeEpoch.id]?.buriedTruth ?? activeEpoch.buriedTruth
+                        : activeEpoch.buriedTruth}
                     </p>
                     <p className="mt-2 font-mono text-[11px] text-gold/80">
-                      Turning Point: {activeEpoch.keyEvent}
+                      {t("Turning Point:", "历史转折点：")}{" "}
+                      {lang === "zh"
+                        ? LOTM_EPOCHS_ZH[activeEpoch.id]?.keyEvent ?? activeEpoch.keyEvent
+                        : activeEpoch.keyEvent}
                     </p>
                   </div>
                 </SpoilerGate>
@@ -285,7 +310,10 @@ export function EpochStratigraphy() {
             <div className="mt-6 border-t border-white/10 pt-4">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
-                  The 7 Orthodox Deities (Tap any deity to inspect)
+                  {t(
+                    "The 7 Orthodox Deities (Tap any deity to inspect)",
+                    "七大正神（点击神灵名号查看底细）"
+                  )}
                 </span>
               </div>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -305,7 +333,7 @@ export function EpochStratigraphy() {
                           : "border-white/10 bg-white/[0.03] text-[#C8C4BA] hover:border-white/30"
                       }`}
                     >
-                      {god.name}
+                      {lang === "zh" ? god.zhName : god.name}
                     </button>
                   );
                 })}
@@ -314,22 +342,26 @@ export function EpochStratigraphy() {
               <div className="mt-3 rounded-xl border border-white/10 bg-[#08090D]/90 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-cinzel text-sm font-bold text-white">
-                    {activeDeity.name}{" "}
+                    {lang === "zh" ? activeDeity.zhName : activeDeity.name}{" "}
                     <span className="font-mono text-xs font-normal text-gold/80">
-                      ({activeDeity.zhName})
+                      ({lang === "zh" ? activeDeity.name : activeDeity.zhName})
                     </span>
                   </span>
                   <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[10px] text-[#9AA0B4]">
-                    {activeDeity.pathway} Pathway
+                    {lang === "zh"
+                      ? LOTM_DEITIES_ZH[activeDeity.name]?.pathway ?? activeDeity.pathway
+                      : `${activeDeity.pathway} Pathway`}
                   </span>
                 </div>
                 <div className="mt-2">
                   <SpoilerGate
                     requiredLevel={activeDeity.betrayedASG ? "full" : "safe"}
-                    label="Hidden Deity History"
+                    label={t("Hidden Deity History", "神灵隐秘历史")}
                   >
                     <p className="text-xs leading-relaxed text-[#C8C4BA]">
-                      {activeDeity.note}
+                      {lang === "zh"
+                        ? LOTM_DEITIES_ZH[activeDeity.name]?.note ?? activeDeity.note
+                        : activeDeity.note}
                     </p>
                   </SpoilerGate>
                 </div>

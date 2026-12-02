@@ -6,7 +6,9 @@ import { SEFIROT, PATHWAYS, Sefirah } from "@/data/lotm";
 import { AnalogyCard } from "@/components/AnalogyCard";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { useSound } from "@/context/SoundContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { dispatchFocus, useFocusTarget } from "@/lib/focusBus";
+import { LOTM_PATHWAYS_ZH, LOTM_SEFIROT_ZH } from "@/data/zh-lore";
 
 function SefirahTotem({
   id,
@@ -112,6 +114,7 @@ function SefirahTotem({
 
 export function SefirotGallery() {
   const { playChime, playTick } = useSound();
+  const { lang, t } = useLanguage();
   const [selectedSefirahId, setSelectedSefirahId] =
     useState<string>("sefirah-castle");
   const [selectedPathwayId, setSelectedPathwayId] = useState<string>("fool");
@@ -160,24 +163,31 @@ export function SefirotGallery() {
         <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
-              03 · ABOVE THE SEQUENCES
+              {t("03 · ABOVE THE SEQUENCES", "03 · 序列之上 · 旧日支柱")}
             </span>
             <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
-              The 9 Primordial Sefirot
+              {t("The 9 Primordial Sefirot", "九大源质殿堂")}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
-              Even a Sequence 0 True God is not the apex. Above all 22 pathways
-              hover nine remnants of the Oldest One. Click any Uniqueness
-              medallion below to inspect its True God authority and jump
-              straight to its pillar.
+              {t(
+                "Even a Sequence 0 True God is not the apex. Above all 22 pathways hover nine remnants of the Oldest One. Click any Uniqueness medallion below to inspect its True God authority and jump straight to its pillar.",
+                "即便登临序列 0 真神也并非终点。在 22 条途径之上，还悬浮着“最初造物主”遗留的九大源质。点击下方唯一性徽章，即可直达对应真神途径。"
+              )}
             </p>
           </div>
 
           <div className="lg:col-span-5">
             <AnalogyCard
-              label="ABOVE THE SEQUENCE"
-              headline={activeSefirah.analogy}
-              subtext={`Pathway True God = Department Chair · Great Old One = Dean holding ${activeSefirah.name} + ${governedPathways.length} Uniqueness(es).`}
+              label={t("ABOVE THE SEQUENCE", "源质位格类比")}
+              headline={
+                lang === "zh"
+                  ? LOTM_SEFIROT_ZH[activeSefirah.id]?.analogy ?? activeSefirah.analogy
+                  : activeSefirah.analogy
+              }
+              subtext={t(
+                `Pathway True God = Department Chair · Great Old One = Dean holding ${activeSefirah.name} + ${governedPathways.length} Uniqueness(es).`,
+                `序列 0 真神 = 系主任 · 旧日支配者 = 手握「${activeSefirah.zhName}」及 ${governedPathways.length} 份唯一性的学院院长。`
+              )}
             />
           </div>
         </div>
@@ -185,8 +195,8 @@ export function SefirotGallery() {
         {/* Equal-Height Sefirot Plaque Grid (Horizontal snap shelf on mobile -> 5+4 gallery on lg) */}
         <div className="surface-plate mt-8 rounded-2xl p-4 sm:mt-10 sm:p-8">
           <div className="mb-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4] sm:hidden">
-            <span>Swipe Sefirot Shelf ↔</span>
-            <span className="text-gold/80">9 Remnants</span>
+            <span>{t("Swipe Sefirot Shelf ↔", "左右滑动九大源质 ↔")}</span>
+            <span className="text-gold/80">{t("9 Remnants", "9 大源质")}</span>
           </div>
           <div className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5">
             {SEFIROT.map((sef) => {
@@ -209,10 +219,10 @@ export function SefirotGallery() {
                   <SefirahTotem id={sef.id} color={sef.color} active={active} />
                   <div className="mt-2">
                     <div className="font-cinzel text-xs font-semibold leading-snug text-[#F4F1EA]">
-                      {sef.name}
+                      {lang === "zh" ? sef.zhName : sef.name}
                     </div>
                     <div className="mt-0.5 font-mono text-[10px] text-[#8E93A4]">
-                      {sef.zhName}
+                      {lang === "zh" ? sef.name : sef.zhName}
                     </div>
                   </div>
                 </button>
@@ -285,7 +295,9 @@ export function SefirotGallery() {
                             isPicked ? "text-gold-bright font-semibold" : "text-[#C8C4BA]"
                           }`}
                         >
-                          {p.name}
+                          {lang === "zh"
+                            ? LOTM_PATHWAYS_ZH[p.id]?.name ?? p.zhName
+                            : p.name}
                         </span>
                       </button>
                     );
@@ -296,7 +308,7 @@ export function SefirotGallery() {
                   <div className="mt-4 w-full max-w-sm rounded-xl border border-gold/25 bg-[#090B12]/90 p-3.5 text-left">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[10px] uppercase tracking-wider text-gold">
-                        Selected Uniqueness · Seq 0
+                        {t("Selected Uniqueness · Seq 0", "选中唯一性 · 序列 0 真神")}
                       </span>
                       <button
                         type="button"
@@ -305,15 +317,19 @@ export function SefirotGallery() {
                         }
                         className="inline-flex items-center gap-1 font-mono text-[10px] text-gold-bright hover:underline"
                       >
-                        Inspect Pillar <ArrowUpRight className="h-3 w-3" />
+                        {t("Inspect Pillar", "跳转对应途径")} <ArrowUpRight className="h-3 w-3" />
                       </button>
                     </div>
                     <div className="mt-1 font-cinzel text-sm font-bold text-white">
-                      {selectedUniquenessPathway.sequences[9]?.name} (
-                      {selectedUniquenessPathway.zhName})
+                      {lang === "zh"
+                        ? `${selectedUniquenessPathway.sequences[9]?.zhName} (${selectedUniquenessPathway.zhName})`
+                        : `${selectedUniquenessPathway.sequences[9]?.name} (${selectedUniquenessPathway.zhName})`}
                     </div>
                     <p className="mt-1 text-[11px] text-[#A3A7B8]">
-                      {selectedUniquenessPathway.sequences[9]?.power}
+                      {lang === "zh"
+                        ? LOTM_PATHWAYS_ZH[selectedUniquenessPathway.id]?.powers[0] ??
+                          selectedUniquenessPathway.sequences[9]?.power
+                        : selectedUniquenessPathway.sequences[9]?.power}
                     </p>
                   </div>
                 )}
@@ -323,39 +339,50 @@ export function SefirotGallery() {
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-sm border border-gold/40 bg-gold/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-gold">
-                    {activeSefirah.pillarStatus}
+                    {lang === "zh"
+                      ? LOTM_SEFIROT_ZH[activeSefirah.id]?.pillarStatus ?? activeSefirah.pillarStatus
+                      : activeSefirah.pillarStatus}
                   </span>
                   <span className="font-mono text-xs text-[#8E93A4]">
-                    Domain: {activeSefirah.domain}
+                    {t("Domain:", "核心领域：")}{" "}
+                    {lang === "zh"
+                      ? LOTM_SEFIROT_ZH[activeSefirah.id]?.domain ?? activeSefirah.domain
+                      : activeSefirah.domain}
                   </span>
                 </div>
 
                 <h3 className="mt-3 font-cinzel text-2xl font-bold text-white sm:text-3xl">
-                  {activeSefirah.name}{" "}
+                  {lang === "zh" ? activeSefirah.zhName : activeSefirah.name}{" "}
                   <span className="text-lg font-normal text-gold/80">
-                    ({activeSefirah.zhName})
+                    ({lang === "zh" ? activeSefirah.name : activeSefirah.zhName})
                   </span>
                 </h3>
 
                 <p className="mt-3 text-sm leading-relaxed text-[#C2C6D4]">
-                  {activeSefirah.description}
+                  {lang === "zh"
+                    ? LOTM_SEFIROT_ZH[activeSefirah.id]?.description ?? activeSefirah.description
+                    : activeSefirah.description}
                 </p>
 
                 <div className="mt-5">
                   <SpoilerGate
                     requiredLevel={activeSefirah.spoilerLevel}
-                    label="Great Old One Title"
+                    label={t("Great Old One Title", "旧日支配者尊名剧透")}
                   >
                     <div className="rounded-lg border border-gold/30 bg-[#0D0F16]/90 p-4">
                       <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/80">
-                        Above the Sequence Title
+                        {t("Above the Sequence Title", "旧日支配者位格")}
                       </div>
                       <div className="mt-1 font-cinzel text-xl font-bold text-gold-bright">
-                        {activeSefirah.greatOldOne}
+                        {lang === "zh"
+                          ? LOTM_SEFIROT_ZH[activeSefirah.id]?.greatOldOne ?? activeSefirah.greatOldOne
+                          : activeSefirah.greatOldOne}
                       </div>
                       <p className="mt-1 text-xs text-[#9EA3B5]">
-                        Governs:{" "}
-                        {governedPathways.map((p) => p.name).join(" · ")}
+                        {t("Governs:", "统御途径：")}{" "}
+                        {governedPathways
+                          .map((p) => (lang === "zh" ? p.zhName : p.name))
+                          .join(" · ")}
                       </p>
                     </div>
                   </SpoilerGate>

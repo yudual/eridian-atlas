@@ -3,9 +3,11 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function BackToTop() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   const isRi = pathname?.startsWith("/novels/reverend-insanity");
@@ -35,7 +37,7 @@ export function BackToTop() {
       }`}
     >
       <ArrowUp className="h-3.5 w-3.5" />
-      <span className="hidden sm:inline">Top</span>
+      <span className="hidden sm:inline">{t("Top", "顶部")}</span>
     </button>
   );
 }

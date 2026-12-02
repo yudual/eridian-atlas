@@ -23,6 +23,7 @@ import {
 } from "@/data/ri";
 import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
 import { useSound } from "@/context/SoundContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { dispatchFocus } from "@/lib/focusBus";
 
 type FilterCat =
@@ -57,12 +58,12 @@ interface SearchModalProps {
   theme: "gold" | "cinnabar";
 }
 
-const FILTER_TABS: FilterCat[] = [
-  "All",
-  "Pathways & Seq",
-  "Characters",
-  "World & Lore",
-  "Gu & Venerables",
+const FILTER_TABS: { id: FilterCat; zh: string }[] = [
+  { id: "All", zh: "全部" },
+  { id: "Pathways & Seq", zh: "途径与序列" },
+  { id: "Characters", zh: "角色" },
+  { id: "World & Lore", zh: "世界观与文化" },
+  { id: "Gu & Venerables", zh: "蛊界与尊者" },
 ];
 
 function HighlightMatch({ text, query }: { text: string; query: string }) {
@@ -93,6 +94,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { isRevealed } = useSpoiler();
+  const { lang, t } = useLanguage();
   const { playTick, playChime } = useSound();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -579,11 +581,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
               <span className="truncate text-[13.5px] font-medium text-[#F4F1EA]">
-                <HighlightMatch text={item.title} query={query} />
+                <HighlightMatch
+                  text={lang === "zh" && item.zhTitle ? item.zhTitle : item.title}
+                  query={query}
+                />
               </span>
-              {item.zhTitle && (
+              {(lang === "zh" ? item.title : item.zhTitle) && (
                 <span className="hidden truncate font-mono text-[10px] text-[#787E92] sm:inline">
-                  {item.zhTitle}
+                  {lang === "zh" ? item.title : item.zhTitle}
                 </span>
               )}
             </div>
@@ -591,7 +596,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
               {locked ? (
                 <>
                   <Lock className="h-2.5 w-2.5 shrink-0 text-gold/75" />
-                  <span>Protected by Spoiler Shield</span>
+                  <span>{t("Protected by Spoiler Shield", "防剧透已遮罩")}</span>
                 </>
               ) : (
                 <HighlightMatch text={item.subtitle} query={query} />
@@ -652,7 +657,10 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search pathways, characters, Gu..."
+            placeholder={t(
+              "Search pathways, characters, Gu...",
+              "搜索途径、序列、人物、源质、蛊界境界..."
+            )}
             className="w-full bg-transparent text-base text-[#F7F3EA] placeholder:text-[#6B7085]"
           />
           {query && (
@@ -671,7 +679,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
             aria-label="Close search"
             className="shrink-0 rounded-md border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] tracking-widest text-[#9AA0B4] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition hover:border-white/30 hover:text-white"
           >
-            <span className="sm:hidden">CLOSE</span>
+            <span className="sm:hidden">{t("CLOSE", "关闭")}</span>
             <span className="hidden sm:inline">ESC</span>
           </button>
         </div>
@@ -679,14 +687,14 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         {/* Clean Underline Segmented Tabs (No Pill Clutter) */}
         <div className="no-scrollbar relative z-10 flex h-11 shrink-0 items-center gap-4 overflow-x-auto border-b border-white/[0.08] px-4 sm:gap-5 sm:px-6">
           {FILTER_TABS.map((cat) => {
-            const active = filterCat === cat;
+            const active = filterCat === cat.id;
             return (
               <button
-                key={cat}
+                key={cat.id}
                 type="button"
                 onClick={() => {
                   playTick();
-                  setFilterCat(cat);
+                  setFilterCat(cat.id);
                 }}
                 className={`relative flex h-full shrink-0 items-center font-mono text-[11px] tracking-wider transition ${
                   active
@@ -696,7 +704,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
                     : "text-[#7A7F94] hover:text-[#D5D1C8]"
                 }`}
               >
-                <span>{cat}</span>
+                <span>{t(cat.id, cat.zh)}</span>
                 {active && (
                   <span
                     className={`absolute inset-x-0 bottom-0 h-[2px] rounded-full ${
@@ -717,7 +725,10 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
               <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
                 <Compass className="h-7 w-7 text-[#555A6E]" />
                 <p className="mt-3 text-xs text-[#8E93A4]">
-                  No entries match “{query}” in {filterCat}.
+                  {t(
+                    `No entries match “${query}” in ${filterCat}.`,
+                    `未找到与“${query}”匹配的词条。`
+                  )}
                 </p>
                 <button
                   type="button"
@@ -727,21 +738,21 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
                   }}
                   className="mt-3 font-mono text-[11px] text-gold hover:underline"
                 >
-                  Reset filter
+                  {t("Reset filter", "重置筛选")}
                 </button>
               </div>
             ) : (
               <div className="space-y-5">
                 {!query.trim() && filterCat === "All" && (
                   <div className="px-3 pt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#6E7387]">
-                    Curated Highlights
+                    {t("Curated Highlights", "精选推荐词条")}
                   </div>
                 )}
 
                 {groupedResults.lotm.length > 0 && (
                   <div>
                     <div className="mb-1.5 flex items-center justify-between px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-gold/75">
-                      <span>Lord of the Mysteries · #LOTM</span>
+                      <span>{t("Lord of the Mysteries · #LOTM", "诡秘之主 · #LOTM")}</span>
                       <span className="text-[#6E7387]">
                         {groupedResults.lotm.length}
                       </span>
@@ -757,7 +768,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
                 {groupedResults.ri.length > 0 && (
                   <div>
                     <div className="mb-1.5 flex items-center justify-between px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-cinnabar">
-                      <span>Reverend Insanity · #RI</span>
+                      <span>{t("Reverend Insanity · #RI", "蛊真人 · #RI")}</span>
                       <span className="text-[#6E7387]">
                         {groupedResults.ri.length}
                       </span>
@@ -812,12 +823,13 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
                     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
                       <div className="flex items-center gap-1.5 font-mono text-[11px] text-gold">
                         <Lock className="h-3.5 w-3.5" />
-                        <span>Spoiler Shield Active</span>
+                        <span>{t("Spoiler Shield Active", "防剧透保护中")}</span>
                       </div>
                       <p className="mt-2 text-xs leading-relaxed text-[#9AA0B4]">
-                        This entry holds mid-to-late story lore. Jump to the
-                        exhibit to reveal it individually, or raise your global
-                        Shield.
+                        {t(
+                          "This entry holds mid-to-late story lore. Jump to the exhibit to reveal it individually.",
+                          "该词条包含中后期关键剧情，可点击跳转后单独揭晓。"
+                        )}
                       </p>
                     </div>
                   ) : (
@@ -842,7 +854,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
                         : "btn-luxury-gold text-gold-bright"
                     }`}
                   >
-                    <span>Jump &amp; Highlight</span>
+                    <span>{t("Jump & Highlight", "定位并跳转")}</span>
                     <span className="rounded border border-white/20 bg-black/30 px-1.5 py-0.5 font-mono text-[10px]">
                       ↵
                     </span>
@@ -851,7 +863,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
               </>
             ) : (
               <div className="flex h-full items-center justify-center text-xs text-[#6D7286]">
-                Select an entry to preview.
+                {t("Select an entry to preview.", "选择词条以预览详情。")}
               </div>
             )}
           </div>
@@ -867,19 +879,22 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
               <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 text-[9px] text-[#B8B4AA]">
                 ↓
               </kbd>
-              <span>Navigate</span>
+              <span>{t("Navigate", "选择")}</span>
             </span>
             <span className="flex items-center gap-1">
               <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 text-[9px] text-[#B8B4AA]">
                 ↵
               </kbd>
-              <span>Open</span>
+              <span>{t("Open", "打开")}</span>
             </span>
           </div>
-          <span className="md:hidden">Tap any entry to jump</span>
+          <span className="md:hidden">{t("Tap any entry to jump", "点击词条直接定位")}</span>
           <span>
-            {groupedResults.flat.length} result
-            {groupedResults.flat.length === 1 ? "" : "s"}
+            {groupedResults.flat.length}{" "}
+            {t(
+              `result${groupedResults.flat.length === 1 ? "" : "s"}`,
+              "条结果"
+            )}
             <span className="hidden md:inline"> · ⌘K</span>
           </span>
         </div>

@@ -3,17 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ChevronDown,
-  Search,
-  Shield,
-  ShieldAlert,
-  ShieldCheck,
-  Volume2,
-  VolumeX,
-} from "lucide-react";
-import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
+import { Languages, Search, Volume2, VolumeX } from "lucide-react";
 import { useSound } from "@/context/SoundContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { BrandMark } from "@/components/BrandMark";
 import { ExhibitionSwitcher } from "@/components/ExhibitionSwitcher";
 import { SearchModal } from "@/components/SearchModal";
@@ -21,57 +13,32 @@ import { SearchModal } from "@/components/SearchModal";
 interface ChapterNavItem {
   id: string;
   label: string;
+  zhLabel: string;
 }
 
 const LOTM_CHAPTERS: ChapterNavItem[] = [
-  { id: "overview", label: "OVERVIEW" },
-  { id: "pathways", label: "PATHWAYS" },
-  { id: "sefirot", label: "SEFIROT" },
-  { id: "epochs", label: "EPOCHS" },
-  { id: "tarot-club", label: "TAROT CLUB" },
-  { id: "culture", label: "CULTURE" },
+  { id: "overview", label: "OVERVIEW", zhLabel: "概览" },
+  { id: "pathways", label: "PATHWAYS", zhLabel: "22途径" },
+  { id: "sefirot", label: "SEFIROT", zhLabel: "九大源质" },
+  { id: "epochs", label: "EPOCHS", zhLabel: "五纪元" },
+  { id: "tarot-club", label: "TAROT CLUB", zhLabel: "塔罗会" },
+  { id: "culture", label: "CULTURE", zhLabel: "圈内文化" },
 ];
 
 const RI_CHAPTERS: ChapterNavItem[] = [
-  { id: "overview", label: "OVERVIEW" },
-  { id: "nine-ranks", label: "NINE RANKS" },
-  { id: "fang-yuan", label: "FANG YUAN" },
-  { id: "culture", label: "CULTURE" },
+  { id: "overview", label: "OVERVIEW", zhLabel: "概览" },
+  { id: "nine-ranks", label: "NINE RANKS", zhLabel: "一至九转" },
+  { id: "fang-yuan", label: "FANG YUAN", zhLabel: "方源" },
+  { id: "culture", label: "CULTURE", zhLabel: "读者文化" },
 ];
-
-const SHIELD_META: Record<
-  SpoilerLevel,
-  { label: string; short: string; mobileShort: string; tone: string }
-> = {
-  safe: {
-    label: "Vol. 1 Safe",
-    short: "Vol. 1 Safe",
-    mobileShort: "Safe",
-    tone: "border-emerald-500/35 bg-emerald-950/35 text-emerald-300 shadow-[inset_0_1px_0_rgba(110,231,183,0.16)]",
-  },
-  mid: {
-    label: "Mid-Story",
-    short: "Mid-Story",
-    mobileShort: "Mid",
-    tone: "border-gold/45 bg-gold/10 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.2)]",
-  },
-  full: {
-    label: "Full Lore",
-    short: "Full Lore",
-    mobileShort: "Full",
-    tone: "border-cinnabar/55 bg-cinnabar/15 text-red-200 shadow-[inset_0_1px_0_rgba(242,135,126,0.2)]",
-  },
-};
 
 export function Navbar() {
   const pathname = usePathname();
-  const { level, setLevel } = useSpoiler();
+  const { lang, toggleLang, t } = useLanguage();
   const { enabled: soundEnabled, toggleSound, playTick } = useSound();
-  const [shieldOpen, setShieldOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeId, setActiveId] = useState("overview");
 
-  const shieldRef = useRef<HTMLDivElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
 
   const isLotm = pathname?.startsWith("/novels/lord-of-the-mysteries");
@@ -87,28 +54,21 @@ export function Navbar() {
     );
     if (!activeLink) return;
     const targetLeft =
-      activeLink.offsetLeft - navEl.clientWidth / 2 + activeLink.clientWidth / 2;
+      activeLink.offsetLeft -
+      navEl.clientWidth / 2 +
+      activeLink.clientWidth / 2;
     navEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }, [activeId]);
 
   useEffect(() => {
-    setShieldOpen(false);
     setSearchOpen(false);
     setActiveId("overview");
   }, [pathname]);
 
   useEffect(() => {
-    const handlePointerDown = (e: PointerEvent) => {
-      const target = e.target as Node | null;
-      if (target && shieldRef.current && !shieldRef.current.contains(target)) {
-        setShieldOpen(false);
-      }
-    };
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setShieldOpen(false);
         setSearchOpen((prev) => !prev);
         return;
       }
@@ -120,20 +80,12 @@ export function Navbar() {
         document.activeElement?.tagName !== "TEXTAREA"
       ) {
         e.preventDefault();
-        setShieldOpen(false);
         setSearchOpen(true);
-        return;
-      }
-
-      if (e.key === "Escape") {
-        setShieldOpen(false);
       }
     };
 
-    document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [searchOpen]);
@@ -177,13 +129,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname, chapters]);
 
-  const ShieldIcon =
-    level === "safe"
-      ? ShieldCheck
-      : level === "mid"
-      ? Shield
-      : ShieldAlert;
-
   return (
     <>
       <header className="sticky top-0 z-50 bg-[#07080C]/88 backdrop-blur-2xl">
@@ -211,11 +156,10 @@ export function Navbar() {
               pathname={pathname}
               isLotm={Boolean(isLotm)}
               isRi={Boolean(isRi)}
-              onBeforeOpen={() => setShieldOpen(false)}
             />
           </div>
 
-          {/* Control 2: Video-inspired Chapter Index */}
+          {/* Control 2: Chapter Index (Desktop) */}
           {chapters.length > 0 && (
             <nav
               aria-label="Exhibition Sections"
@@ -242,7 +186,7 @@ export function Navbar() {
                           : "border-transparent text-[#8E93A4] hover:text-[#F4F1EA]"
                       }`}
                     >
-                      {item.label}
+                      {t(item.label, item.zhLabel)}
                     </a>
                   </React.Fragment>
                 );
@@ -250,15 +194,21 @@ export function Navbar() {
             </nav>
           )}
 
-          {/* Control 3, 4 & 5: Sound Toggle + Spotlight Search + Spoiler Shield */}
+          {/* Control 3, 4 & 5: Sound Toggle + Spotlight Search + Language Switcher */}
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={toggleSound}
               aria-label={
-                soundEnabled ? "Mute tactile audio" : "Enable tactile audio"
+                soundEnabled
+                  ? t("Mute tactile audio", "静音交互音效")
+                  : t("Enable tactile audio", "开启交互音效")
               }
-              title={soundEnabled ? "Tactile Audio: On" : "Tactile Audio: Muted"}
+              title={
+                soundEnabled
+                  ? t("Tactile Audio: On", "音效：开")
+                  : t("Tactile Audio: Muted", "音效：关")
+              }
               className={`flex h-7 w-7 items-center justify-center rounded-full border transition sm:h-8 sm:w-8 ${
                 soundEnabled
                   ? isRi
@@ -278,10 +228,9 @@ export function Navbar() {
               type="button"
               onClick={() => {
                 playTick();
-                setShieldOpen(false);
                 setSearchOpen(true);
               }}
-              aria-label="Search archive"
+              aria-label={t("Search archive", "全站搜索")}
               className="flex h-7 w-7 items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] text-xs text-[#C8C4BA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-gold/40 hover:text-white sm:h-auto sm:w-auto sm:px-2.5 sm:py-1.5"
             >
               <Search className="h-3.5 w-3.5" />
@@ -290,77 +239,29 @@ export function Navbar() {
               </span>
             </button>
 
-            <div className="relative" ref={shieldRef}>
-              <button
-                type="button"
-                aria-expanded={shieldOpen}
-                aria-haspopup="menu"
-                onClick={() => {
-                  playTick();
-                  setShieldOpen((prev) => !prev);
-                }}
-                aria-label="Toggle Spoiler Shield"
-                className={`flex items-center gap-1 rounded-full border px-2 py-1 font-mono text-[10px] uppercase tracking-wide transition sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-wider ${SHIELD_META[level].tone}`}
-              >
-                <ShieldIcon className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-                <span className="hidden xl:inline">Shield:</span>
-                <span className="sm:hidden">{SHIELD_META[level].mobileShort}</span>
-                <span className="hidden sm:inline">{SHIELD_META[level].short}</span>
-                <ChevronDown
-                  className={`h-2.5 w-2.5 shrink-0 opacity-80 transition-transform duration-200 sm:h-3 sm:w-3 ${
-                    shieldOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {shieldOpen && (
-                <div
-                  role="menu"
-                  className="surface-plate animate-menu-reveal absolute right-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl p-2 backdrop-blur-2xl"
-                >
-                  <div className="px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
-                    Spoiler Shield Level
-                  </div>
-                  {(["safe", "mid", "full"] as SpoilerLevel[]).map((opt) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      role="menuitem"
-                      onClick={() => {
-                        playTick();
-                        setLevel(opt);
-                        setShieldOpen(false);
-                      }}
-                      className={`mt-1 flex w-full items-start justify-between rounded-lg px-2.5 py-2.5 text-left text-xs transition ${
-                        level === opt
-                          ? "bg-white/10 text-white"
-                          : "text-[#B8B4AA] hover:bg-white/5"
-                      }`}
-                    >
-                      <div>
-                        <div className="font-semibold">
-                          {SHIELD_META[opt].label}
-                        </div>
-                        <div className="text-[11px] text-[#8E93A4]">
-                          {opt === "safe"
-                            ? "Hides mid & endgame twists"
-                            : opt === "mid"
-                            ? "Reveals mid-novel identities & lore"
-                            : "Unlocks all Sefirot & true histories"}
-                        </div>
-                      </div>
-                      {level === opt && (
-                        <span
-                          className={`mt-1 h-2 w-2 rounded-full ${
-                            isRi ? "bg-cinnabar" : "bg-gold"
-                          }`}
-                        />
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                playTick();
+                toggleLang();
+              }}
+              aria-label={t("Switch to Chinese", "切换为英文")}
+              title={t("Switch language: EN / 中文", "切换语言：中文 / EN")}
+              className={`flex items-center gap-1 rounded-full border px-2 py-1 font-mono text-[10px] tracking-wide transition sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-wider ${
+                isRi
+                  ? "border-cinnabar/45 bg-cinnabar/12 text-red-100 hover:border-cinnabar"
+                  : "border-gold/40 bg-gold/10 text-gold-bright hover:border-gold"
+              }`}
+            >
+              <Languages className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+              <span className={lang === "zh" ? "font-bold text-white" : "opacity-60"}>
+                中
+              </span>
+              <span className="opacity-35">/</span>
+              <span className={lang === "en" ? "font-bold text-white" : "opacity-60"}>
+                EN
+              </span>
+            </button>
           </div>
         </div>
 
@@ -390,7 +291,7 @@ export function Navbar() {
                         : "border-transparent text-[#8E93A4] active:bg-white/5"
                     }`}
                   >
-                    {item.label}
+                    {t(item.label, item.zhLabel)}
                   </a>
                 );
               })}

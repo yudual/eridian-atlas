@@ -12,7 +12,14 @@ import { PATHWAYS, SEFIROT, SequenceTier } from "@/data/lotm";
 import { AnalogyCard } from "@/components/AnalogyCard";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { useSound } from "@/context/SoundContext";
+import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
+import {
+  LOTM_PATHWAYS_ZH,
+  LOTM_SEFIROT_ZH,
+  SEFIRAH_GROUP_ZH,
+  TIER_ZH,
+} from "@/data/zh-lore";
 
 type TierFilter = "all" | "mortal" | "high" | "god";
 
@@ -39,6 +46,7 @@ const SEFIRAH_GROUPS = [
 
 export function PathwaySanctuary() {
   const { playTick, playChime } = useSound();
+  const { lang, t } = useLanguage();
   const [selectedId, setSelectedId] = useState<string>("fool");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [compareMode, setCompareMode] = useState<boolean>(false);
@@ -128,24 +136,46 @@ export function PathwaySanctuary() {
   };
 
   const analogyProps = useMemo(() => {
+    const selZh = LOTM_PATHWAYS_ZH[selectedPathway.id]?.name ?? selectedPathway.zhName;
+    const cmpZh = LOTM_PATHWAYS_ZH[comparePathway.id]?.name ?? comparePathway.zhName;
+    const sefZh = LOTM_SEFIROT_ZH[selectedSefirah.id]?.name ?? selectedSefirah.zhName;
+
     if (isCompatibleSwitch) {
       return {
-        label: "PATHWAY SWITCH SIMULATION",
-        headline: "Neighboring Pathways ≈ Switching Majors Within One College",
-        subtext: `${selectedPathway.name} ↔ ${comparePathway.name} share ${selectedSefirah.name}. Safe switch opens at Sequence 4 (Demigod) or Sequence 2 (Angel).`,
+        label: t("PATHWAY SWITCH SIMULATION", "相邻途径转职模拟"),
+        headline: t(
+          "Neighboring Pathways ≈ Switching Majors Within One College",
+          "相邻途径互换 ≈ 同一学院内部转专业"
+        ),
+        subtext: t(
+          `${selectedPathway.name} ↔ ${comparePathway.name} share ${selectedSefirah.name}. Safe switch opens at Sequence 4 (Demigod) or Sequence 2 (Angel).`,
+          `${selZh}与${cmpZh}同属“${sefZh}”源质组，可在序列 4（半神）或序列 2（天使）阶段安全互换途径。`
+        ),
       };
     }
     if (isIncompatibleSwitch) {
       return {
-        label: "PATHWAY SWITCH WARNING",
-        headline: "Non-Neighboring Switch ≈ Jumping Colleges With Zero Credits",
-        subtext: `${selectedPathway.name} and ${comparePathway.name} belong to different Sefirot. Mixing across colleges triggers instant madness.`,
+        label: t("PATHWAY SWITCH WARNING", "非相邻转职警告"),
+        headline: t(
+          "Non-Neighboring Switch ≈ Jumping Colleges With Zero Credits",
+          "跨源质换途 ≈ 零学分强行跨院转专业，必疯无疑"
+        ),
+        subtext: t(
+          `${selectedPathway.name} and ${comparePathway.name} belong to different Sefirot. Mixing across colleges triggers instant madness.`,
+          `${selZh}与${cmpZh}分属不同源质，强行混合服用会引发特性剧烈冲突，当场失控变成怪物。`
+        ),
       };
     }
     return {
-      label: "THINK OF IT AS",
-      headline: "22 Pathways ≈ 22 Majors Grouped Into 9 Colleges",
-      subtext: `Click any individual segment on a pillar (bottom = Seq 9, top = Seq 0) to inspect that exact Sequence.`,
+      label: t("THINK OF IT AS", "通俗类比"),
+      headline: t(
+        "22 Pathways ≈ 22 Majors Grouped Into 9 Colleges",
+        "22 条非凡途径 ≈ 分属 9 所学院的 22 个专业"
+      ),
+      subtext: t(
+        "Click any individual segment on a pillar (bottom = Seq 9, top = Seq 0) to inspect that exact Sequence.",
+        "选择任意途径与序列（从序列 9 凡人到序列 0 真神），或点击“测试途径互换”体验相邻规则。"
+      ),
     };
   }, [
     isCompatibleSwitch,
@@ -153,6 +183,7 @@ export function PathwaySanctuary() {
     selectedPathway,
     comparePathway,
     selectedSefirah,
+    t,
   ]);
 
   return (
@@ -163,17 +194,16 @@ export function PathwaySanctuary() {
         <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
-              02 · THE BEYONDER SYSTEM
+              {t("02 · THE BEYONDER SYSTEM", "02 · 非凡途径体系")}
             </span>
             <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
-              The 22 Luminous Pathways
+              {t("The 22 Luminous Pathways", "二十二条神之途径全图谱")}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
-              Every road toward divinity climbs ten rungs—from mortal{" "}
-              <span className="text-[#F4F1EA]">Sequence 9</span> up to{" "}
-              <span className="text-gold">Sequence 0 True God</span>. Click any
-              pillar segment to jump straight to that Sequence, or test switching
-              pathways.
+              {t(
+                "Every road toward divinity climbs ten rungs—from mortal Sequence 9 up to Sequence 0 True God. Click any pillar segment to jump straight to that Sequence, or test switching pathways.",
+                "每一条成神之路都要攀登十级阶梯——从凡人序列 9 一路晋升至序列 0 真神。点击任意途径与序列节点，或开启“测试途径互换”查看相邻途径规则。"
+              )}
             </p>
 
             {/* Interactive Controls + Unified Dual-Slot Switch Bar */}
@@ -192,29 +222,31 @@ export function PathwaySanctuary() {
               >
                 <ArrowLeftRight className="h-3.5 w-3.5" />
                 {compareMode
-                  ? "Exit Switch Test"
-                  : "Test Pathway Switch"}
+                  ? t("Exit Switch Test", "退出转职测试")
+                  : t("Test Pathway Switch", "测试途径互换")}
               </button>
 
               {compareMode && (
                 <div className="flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-[#0D0F16] px-3.5 py-1.5 text-xs">
                   <span className="font-mono text-[11px] text-gold-bright">
-                    {selectedPathway.name}
+                    {lang === "zh" ? selectedPathway.zhName : selectedPathway.name}
                   </span>
                   <ArrowRight className="h-3 w-3 text-[#8E93A4]" />
                   <span className="font-mono text-[11px] text-[#E9E4D8]">
                     {comparePathway.id === selectedPathway.id
-                      ? "Pick 2nd pillar"
+                      ? t("Pick 2nd pillar", "请选择第 2 条途径")
+                      : lang === "zh"
+                      ? comparePathway.zhName
                       : comparePathway.name}
                   </span>
                   {isCompatibleSwitch && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-950/60 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                      <CheckCircle2 className="h-3 w-3" /> COMPATIBLE
+                      <CheckCircle2 className="h-3 w-3" /> {t("COMPATIBLE", "相邻可换")}
                     </span>
                   )}
                   {isIncompatibleSwitch && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-crimson/30 px-2 py-0.5 font-mono text-[10px] text-red-200">
-                      <AlertTriangle className="h-3 w-3" /> MADNESS
+                      <AlertTriangle className="h-3 w-3" /> {t("MADNESS", "跨组必疯")}
                     </span>
                   )}
                 </div>
@@ -244,17 +276,26 @@ export function PathwaySanctuary() {
                 }}
               />
               <span className="font-cinzel text-sm font-bold text-[#F7F3EA]">
-                {displayNameplate.name}
+                {lang === "zh" ? displayNameplate.zhName : displayNameplate.name}
               </span>
               <span className="font-mono text-xs text-gold/85">
-                {displayNameplate.zhName}
+                {lang === "zh" ? displayNameplate.name : displayNameplate.zhName}
               </span>
               <span className="hidden text-xs text-[#8E93A4] sm:inline">
-                · {displayNameplate.archetype}
+                ·{" "}
+                {lang === "zh"
+                  ? LOTM_PATHWAYS_ZH[displayNameplate.id]?.archetype ?? displayNameplate.archetype
+                  : displayNameplate.archetype}
               </span>
             </div>
             <div className="font-mono text-[10px] uppercase tracking-wider text-[#9AA0B4]">
-              College: <span className="text-gold">{displayNameplateSefirah.name}</span> · Seq {activeSeq}
+              {t("College", "所属源质")}:{" "}
+              <span className="text-gold">
+                {lang === "zh"
+                  ? displayNameplateSefirah.zhName
+                  : displayNameplateSefirah.name}
+              </span>{" "}
+              · {t("Seq", "序列")} {activeSeq}
             </div>
           </div>
 
@@ -273,7 +314,7 @@ export function PathwaySanctuary() {
                     : "text-[#8E93A4]"
                 }`}
               >
-                Touch Selector
+                {t("Touch Selector", "触控选择器")}
               </button>
               <button
                 type="button"
@@ -287,7 +328,7 @@ export function PathwaySanctuary() {
                     : "text-[#8E93A4]"
                 }`}
               >
-                22-Pillar Panorama ↔
+                {t("22-Pillar Panorama ↔", "22光柱全景 ↔")}
               </button>
             </div>
           </div>
@@ -298,7 +339,7 @@ export function PathwaySanctuary() {
               {/* 9 Colleges Strip */}
               <div>
                 <div className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
-                  1. Sefirot Colleges (9)
+                  {t("1. Sefirot Colleges (9)", "1. 九大源质分组")}
                 </div>
                 <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
                   {SEFIRAH_GROUPS.map((grp) => {
@@ -322,7 +363,7 @@ export function PathwaySanctuary() {
                             : "border-white/10 bg-white/[0.03] text-[#9AA0B4]"
                         }`}
                       >
-                        {grp.label}
+                        {lang === "zh" ? SEFIRAH_GROUP_ZH[grp.id] ?? grp.label : grp.label}
                       </button>
                     );
                   })}
@@ -332,7 +373,11 @@ export function PathwaySanctuary() {
               {/* 22 Pathways 2-Row Swipeable Grid */}
               <div>
                 <div className="mb-1.5 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
-                  <span>2. {compareMode ? "Pick 2nd Pathway" : "22 Pathways (Swipe ↔)"}</span>
+                  <span>
+                    {compareMode
+                      ? t("Pick 2nd Pathway", "选择第 2 条对照途径")
+                      : t("2. 22 Pathways (Swipe ↔)", "2. 22 条途径（左右滑动 ↔）")}
+                  </span>
                   <span className="text-gold/80">
                     #{String(selectedPathway.pillarIndex + 1).padStart(2, "0")}
                   </span>
@@ -368,10 +413,13 @@ export function PathwaySanctuary() {
                         />
                         <div className="min-w-0 flex-1">
                           <div className="truncate text-[11px] font-semibold leading-tight">
-                            {String(idx + 1).padStart(2, "0")} · {pathway.name}
+                            {String(idx + 1).padStart(2, "0")} ·{" "}
+                            {lang === "zh"
+                              ? LOTM_PATHWAYS_ZH[pathway.id]?.name ?? pathway.zhName
+                              : pathway.name}
                           </div>
                           <div className="truncate font-mono text-[9px] text-[#8E93A4]">
-                            {pathway.zhName}
+                            {lang === "zh" ? pathway.name : pathway.zhName}
                           </div>
                         </div>
                       </button>
@@ -383,8 +431,10 @@ export function PathwaySanctuary() {
               {/* 10-Rung Tappable Sequence Pad (Seq 9 -> Seq 0) */}
               <div>
                 <div className="mb-1.5 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
-                  <span>3. Select Sequence Rung</span>
-                  <span className="text-gold/80">Seq 9 (Base) → Seq 0 (God)</span>
+                  <span>{t("3. Select Sequence Rung", "3. 点击选择序列")}</span>
+                  <span className="text-gold/80">
+                    {t("Seq 9 (Base) → Seq 0 (God)", "序列 9 起点 → 序列 0 真神")}
+                  </span>
                 </div>
                 <div className="grid grid-cols-5 gap-1.5">
                   {selectedPathway.sequences.map((s) => {
@@ -624,7 +674,9 @@ export function PathwaySanctuary() {
                       }`}
                       title={`Select ${grp.label} College`}
                     >
-                      {grp.label}
+                      {lang === "zh"
+                        ? SEFIRAH_GROUP_ZH[grp.id] ?? grp.label
+                        : grp.label}
                     </button>
                   );
                 })}
@@ -636,7 +688,9 @@ export function PathwaySanctuary() {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
-                {selectedSefirah.name} College:
+                {lang === "zh"
+                  ? `${selectedSefirah.zhName} 源质同组:`
+                  : `${selectedSefirah.name} College:`}
               </span>
               {neighborIds.map((nid) => {
                 const p = PATHWAYS.find((item) => item.id === nid);
@@ -656,13 +710,16 @@ export function PathwaySanctuary() {
                         : "border-white/10 bg-white/[0.03] text-[#C8C4BA] hover:border-white/30"
                     }`}
                   >
-                    {p.name} ({p.zhName})
+                    {lang === "zh" ? p.zhName : `${p.name} (${p.zhName})`}
                   </button>
                 );
               })}
             </div>
             <span className="hidden font-mono text-[11px] text-[#7D8296] md:inline">
-              Tip: Click top segments for Seq 0–4, bottom for Seq 5–9
+              {t(
+                "Tip: Click top segments for Seq 0–4, bottom for Seq 5–9",
+                "提示：光柱顶端为序列 0–4，底端为序列 5–9"
+              )}
             </span>
           </div>
         </div>
@@ -681,19 +738,27 @@ export function PathwaySanctuary() {
                   }}
                 />
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E93A4]">
-                  {selectedPathway.archetype}
+                  {lang === "zh"
+                    ? LOTM_PATHWAYS_ZH[selectedPathway.id]?.archetype ?? selectedPathway.archetype
+                    : selectedPathway.archetype}
                 </span>
               </div>
 
               <h3 className="mt-3 font-cinzel text-2xl font-bold text-[#F7F3EA]">
-                {selectedPathway.name} Pathway
+                {lang === "zh"
+                  ? selectedPathway.zhName
+                  : `${selectedPathway.name} Pathway`}
               </h3>
               <p className="font-mono text-xs text-gold/80">
-                {selectedPathway.zhName} · Sefirah: {selectedSefirah.name}
+                {lang === "zh"
+                  ? `${selectedPathway.name} · 源质：${selectedSefirah.zhName}`
+                  : `${selectedPathway.zhName} · Sefirah: ${selectedSefirah.name}`}
               </p>
 
               <p className="mt-3 text-sm leading-relaxed text-[#B6BAC9] sm:mt-4">
-                {selectedPathway.shortRole}.
+                {lang === "zh"
+                  ? `${LOTM_PATHWAYS_ZH[selectedPathway.id]?.shortRole ?? selectedPathway.shortRole}。`
+                  : `${selectedPathway.shortRole}.`}
               </p>
 
               {/* Quick Seq Stepper on mobile/tablet inside Dossier */}
@@ -721,41 +786,49 @@ export function PathwaySanctuary() {
                 const seqObj =
                   selectedPathway.sequences.find((s) => s.seq === activeSeq) ??
                   selectedPathway.sequences[0];
+                const pwZh = LOTM_PATHWAYS_ZH[selectedPathway.id];
+                const zhPower = pwZh?.powers[seqObj.seq];
+                const zhTip = pwZh?.actingTips?.[seqObj.seq];
                 return (
                   <div className="mt-6 rounded-lg border border-gold/30 bg-[#08090D]/80 p-4">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-gold">
-                        SEQUENCE {seqObj.seq}
+                        {t(`SEQUENCE ${seqObj.seq}`, `序列 ${seqObj.seq}`)}
                       </span>
                       <span
                         className={`rounded-full border px-2 py-0.5 font-mono text-[10px] ${
                           TIER_STYLES[seqObj.tier]
                         }`}
                       >
-                        {seqObj.tier}
+                        {lang === "zh" ? TIER_ZH[seqObj.tier] : seqObj.tier}
                       </span>
                     </div>
                     <div className="mt-1.5 font-cormorant text-2xl font-semibold text-white">
-                      {seqObj.name}{" "}
+                      {lang === "zh" ? seqObj.zhName : seqObj.name}{" "}
                       <span className="text-base font-normal text-[#9AA0B4]">
-                        ({seqObj.zhName})
+                        ({lang === "zh" ? seqObj.name : seqObj.zhName})
                       </span>
                     </div>
                     <p className="mt-2 text-xs leading-relaxed text-[#C9C5BB]">
-                      {seqObj.power}
+                      {lang === "zh" && zhPower ? zhPower : seqObj.power}
                     </p>
                     {seqObj.actingTip && (
                       <div className="mt-3 rounded border border-gold/20 bg-gold/5 px-2.5 py-2 text-[11px] text-gold-bright">
                         <Sparkles className="mr-1 inline h-3 w-3" />
-                        Acting Rule: {seqObj.actingTip}
+                        {t("Acting Rule:", "扮演法则：")}{" "}
+                        {lang === "zh" && zhTip ? zhTip : seqObj.actingTip}
                       </div>
                     )}
                     <div className="mt-3 border-t border-white/10 pt-2.5 text-[11px] text-[#8E93A4]">
-                      Representative:{" "}
+                      {t("Representative:", "代表人物：")}{" "}
                       <SpoilerGate
                         requiredLevel={seqObj.characterSpoiler}
                         inline
-                        label={`${seqObj.characterSpoiler === "mid" ? "Mid" : "Late"} Lore`}
+                        label={
+                          seqObj.characterSpoiler === "mid"
+                            ? t("Mid Lore", "中期剧透")
+                            : t("Late Lore", "后期剧透")
+                        }
                       >
                         <span className="font-medium text-[#F4F1EA]">
                           {seqObj.notableCharacter}
@@ -772,31 +845,31 @@ export function PathwaySanctuary() {
           <div className="surface-plate rounded-2xl p-4 sm:p-6 lg:col-span-8">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8E93A4]">
-                Sequence Ladder
+                {t("Sequence Ladder", "十级序列阶梯")}
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {(
                   [
-                    { id: "all", label: "All (10)" },
-                    { id: "mortal", label: "Low–Mid (9–5)" },
-                    { id: "high", label: "Demigod–Angel (4–1)" },
-                    { id: "god", label: "True God (0)" },
+                    { id: "all", label: t("All (10)", "全部 (10)") },
+                    { id: "mortal", label: t("Low–Mid (9–5)", "中低序列 (9–5)") },
+                    { id: "high", label: t("Demigod–Angel (4–1)", "半神与天使 (4–1)") },
+                    { id: "god", label: t("True God (0)", "真神 (0)") },
                   ] as { id: TierFilter; label: string }[]
-                ).map((t) => (
+                ).map((tItem) => (
                   <button
-                    key={t.id}
+                    key={tItem.id}
                     type="button"
                     onClick={() => {
                       playTick();
-                      setTierFilter(t.id);
+                      setTierFilter(tItem.id);
                     }}
                     className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] transition ${
-                      tierFilter === t.id
+                      tierFilter === tItem.id
                         ? "border-gold/70 bg-gold/15 text-gold-bright"
                         : "border-white/10 bg-white/[0.02] text-[#8E93A4] hover:border-white/25 hover:text-white"
                     }`}
                   >
-                    {t.label}
+                    {tItem.label}
                   </button>
                 ))}
               </div>
@@ -805,6 +878,7 @@ export function PathwaySanctuary() {
             <div className="grid gap-2.5 sm:grid-cols-2">
               {filteredSequences.map((seq) => {
                 const active = seq.seq === activeSeq;
+                const zhPower = LOTM_PATHWAYS_ZH[selectedPathway.id]?.powers[seq.seq];
                 return (
                   <button
                     key={seq.seq}
@@ -821,18 +895,20 @@ export function PathwaySanctuary() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-gold">
-                        SEQ {seq.seq} · {seq.name}
+                        {lang === "zh"
+                          ? `序列 ${seq.seq} · ${seq.zhName}`
+                          : `SEQ ${seq.seq} · ${seq.name}`}
                       </span>
                       <span
                         className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${
                           TIER_STYLES[seq.tier]
                         }`}
                       >
-                        {seq.tier}
+                        {lang === "zh" ? TIER_ZH[seq.tier] : seq.tier}
                       </span>
                     </div>
                     <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#A7ACB9]">
-                      {seq.power}
+                      {lang === "zh" && zhPower ? zhPower : seq.power}
                     </p>
                   </button>
                 );

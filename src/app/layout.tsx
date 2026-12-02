@@ -3,6 +3,7 @@ import { Cinzel, Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/goo
 import "./globals.css";
 import { SpoilerProvider } from "@/context/SpoilerContext";
 import { SoundProvider } from "@/context/SoundContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
@@ -42,32 +43,49 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://yudual.net"
   ),
   title: {
-    default: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
+    default:
+      "MERIDIAN — 诡秘之主 & 蛊真人设定图鉴 | Visual Atlas of Chinese Web Fiction",
     template: "%s | MERIDIAN Atlas",
   },
   description:
-    "Interactive lore diagrams, power systems, spoiler-safe timelines, and Chinese fandom insights for Lord of the Mysteries, Reverend Insanity, and iconic Chinese web novels.",
+    "交互式中国网文世界观图鉴：《诡秘之主》(Lord of the Mysteries) 22条非凡途径、九大源质、塔罗会与五纪元解析；《蛊真人》(Reverend Insanity) 一至九转修仙境界、十大尊者与方源五百年编年史，中英双语且支持防剧透浏览。",
   keywords: [
+    "诡秘之主",
+    "诡秘之主 22条途径",
+    "诡秘之主 途径图解",
+    "诡秘之主 九大源质",
+    "诡秘之主 塔罗会",
+    "诡秘之主 时间线",
+    "克莱恩 莫雷蒂",
+    "愚者先生",
+    "蛊真人",
+    "蛊真人 境界划分",
+    "蛊真人 九转",
+    "蛊真人 十大尊者",
+    "方源 蛊真人",
+    "春秋蝉",
+    "人祖传",
     "Lord of the Mysteries pathways explained",
+    "LOTM 22 pathways chart",
     "Reverend Insanity cultivation ranks",
-    "Chinese webnovel xianxia xuanhuan",
-    "progression fantasy cultivation guide",
-    "LOTM Klein Moretti Tarot Club",
     "Fang Yuan Reverend Insanity",
-    "A Record of a Mortal's Journey to Immortality RMJI",
+    "Chinese webnovel cultivation guide",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     siteName: "MERIDIAN Atlas",
-    title: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
+    title: "MERIDIAN — 诡秘之主 & 蛊真人交互式设定图鉴",
     description:
-      "Spoiler-safe interactive power systems, Sefirot diagrams, Tarot Club dossiers, and Gu World maps for global webnovel readers.",
+      "中英双语、防剧透的《诡秘之主》22途径/源质/塔罗会图解与《蛊真人》九转境界/五域两天/十大尊者百科。",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
+    title: "MERIDIAN — 诡秘之主 & 蛊真人 Visual Atlas",
     description:
-      "Interactive visual atlas for Lord of the Mysteries (#LOTM) & Reverend Insanity (#RI) — spoiler-safe & wiki-clutter free.",
+      "Interactive bilingual visual atlas for Lord of the Mysteries (诡秘之主) & Reverend Insanity (蛊真人).",
   },
   other: {
     "google-adsense-account": "ca-pub-7060661031618843",
@@ -92,14 +110,16 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-[100dvh] bg-[#08090D] font-sans text-[#F4F1EA] antialiased selection:bg-gold/30 selection:text-gold-bright">
-        <SoundProvider>
-          <SpoilerProvider>
-            <Navbar />
-            <main className="min-h-[calc(100dvh-4rem)]">{children}</main>
-            <Footer />
-            <BackToTop />
-          </SpoilerProvider>
-        </SoundProvider>
+        <LanguageProvider>
+          <SoundProvider>
+            <SpoilerProvider>
+              <Navbar />
+              <main className="min-h-[calc(100dvh-4rem)]">{children}</main>
+              <Footer />
+              <BackToTop />
+            </SpoilerProvider>
+          </SoundProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

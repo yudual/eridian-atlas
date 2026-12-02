@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface SpoilerGateProps {
   requiredLevel: SpoilerLevel;
@@ -13,10 +14,10 @@ interface SpoilerGateProps {
   className?: string;
 }
 
-const DEFAULT_LABELS: Record<SpoilerLevel, string> = {
-  safe: "Vol. 1 Safe",
-  mid: "Vol. 2–4 Spoiler",
-  full: "Endgame Lore Spoiler",
+const DEFAULT_LABELS: Record<SpoilerLevel, { en: string; zh: string }> = {
+  safe: { en: "Vol. 1 Safe", zh: "第一卷无剧透" },
+  mid: { en: "Mid-Story Spoiler", zh: "中后期剧透" },
+  full: { en: "Endgame Lore Spoiler", zh: "终局核心剧透" },
 };
 
 export function SpoilerGate({
@@ -28,6 +29,7 @@ export function SpoilerGate({
   className = "",
 }: SpoilerGateProps) {
   const { level, isRevealed } = useSpoiler();
+  const { t } = useLanguage();
   const [localReveal, setLocalReveal] = useState(false);
 
   // Reset local override if user changes global Spoiler Shield
@@ -57,7 +59,7 @@ export function SpoilerGate({
               }`}
             >
               <EyeOff className="h-2.5 w-2.5" />
-              Hide
+              {t("Hide", "隐藏")}
             </button>
           </span>
         );
@@ -76,7 +78,7 @@ export function SpoilerGate({
               }`}
             >
               <EyeOff className="h-3 w-3" />
-              Re-hide
+              {t("Re-hide", "重新遮罩")}
             </button>
           </div>
           {children}
@@ -87,14 +89,15 @@ export function SpoilerGate({
     return <span className={className}>{children}</span>;
   }
 
-  const badgeText = label ?? DEFAULT_LABELS[requiredLevel];
+  const badgeText =
+    label ?? t(DEFAULT_LABELS[requiredLevel].en, DEFAULT_LABELS[requiredLevel].zh);
 
   if (inline) {
     return (
       <button
         type="button"
         onClick={() => setLocalReveal(true)}
-        title="Click to reveal this spoiler"
+        title={t("Click to reveal this spoiler", "点击查看剧透内容")}
         className={`group inline-flex max-w-full flex-wrap items-center gap-1.5 rounded border px-2 py-1 text-left font-mono text-xs transition ${
           isRi
             ? "border-cinnabar/30 bg-[#170F0E]/90 text-red-200/85 hover:border-cinnabar hover:text-red-100"
@@ -103,7 +106,7 @@ export function SpoilerGate({
       >
         <Lock className={`h-3 w-3 shrink-0 ${isRi ? "text-cinnabar" : "text-gold/70"}`} />
         <span className="select-none opacity-60 blur-[3px] transition group-hover:blur-[1.5px]">
-          Redacted Lore
+          {t("Redacted Lore", "剧透内容已遮罩")}
         </span>
         <span
           className={`text-[10px] uppercase tracking-wider ${
@@ -149,7 +152,7 @@ export function SpoilerGate({
           }`}
         >
           <Eye className="h-3.5 w-3.5" />
-          Reveal Entry
+          {t("Reveal Entry", "点击揭晓")}
         </button>
       </div>
     </div>

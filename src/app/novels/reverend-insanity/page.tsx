@@ -1,34 +1,78 @@
 import type { Metadata } from "next";
-import { AmbientCanvas } from "@/components/AmbientCanvas";
-import { AnalogyCard } from "@/components/AnalogyCard";
+import { RiHero } from "@/components/ri/RiHero";
 import { CultivationLadder } from "@/components/ri/CultivationLadder";
 import { FangYuanDossier } from "@/components/ri/FangYuanDossier";
-import { RiCorePrinciples } from "@/components/ri/RiCorePrinciples";
 import { NextExhibitionBanner } from "@/components/NextExhibitionBanner";
 import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
-  title: "Reverend Insanity — 9 Gu Ranks, Fang Yuan & Venerables Visual Guide",
+  title:
+    "蛊真人设定图鉴 (Reverend Insanity) — 一至九转境界、十大尊者、五域两天与方源",
   description:
-    "Explore Reverend Insanity (蛊真人) through an interactive obsidian-and-cinnabar exhibition: Ranks 1–9 Gu cultivation, 10 Historical Venerables, Legends of Ren Zu, and Chinese fandom context.",
+    "《蛊真人》(Reverend Insanity) 交互式全设定图鉴：一转到九转真元仙元境界划分、古今十大尊者、五域两天地理图谱、方源五百年逆流时间线与《人祖传》寓言全解析，支持中英双语与防剧透浏览。",
   keywords: [
+    "蛊真人",
+    "蛊真人 境界划分",
+    "蛊真人 一到九转",
+    "蛊真人 十大尊者",
+    "蛊真人 五域两天",
+    "方源",
+    "大爱仙尊",
+    "春秋蝉",
+    "人祖传",
+    "逆流河",
     "Reverend Insanity cultivation ranks",
     "Fang Yuan Reverend Insanity",
     "Gu Zhen Ren explained",
     "Spring Autumn Cicada",
     "Ten Venerables Reverend Insanity",
   ],
+  alternates: {
+    canonical: "/novels/reverend-insanity",
+  },
 };
 
 export default function ReverendInsanityPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "Reverend Insanity — Interactive Gu Cultivation & Fang Yuan Codex",
-    description:
-      "Visual guide to Ranks 1–9 Gu cultivation, the 10 Venerables, and Fang Yuan's philosophy in Reverend Insanity.",
-    author: { "@type": "Organization", name: "MERIDIAN Atlas" },
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline:
+        "蛊真人 (Reverend Insanity) — 一至九转境界、十大尊者与方源编年史图鉴",
+      inLanguage: ["zh-CN", "en"],
+      description:
+        "交互式图解《蛊真人》一至九转蛊师修仙等级、十大九转尊者、五域两天与方源五百年历程。",
+      author: { "@type": "Organization", name: "MERIDIAN Atlas" },
+      about: {
+        "@type": "Book",
+        name: "蛊真人",
+        alternateName: "Reverend Insanity",
+        author: { "@type": "Person", name: "蛊真人 (Gu Zhen Ren)" },
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "《蛊真人》一转到九转境界和真元颜色怎么划分？",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "一到五转为凡人蛊师（青铜、赤铁、白银、黄金、紫晶真元）；经历升仙劫碎窍后跨入六至八转蛊仙（青提、红枣、白荔仙元，体内开辟福地或洞天）；九转为亘古无敌的尊者（黄杏仙元），三百万年仅诞生十位。",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "《蛊真人》十大九转尊者有哪些？",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "包括元始仙尊、星宿仙尊、无极魔尊、狂蛮魔尊、红莲魔尊、元莲仙尊、盗天魔尊、巨阳仙尊、幽冥魔尊与乐土仙尊，此后方源突破九转自封大爱仙尊（炼天魔尊）。",
+          },
+        },
+      ],
+    },
+  ];
 
   return (
     <div className="bg-[#0A0908] text-[#F4EFE6]">
@@ -37,79 +81,7 @@ export default function ReverendInsanityPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero: Obsidian Ink + Cinnabar Theme Switch */}
-      <section
-        id="overview"
-        className="relative overflow-hidden bg-gradient-to-b from-[#0A0908] via-[#120D0C] to-[#0A0908] pb-14 pt-8 sm:pb-24 sm:pt-20"
-      >
-        <div className="absolute inset-0 opacity-80">
-          <AmbientCanvas accent="cinnabar" density={48} />
-        </div>
-
-        {/* Ink-wash cinnabar radial aura */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-cinnabar/15 blur-3xl sm:h-96 sm:w-96"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-sm border border-cinnabar/55 bg-cinnabar/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-red-200 sm:tracking-[0.22em]">
-                EXHIBITION NO. 02 · 蛊真人
-              </div>
-
-              <h1 className="mt-4 font-cinzel text-3xl font-bold leading-[1.15] tracking-wider text-metallic-ink text-glow-crimson sm:mt-5 sm:text-5xl lg:text-6xl">
-                REVEREND INSANITY
-              </h1>
-
-              <p className="mt-3.5 max-w-2xl font-cormorant text-lg italic leading-relaxed text-[#D8CFC4] sm:mt-4 sm:text-2xl">
-                “In a cutthroat world where human souls feed living Gu worms,
-                a 500-year-old demonic overlord rewinds time—determined to
-                trample Fate itself for Eternal Life.”
-              </p>
-
-              <div className="mt-5 grid max-w-xl grid-cols-3 gap-2.5 border-y border-cinnabar/25 py-3.5 sm:mt-7 sm:gap-3 sm:py-4">
-                <div>
-                  <div className="font-cinzel text-xl font-bold text-cinnabar sm:text-2xl">
-                    9
-                  </div>
-                  <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#9E958A] sm:text-[10px]">
-                    Gu Cultivation Ranks
-                  </div>
-                </div>
-                <div>
-                  <div className="font-cinzel text-xl font-bold text-jade sm:text-2xl">
-                    10
-                  </div>
-                  <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#9E958A] sm:text-[10px]">
-                    Peak Venerables
-                  </div>
-                </div>
-                <div>
-                  <div className="font-cinzel text-xl font-bold text-[#F4EFE6] sm:text-2xl">
-                    2,334
-                  </div>
-                  <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#9E958A] sm:text-[10px]">
-                    Chapters Written
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <AnalogyCard
-                theme="ri"
-                label="ONE BOOK, ONE WORLD"
-                headline="Notice How the Entire Exhibition Shifted From Gold Fog to Cinnabar Ink"
-                subtext="Every MERIDIAN novel adopts the visual grammar of its own universe—moving from Victorian tarot gold to Gu World seal-stone red and jade."
-              />
-            </div>
-          </div>
-
-          <RiCorePrinciples />
-        </div>
-      </section>
+      <RiHero />
 
       <CultivationLadder />
 

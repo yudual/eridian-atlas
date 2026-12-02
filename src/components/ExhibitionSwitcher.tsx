@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Compass } from "lucide-react";
 import { useSound } from "@/context/SoundContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface ExhibitionSwitcherProps {
   pathname: string | null;
@@ -18,6 +19,7 @@ export function ExhibitionSwitcher({
   isRi,
   onBeforeOpen,
 }: ExhibitionSwitcherProps) {
+  const { t } = useLanguage();
   const { playTick } = useSound();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -47,14 +49,18 @@ export function ExhibitionSwitcher({
   }, []);
 
   const currentTitle = isLotm
-    ? "Lord of the Mysteries"
+    ? t("Lord of the Mysteries", "诡秘之主")
     : isRi
-    ? "Reverend Insanity"
-    : "Exhibition Gallery";
+    ? t("Reverend Insanity", "蛊真人")
+    : t("Exhibition Gallery", "总览展厅");
 
-  const mobileTitle = isLotm ? "LOTM" : isRi ? "RI" : "Gallery";
+  const mobileTitle = isLotm
+    ? t("LOTM", "诡秘")
+    : isRi
+    ? t("RI", "蛊真人")
+    : t("Gallery", "展厅");
 
-  const currentZh = isLotm ? "诡秘之主" : isRi ? "蛊真人" : null;
+  const currentZh = isLotm ? t("诡秘之主", "#LOTM") : isRi ? t("蛊真人", "#RI") : null;
 
   const dotColor = isRi ? "#C83E37" : isLotm ? "#E8C476" : "#E5E0D5";
 
@@ -112,7 +118,7 @@ export function ExhibitionSwitcher({
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E93A4]">
               <Compass className="h-3.5 w-3.5 text-gold" />
-              <span>Exhibition Wings · 典藏展厅</span>
+              <span>{t("Exhibition Wings · 典藏展厅", "典藏展厅切换")}</span>
             </div>
             <Link
               href="/"
@@ -127,7 +133,7 @@ export function ExhibitionSwitcher({
                   : "border-white/10 bg-white/[0.03] text-[#C8C4BA] hover:border-white/30 hover:text-white"
               }`}
             >
-              <span>All Exhibits Gallery</span>
+              <span>{t("All Exhibits Gallery", "全部展厅总览")}</span>
               <ArrowUpRight className="h-3 w-3" />
             </Link>
           </div>
@@ -150,11 +156,11 @@ export function ExhibitionSwitcher({
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[9px] uppercase tracking-widest text-gold">
-                  #LOTM · Xuanhuan
+                  {t("#LOTM · Xuanhuan", "01 · 诡秘西幻")}
                 </span>
                 {isLotm && (
                   <span className="rounded-full bg-gold/20 px-2 py-0.5 font-mono text-[9px] text-gold-bright">
-                    Now Viewing
+                    {t("Now Viewing", "当前展厅")}
                   </span>
                 )}
               </div>
@@ -177,10 +183,10 @@ export function ExhibitionSwitcher({
               </div>
 
               <div className="font-cinzel text-sm font-bold text-[#F7F3EA]">
-                Lord of the Mysteries
+                {t("Lord of the Mysteries", "诡秘之主")}
               </div>
               <div className="mt-0.5 text-[11px] text-[#9AA0B4]">
-                诡秘之主 · 22 Pathways &amp; Tarot
+                {t("诡秘之主 · 22 Pathways & Tarot", "22条途径 · 九大源质 · 塔罗会")}
               </div>
             </Link>
 
@@ -200,11 +206,11 @@ export function ExhibitionSwitcher({
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[9px] uppercase tracking-widest text-cinnabar">
-                  #RI · Dark Xianxia
+                  {t("#RI · Dark Xianxia", "02 · 黑暗仙侠")}
                 </span>
                 {isRi && (
                   <span className="rounded-full bg-cinnabar/25 px-2 py-0.5 font-mono text-[9px] text-red-200">
-                    Now Viewing
+                    {t("Now Viewing", "当前展厅")}
                   </span>
                 )}
               </div>
@@ -238,16 +244,16 @@ export function ExhibitionSwitcher({
                   />
                 </svg>
                 <div className="flex flex-col items-end gap-0.5 font-mono text-[9px] text-[#B8B0A4]">
-                  <span className="text-gold">Rank 9 · Venerables</span>
-                  <span className="text-jade">5 Regions Atlas</span>
+                  <span className="text-gold">{t("Rank 9 · Venerables", "九转 · 十大尊者")}</span>
+                  <span className="text-jade">{t("5 Regions Atlas", "五域两天图鉴")}</span>
                 </div>
               </div>
 
               <div className="font-cinzel text-sm font-bold text-[#F4EFE6]">
-                Reverend Insanity
+                {t("Reverend Insanity", "蛊真人")}
               </div>
               <div className="mt-0.5 text-[11px] text-[#A8A096]">
-                蛊真人 · Gu Ranks &amp; Fang Yuan
+                {t("蛊真人 · Gu Ranks & Fang Yuan", "一至九转 · 方源五百年 · 人祖传")}
               </div>
             </Link>
           </div>
@@ -257,28 +263,28 @@ export function ExhibitionSwitcher({
             <div className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 opacity-70">
               <div className="min-w-0">
                 <div className="truncate text-xs font-medium text-[#D8D3C8]">
-                  Mortal’s Journey (#RMJI)
+                  {t("Mortal’s Journey (#RMJI)", "凡人修仙传")}
                 </div>
                 <div className="font-mono text-[9px] text-[#7E8498]">
-                  凡人修仙传 · Classic Xianxia
+                  {t("凡人修仙传 · Classic Xianxia", "经典凡人流修仙体系")}
                 </div>
               </div>
               <span className="shrink-0 font-mono text-[9px] uppercase tracking-wider text-[#7E8498]">
-                Soon
+                {t("Soon", "筹备中")}
               </span>
             </div>
 
             <div className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 opacity-70">
               <div className="min-w-0">
                 <div className="truncate text-xs font-medium text-[#D8D3C8]">
-                  Dao of the Bizarre Immortal
+                  {t("Dao of the Bizarre Immortal", "道诡异仙")}
                 </div>
                 <div className="font-mono text-[9px] text-[#7E8498]">
-                  道诡异仙 · Folk Horror Xianxia
+                  {t("道诡异仙 · Folk Horror Xianxia", "民俗克系修仙图鉴")}
                 </div>
               </div>
               <span className="shrink-0 font-mono text-[9px] uppercase tracking-wider text-[#7E8498]">
-                Soon
+                {t("Soon", "筹备中")}
               </span>
             </div>
           </div>

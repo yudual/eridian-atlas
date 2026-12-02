@@ -14,6 +14,8 @@ interface SpoilerContextValue {
   level: SpoilerLevel;
   setLevel: (level: SpoilerLevel) => void;
   cycleLevel: () => void;
+  showAllSpoilers: boolean;
+  toggleAllSpoilers: () => void;
   isRevealed: (requiredLevel: SpoilerLevel) => boolean;
 }
 
@@ -50,12 +52,27 @@ export function SpoilerProvider({ children }: { children: React.ReactNode }) {
     setLevel(next);
   };
 
+  const showAllSpoilers = level === "full";
+
+  const toggleAllSpoilers = () => {
+    setLevel(showAllSpoilers ? "safe" : "full");
+  };
+
   const isRevealed = (requiredLevel: SpoilerLevel) => {
     return LEVEL_RANK[level] >= LEVEL_RANK[requiredLevel];
   };
 
   return (
-    <SpoilerContext.Provider value={{ level, setLevel, cycleLevel, isRevealed }}>
+    <SpoilerContext.Provider
+      value={{
+        level,
+        setLevel,
+        cycleLevel,
+        showAllSpoilers,
+        toggleAllSpoilers,
+        isRevealed,
+      }}
+    >
       {children}
     </SpoilerContext.Provider>
   );
