@@ -19,7 +19,6 @@ export function GuCombatSystem() {
   const { lang, t } = useLanguage();
   const { playTick, playStone, playChime } = useSound();
   const [selectedGuId, setSelectedGuId] = useState<string>("cicada");
-  const [guDisplayMode, setGuDisplayMode] = useState<"seal" | "art">("seal");
   const [selectedPillarId, setSelectedPillarId] = useState<string>("movement");
   const [selectedAttainment, setSelectedAttainment] = useState<number>(7);
   const [daoMode, setDaoMode] = useState<"normal" | "sovereign">("normal");
@@ -34,12 +33,6 @@ export function GuCombatSystem() {
 
   const activeGu =
     ICONIC_GU_WORMS.find((g) => g.id === selectedGuId) ?? ICONIC_GU_WORMS[0];
-  const guSceneImage =
-    activeGu.id === "cicada"
-      ? "/images/ri/fang-yuan-cicada.jpg"
-      : activeGu.id === "fixed-immortal-travel"
-      ? "/images/ri/fang-yuan-fixed-travel.jpg"
-      : null;
   const activePillar =
     COMBAT_PILLARS.find((p) => p.id === selectedPillarId) ?? COMBAT_PILLARS[0];
   const activeStage =
@@ -75,80 +68,36 @@ export function GuCombatSystem() {
         {/* Iconic Gu Worms Showcase */}
         <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-12">
           <div className="surface-stage-ri flex flex-col items-center justify-between rounded-2xl p-6 text-center lg:col-span-5">
-            <div className="flex w-full items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            <div className="flex w-full items-center justify-between text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
               <span>{t("Iconic Gu Medallion", "传世仙蛊印图")}</span>
-              <div className="flex items-center gap-2">
-                {guSceneImage && (
-                  <div className="flex rounded-full border border-line/15 bg-canvas/70 p-0.5 text-[10px]">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playTick();
-                        setGuDisplayMode("seal");
-                      }}
-                      className={`rounded-full px-2 py-0.5 font-semibold transition ${
-                        guDisplayMode === "seal"
-                          ? "bg-cinnabar text-white"
-                          : "text-ink-muted hover:text-ink"
-                      }`}
-                    >
-                      {t("Seal", "矢量印")}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playTick();
-                        setGuDisplayMode("art");
-                      }}
-                      className={`rounded-full px-2 py-0.5 font-semibold transition ${
-                        guDisplayMode === "art"
-                          ? "bg-cinnabar text-white"
-                          : "text-ink-muted hover:text-ink"
-                      }`}
-                    >
-                      {t("Art", "意境图")}
-                    </button>
-                  </div>
-                )}
-                <CinnabarSealStamp
-                  char={
-                    lang === "zh"
-                      ? activeGu.sealChar
-                      : activeGu.name
-                          .split(" ")
-                          .slice(0, 2)
-                          .map((w) => w[0])
-                          .join("")
-                  }
-                  size="sm"
-                />
-              </div>
+              <CinnabarSealStamp
+                char={
+                  lang === "zh"
+                    ? activeGu.sealChar
+                    : activeGu.name
+                        .split(" ")
+                        .slice(0, 2)
+                        .map((w) => w[0])
+                        .join("")
+                }
+                size="sm"
+              />
             </div>
 
             <AnimatePresence mode="wait">
               <m.div
-                key={`${activeGu.id}-${guSceneImage && guDisplayMode === "art" ? "art" : "seal"}`}
+                key={activeGu.id}
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
                 transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-                className="my-4 flex w-full items-center justify-center"
+                className="my-4 flex items-center justify-center"
               >
-                {guSceneImage && guDisplayMode === "art" ? (
-                  <div className="relative h-56 w-full max-w-[260px] overflow-hidden rounded-xl border border-cinnabar/30 bg-[#141210]">
-                    <img
-                      src={guSceneImage}
-                      alt={lang === "zh" ? activeGu.zhName : activeGu.name}
-                      className="h-full w-full object-cover object-[center_22%]"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  </div>
-                ) : (
-                  <IconicGuArt
-                    id={activeGu.id}
-                    className="h-44 w-44 animate-float-slow sm:h-52 sm:w-52"
-                  />
-                )}
+                <IconicGuArt
+                  id={activeGu.id}
+                  lang={lang}
+                  className="h-44 w-44 animate-float-slow sm:h-52 sm:w-52"
+                />
               </m.div>
             </AnimatePresence>
 
@@ -216,11 +165,6 @@ export function GuCombatSystem() {
                     </span>
                     <h3 className="mt-1 font-cinzel text-2xl font-bold text-ink">
                       {lang === "zh" ? activeGu.zhName : activeGu.name}
-                      {lang === "zh" && (
-                        <span className="ml-2 text-sm font-normal text-ink-muted">
-                          ({activeGu.name})
-                        </span>
-                      )}
                     </h3>
                   </div>
                   <span className="rounded-full border border-cinnabar/35 bg-cinnabar/10 px-3 py-1 text-xs font-semibold text-cinnabar">
@@ -354,7 +298,9 @@ export function GuCombatSystem() {
                         : "border-line/12 bg-stage/55 text-ink-muted hover:text-ink"
                     }`}
                   >
-                    <div className="font-mono text-xs">L{st.level}</div>
+                    <div className="font-mono text-xs">
+                      {lang === "zh" ? `第${st.level}境` : `L${st.level}`}
+                    </div>
                     <div className="mt-0.5 truncate px-1 text-[10px]">
                       {lang === "zh" ? st.zhTitle.slice(0, 3) : st.title.slice(0, 4)}
                     </div>

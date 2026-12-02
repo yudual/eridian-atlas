@@ -104,14 +104,14 @@ const STORY_ACTS = [
   },
 ];
 
-function RuleDiagram({ id }: { id: string }) {
+function RuleDiagram({ id, lang }: { id: string; lang: "en" | "zh" }) {
   if (id === "acting") {
     return (
       <svg viewBox="0 0 120 44" className="h-10 w-28 shrink-0">
         <circle cx="38" cy="22" r="14" fill="none" stroke="rgb(var(--rgb-gold))" strokeWidth="1.5" strokeDasharray="3 2" />
         <circle cx="54" cy="22" r="14" fill="none" stroke="#4F8FA3" strokeWidth="1.5" />
         <text x="74" y="25" fill="rgb(var(--rgb-gold))" fontSize="9" fontFamily="monospace" fontWeight="600">
-          SYNC 100%
+          {lang === "zh" ? "同步 100%" : "SYNC 100%"}
         </text>
       </svg>
     );
@@ -329,11 +329,9 @@ export function LotmHero() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#E8C476]">
                     {t(activeStar.label, activeStar.zhLabel)}
                   </span>
-                  {lang === "zh" && (
-                    <span className="text-xs text-[#9AA2B5]">
-                      {activeStar.label}
-                    </span>
-                  )}
+                  <span className="text-xs text-[#9AA2B5]">
+                    {t("Observatory Node", "星象节点")}
+                  </span>
                 </div>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#E3DFD6]">
                   {t(activeStar.note, activeStar.zhNote)}
@@ -422,11 +420,6 @@ export function LotmHero() {
                     <span className="font-cinzel text-lg font-bold text-ink">
                       {lang === "zh" && zh ? zh.title : rule.title}
                     </span>
-                    {lang === "zh" && (
-                      <span className="text-xs font-medium text-gold">
-                        {rule.title}
-                      </span>
-                    )}
                   </div>
                   <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-secondary">
                     {lang === "zh" && zh ? zh.summary : rule.summary}
@@ -442,7 +435,7 @@ export function LotmHero() {
                       >
                         <div className="mt-4 space-y-3 border-t border-line/10 pt-3.5">
                           <div className="flex items-center justify-between rounded-xl border border-line/10 bg-stage/70 px-3.5 py-2">
-                            <RuleDiagram id={rule.id} />
+                            <RuleDiagram id={rule.id} lang={lang} />
                             <span className="text-xs font-medium text-gold">
                               {t("Law Diagram", "法则示意")}
                             </span>

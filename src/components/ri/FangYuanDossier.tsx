@@ -21,6 +21,7 @@ import {
 import { SpoilerGate } from "@/components/SpoilerGate";
 import {
   CinnabarSealStamp,
+  FangYuanInkPlateSvg,
   FiveRegionsMapSvg,
   IconicGuArt,
   ManAndGuScaleSvg,
@@ -41,46 +42,42 @@ const FANG_YUAN_PLATES = [
   {
     id: "cicada-art",
     momentId: "cicada",
-    src: "/images/ri/fang-yuan-cicada.jpg",
+    variant: "cicada" as const,
     seal: "蝉",
     label: "Spring Autumn Cicada",
     zhLabel: "执蝉逆流",
     caption: "Rewinding 500 years upstream along the River of Time.",
     zhCaption: "手托春秋蝉，五百年血战后逆流光阴归来。",
-    objectPos: "object-[center_20%]",
   },
   {
     id: "fixed-travel-art",
     momentId: "fixed-travel",
-    src: "/images/ri/fang-yuan-fixed-travel.jpg",
+    variant: "fixed-travel" as const,
     seal: "游",
     label: "Fixed Immortal Travel",
     zhLabel: "定仙游",
     caption: "“At Dang Hun Mountain stone men weep; Fixed Immortal Travel bears the demon north.”",
     zhCaption: "荡魂山上石人泪，定仙游走魔向北。",
-    objectPos: "object-[center_18%]",
   },
   {
     id: "portrait-art",
     momentId: "benefits",
-    src: "/images/ri/fang-yuan-portrait.jpg",
+    variant: "portrait" as const,
     seal: "魔",
     label: "Gu Yue Fang Yuan",
     zhLabel: "古月方源",
     caption: "Calm, unmoved by mortal love or hatred—only Eternal Life.",
     zhCaption: "黑袍长发，不喜不悲，唯求永恒永生。",
-    objectPos: "object-[center_15%]",
   },
   {
     id: "cicada-svg",
     momentId: "perseverance",
-    src: null,
+    variant: null,
     seal: "宙",
     label: "Seal Diagram",
     zhLabel: "仙蛊印图",
     caption: "Rank 6 Time Path Gu — Carry one's will backward upstream along the River of Time.",
     zhCaption: "六转宙道仙蛊 —— 携带个人意志逆着光阴长河上游穿梭五百年。",
-    objectPos: "",
   },
 ] as const;
 
@@ -180,15 +177,10 @@ export function FangYuanDossier() {
                   transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
                   className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-cinnabar/25 bg-[#141210]"
                 >
-                  {activePlate.src ? (
+                  {activePlate.variant ? (
                     <>
-                      <img
-                        src={activePlate.src}
-                        alt={lang === "zh" ? activePlate.zhLabel : activePlate.label}
-                        className={`h-full w-full object-cover ${activePlate.objectPos}`}
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-4 text-left">
+                      <FangYuanInkPlateSvg variant={activePlate.variant} lang={lang} />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 text-left">
                         <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E87A72]">
                           {lang === "zh" ? activePlate.zhLabel : activePlate.label}
                         </div>
@@ -201,6 +193,7 @@ export function FangYuanDossier() {
                     <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
                       <IconicGuArt
                         id="cicada"
+                        lang={lang}
                         className="h-52 w-52 animate-float-slow sm:h-60 sm:w-60"
                       />
                       <span className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E87A72]">
@@ -583,11 +576,6 @@ export function FangYuanDossier() {
                     </div>
                     <h4 className="mt-2 font-cinzel text-xl font-bold text-ink">
                       {lang === "zh" && tZh ? tZh.title : activeTimeline.title}
-                      {lang === "zh" && (
-                        <span className="ml-2 text-xs font-normal text-ink-muted">
-                          ({activeTimeline.title})
-                        </span>
-                      )}
                     </h4>
                     <div className="mt-3">
                       <SpoilerGate
@@ -677,7 +665,7 @@ export function FangYuanDossier() {
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
-                            {lang === "zh" ? activeRegion.name : "Territory Dossier"}
+                            {t("Territory Dossier", "大域档案")}
                           </span>
                           <span className="rounded-full border border-cinnabar/35 bg-cinnabar/10 px-2.5 py-0.5 text-xs font-semibold text-cinnabar">
                             {lang === "zh" ? activeRegion.wallZhName : activeRegion.wallName}

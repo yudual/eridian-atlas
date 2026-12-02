@@ -224,7 +224,9 @@ export function SefirotGallery() {
                       {lang === "zh" ? sef.zhName : sef.name}
                     </div>
                     <div className="mt-0.5 text-xs text-ink-muted">
-                      {lang === "zh" ? sef.name : sef.pillarStatus}
+                      {lang === "zh"
+                        ? LOTM_SEFIROT_ZH[sef.id]?.pillarStatus ?? sef.pillarStatus
+                        : sef.pillarStatus}
                     </div>
                   </div>
                 </button>
@@ -265,7 +267,11 @@ export function SefirotGallery() {
                               ? "scale-110 border-gold bg-gold/18 shadow-sm"
                               : "border-gold/35 bg-surface hover:border-gold"
                           }`}
-                          title={`Inspect ${p.name} Uniqueness`}
+                          title={
+                            lang === "zh"
+                              ? `查看${LOTM_PATHWAYS_ZH[p.id]?.name ?? p.zhName}途径唯一性`
+                              : `Inspect ${p.name} Uniqueness`
+                          }
                         >
                           <svg viewBox="0 0 32 32" className="h-6 w-6">
                             <circle
@@ -355,11 +361,6 @@ export function SefirotGallery() {
 
                     <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
                       {lang === "zh" ? activeSefirah.zhName : activeSefirah.name}
-                      {lang === "zh" && (
-                        <span className="ml-2 text-lg font-normal text-gold">
-                          ({activeSefirah.name})
-                        </span>
-                      )}
                     </h3>
 
                     <p className="mt-3 text-[15.5px] leading-relaxed text-ink-secondary">

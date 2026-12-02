@@ -81,11 +81,6 @@ export function RiCorePrinciples() {
                 <span className="font-cinzel text-lg font-bold text-ink">
                   {lang === "zh" && zh ? zh.title : rule.title}
                 </span>
-                {lang === "zh" && (
-                  <span className="shrink-0 text-xs font-semibold text-cinnabar">
-                    {rule.title}
-                  </span>
-                )}
               </div>
               <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-secondary">
                 {lang === "zh" && zh ? zh.summary : rule.summary}

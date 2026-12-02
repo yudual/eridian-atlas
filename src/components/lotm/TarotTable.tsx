@@ -183,9 +183,7 @@ export function TarotTable() {
                     {t("Head Seat · Ruler", "上首主位 · 灰雾之主")}
                   </span>
                   <span className="mt-0.5 font-cinzel text-sm font-bold text-ink">
-                    {lang === "zh"
-                      ? `${headSeat.zhCodename} (${headSeat.codename})`
-                      : headSeat.codename}
+                    {lang === "zh" ? headSeat.zhCodename : headSeat.codename}
                   </span>
                 </button>
 
@@ -209,7 +207,9 @@ export function TarotTable() {
                             {lang === "zh" ? seat.zhCodename : seat.codename}
                           </div>
                           <div className="mt-0.5 truncate text-xs text-ink-muted">
-                            {lang === "zh" ? seat.codename : seat.pathway}
+                            {lang === "zh"
+                              ? LOTM_TAROT_ZH[seat.id]?.pathway ?? seat.pathway
+                              : seat.pathway}
                           </div>
                         </button>
                       );
@@ -244,7 +244,9 @@ export function TarotTable() {
                             {lang === "zh" ? seat.zhCodename : seat.codename}
                           </div>
                           <div className="mt-0.5 truncate text-xs text-ink-muted">
-                            {lang === "zh" ? seat.codename : seat.pathway}
+                            {lang === "zh"
+                              ? LOTM_TAROT_ZH[seat.id]?.pathway ?? seat.pathway
+                              : seat.pathway}
                           </div>
                         </button>
                       );
@@ -266,9 +268,7 @@ export function TarotTable() {
                     {t("Foot Seat · Blessed", "最下首 · 愚者眷者")}
                   </span>
                   <span className="mt-0.5 font-cinzel text-sm font-bold text-ink">
-                    {lang === "zh"
-                      ? `${footSeat.zhCodename} (${footSeat.codename})`
-                      : footSeat.codename}
+                    {lang === "zh" ? footSeat.zhCodename : footSeat.codename}
                   </span>
                 </button>
               </div>
@@ -339,9 +339,7 @@ export function TarotTable() {
                         <div>
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-semibold uppercase tracking-wider text-gold">
-                              {lang === "zh"
-                                ? `塔罗代号 · ${activeSeat.codename}`
-                                : "Major Arcana"}
+                              {t("Major Arcana", "大阿卡纳 · 塔罗席位")}
                             </span>
                             <span className="rounded-full border border-line/15 bg-stage/70 px-3 py-0.5 text-xs font-medium text-ink-secondary">
                               {lang === "zh" && seatZh ? seatZh.pathway : activeSeat.pathway}

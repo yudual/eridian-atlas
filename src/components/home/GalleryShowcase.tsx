@@ -22,10 +22,12 @@ type FilterValue = "all" | NovelGenre | "upcoming";
 function BookplateHeader({
   item,
   theme,
+  lang,
   compact = false,
 }: {
   item: NovelCatalogItem;
   theme: "light" | "dark";
+  lang: "en" | "zh";
   compact?: boolean;
 }) {
   const isRi = item.theme === "cinnabar";
@@ -41,14 +43,8 @@ function BookplateHeader({
         <img
           src={item.coverImage}
           alt={item.title}
-          className="h-full w-full object-cover object-[center_26%] transition duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
-        <div className="absolute bottom-2.5 left-4 z-10 flex items-center gap-2">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/90">
-            No. {item.index}
-          </span>
-        </div>
       </div>
     );
   }
@@ -122,7 +118,7 @@ function BookplateHeader({
               fontWeight="700"
               fontFamily="serif"
             >
-              蛊
+              {lang === "zh" ? "蛊" : "GU"}
             </text>
           </svg>
         ) : (
@@ -293,6 +289,7 @@ export function GalleryShowcase() {
                       <BookplateHeader
                         item={activeFolio}
                         theme={theme}
+                        lang={lang}
                         compact
                       />
 
@@ -451,7 +448,7 @@ export function GalleryShowcase() {
                       onClick={() => playChime()}
                       className="surface-plate group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl hover:border-line/25"
                     >
-                      <BookplateHeader item={item} theme={theme} />
+                      <BookplateHeader item={item} theme={theme} lang={lang} />
 
                       <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                         <div>

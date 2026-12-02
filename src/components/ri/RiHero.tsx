@@ -339,11 +339,6 @@ export function RiHero() {
                       {t(activeLayer.label, activeLayer.zhLabel)}
                     </span>
                   </div>
-                  {lang === "zh" && (
-                    <span className="text-xs text-[#9E9589]">
-                      {activeLayer.label}
-                    </span>
-                  )}
                 </div>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#E3DFD6]">
                   {t(activeLayer.note, activeLayer.zhNote)}

@@ -17,6 +17,7 @@ import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import {
+  LOTM_CHARACTERS_ZH,
   LOTM_PATHWAYS_ZH,
   LOTM_SEFIROT_ZH,
   SEFIRAH_GROUP_ZH,
@@ -278,11 +279,6 @@ export function PathwaySanctuary() {
               <span className="font-cinzel text-base font-bold text-ink">
                 {lang === "zh" ? displayNameplate.zhName : displayNameplate.name}
               </span>
-              {lang === "zh" && (
-                <span className="text-xs font-medium text-gold">
-                  {displayNameplate.name}
-                </span>
-              )}
               <span className="hidden text-sm text-ink-muted sm:inline">
                 ·{" "}
                 {lang === "zh"
@@ -418,7 +414,10 @@ export function PathwaySanctuary() {
                               : pathway.name}
                           </div>
                           <div className="truncate text-xs text-ink-muted">
-                            {lang === "zh" ? pathway.name : pathway.archetype}
+                            {lang === "zh"
+                              ? LOTM_PATHWAYS_ZH[pathway.id]?.archetype ??
+                                pathway.archetype
+                              : pathway.archetype}
                           </div>
                         </div>
                       </button>
@@ -461,7 +460,7 @@ export function PathwaySanctuary() {
                           }}
                         />
                         <span className="font-mono text-xs font-bold">
-                          S{s.seq}
+                          {lang === "zh" ? `序${s.seq}` : `S${s.seq}`}
                         </span>
                       </button>
                     );
@@ -571,7 +570,7 @@ export function PathwaySanctuary() {
                       <button
                         type="button"
                         onClick={() => handleSegmentClick(pathway.id, 9)}
-                        title={lang === "zh" ? `${pathway.zhName} (${pathway.name})` : pathway.name}
+                        title={lang === "zh" ? pathway.zhName : pathway.name}
                         className={`mb-2 rounded-md border px-1.5 py-1 font-mono text-xs leading-none transition-all ${
                           isSelected
                             ? "border-[#E8C476] bg-[#141722] text-[#F6DDA0]"
@@ -605,8 +604,16 @@ export function PathwaySanctuary() {
                             <button
                               key={seqNum}
                               type="button"
-                              aria-label={`${pathway.name} Sequence ${seqNum}`}
-                              title={`${pathway.name} · Seq ${seqNum}`}
+                              aria-label={
+                                lang === "zh"
+                                  ? `${pathway.zhName} 序列 ${seqNum}`
+                                  : `${pathway.name} Sequence ${seqNum}`
+                              }
+                              title={
+                                lang === "zh"
+                                  ? `${pathway.zhName} · 序列 ${seqNum}`
+                                  : `${pathway.name} · Seq ${seqNum}`
+                              }
                               onClick={() => handleSegmentClick(pathway.id, seqNum)}
                               className={`h-3.5 w-full rounded-[2px] transition-all duration-200 hover:brightness-125 sm:h-4 ${
                                 isActiveSeq ? "ring-1 ring-white scale-x-110" : ""
@@ -660,7 +667,11 @@ export function PathwaySanctuary() {
                           ? "border-[#E8C476] bg-[#E8C476]/15 text-[#F6DDA0]"
                           : "border-white/20 bg-white/[0.04] text-[#9EA7BC] hover:border-white/40 hover:text-white"
                       }`}
-                      title={`Select ${grp.label} College`}
+                      title={
+                        lang === "zh"
+                          ? `选择${SEFIRAH_GROUP_ZH[grp.id] ?? grp.label}组`
+                          : `Select ${grp.label} College`
+                      }
                     >
                       {lang === "zh"
                         ? SEFIRAH_GROUP_ZH[grp.id] ?? grp.label
@@ -731,12 +742,12 @@ export function PathwaySanctuary() {
 
               <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink">
                 {lang === "zh"
-                  ? selectedPathway.zhName
+                  ? `${LOTM_PATHWAYS_ZH[selectedPathway.id]?.name ?? selectedPathway.zhName}途径`
                   : `${selectedPathway.name} Pathway`}
               </h3>
               <p className="mt-1 text-xs font-medium text-gold">
                 {lang === "zh"
-                  ? `${selectedPathway.name} · 源质：${selectedSefirah.zhName}`
+                  ? `所属源质：${LOTM_SEFIROT_ZH[selectedSefirah.id]?.name ?? selectedSefirah.zhName}`
                   : `Sefirah: ${selectedSefirah.name}`}
               </p>
 
@@ -762,7 +773,9 @@ export function PathwaySanctuary() {
                         : "border-line/12 bg-stage/60 text-ink-secondary"
                     }`}
                   >
-                    S{s.seq}
+                    <span className="font-mono text-xs font-medium">
+                      {lang === "zh" ? `序${s.seq}` : `S${s.seq}`}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -799,11 +812,6 @@ export function PathwaySanctuary() {
                         </div>
                         <div className="mt-2 font-cormorant text-2xl font-bold text-ink">
                           {lang === "zh" ? seqObj.zhName : seqObj.name}
-                          {lang === "zh" && (
-                            <span className="ml-1.5 text-base font-normal text-ink-muted">
-                              ({seqObj.name})
-                            </span>
-                          )}
                         </div>
                         <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                           {lang === "zh" && zhPower ? zhPower : seqObj.power}
@@ -829,7 +837,10 @@ export function PathwaySanctuary() {
                             }
                           >
                             <span className="font-semibold text-ink">
-                              {seqObj.notableCharacter}
+                              {lang === "zh"
+                                ? LOTM_CHARACTERS_ZH[seqObj.notableCharacter] ??
+                                  seqObj.notableCharacter
+                                : seqObj.notableCharacter}
                             </span>
                           </SpoilerGate>
                         </div>

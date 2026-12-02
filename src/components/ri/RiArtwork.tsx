@@ -32,9 +32,11 @@ export function CinnabarSealStamp({
 export function IconicGuArt({
   id,
   className = "h-44 w-44 sm:h-52 sm:w-52",
+  lang = "en",
 }: {
   id: string;
   className?: string;
+  lang?: "en" | "zh";
 }) {
   switch (id) {
     case "cicada":
@@ -229,8 +231,8 @@ export function IconicGuArt({
           {/* Classical Seal Mark */}
           <g transform="translate(172, 168)">
             <rect x="0" y="0" width="24" height="24" rx="3" fill="none" stroke="rgb(var(--rgb-cinnabar))" strokeWidth="1.4" />
-            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize="12" fontWeight="700" fontFamily="serif">
-              宙
+            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize={lang === "zh" ? "12" : "9"} fontWeight="700" fontFamily="serif">
+              {lang === "zh" ? "宙" : "TM"}
             </text>
           </g>
         </svg>
@@ -325,8 +327,8 @@ export function IconicGuArt({
 
           <g transform="translate(172, 168)">
             <rect x="0" y="0" width="24" height="24" rx="3" fill="none" stroke="rgb(var(--rgb-cinnabar))" strokeWidth="1.4" />
-            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize="12" fontWeight="700" fontFamily="serif">
-              宇
+            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize={lang === "zh" ? "12" : "9"} fontWeight="700" fontFamily="serif">
+              {lang === "zh" ? "宇" : "SP"}
             </text>
           </g>
         </svg>
@@ -366,8 +368,8 @@ export function IconicGuArt({
 
           <g transform="translate(172, 168)">
             <rect x="0" y="0" width="24" height="24" rx="3" fill="none" stroke="rgb(var(--rgb-cinnabar))" strokeWidth="1.4" />
-            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize="12" fontWeight="700" fontFamily="serif">
-              坚
+            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize={lang === "zh" ? "12" : "9"} fontWeight="700" fontFamily="serif">
+              {lang === "zh" ? "坚" : "WL"}
             </text>
           </g>
         </svg>
@@ -428,8 +430,8 @@ export function IconicGuArt({
 
           <g transform="translate(172, 168)">
             <rect x="0" y="0" width="24" height="24" rx="3" fill="none" stroke="rgb(var(--rgb-cinnabar))" strokeWidth="1.4" />
-            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize="12" fontWeight="700" fontFamily="serif">
-              胎
+            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize={lang === "zh" ? "12" : "9"} fontWeight="700" fontFamily="serif">
+              {lang === "zh" ? "胎" : "SF"}
             </text>
           </g>
         </svg>
@@ -487,8 +489,8 @@ export function IconicGuArt({
 
           <g transform="translate(172, 168)">
             <rect x="0" y="0" width="24" height="24" rx="3" fill="none" stroke="rgb(var(--rgb-cinnabar))" strokeWidth="1.4" />
-            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize="12" fontWeight="700" fontFamily="serif">
-              命
+            <text x="12" y="16" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize={lang === "zh" ? "12" : "9"} fontWeight="700" fontFamily="serif">
+              {lang === "zh" ? "命" : "FT"}
             </text>
           </g>
         </svg>
@@ -909,6 +911,274 @@ export function ManAndGuScaleSvg({ lang }: { lang: "en" | "zh" }) {
       <text x="224" y="92" textAnchor="middle" fill="rgb(var(--rgb-cinnabar))" fontSize="10" fontWeight="700">
         {lang === "zh" ? "蛊 · 天地真精" : "GU"}
       </text>
+    </svg>
+  );
+}
+
+/**
+ * Original Oriental ink-wash vector portraits & scene plates inspired by
+ * Gu Yue Fang Yuan's black robes, glowing Spring Autumn Cicada, and emerald
+ * Fixed Immortal Travel butterfly—100% vector, zero external image dependencies.
+ */
+export function FangYuanInkPlateSvg({
+  variant,
+  lang,
+}: {
+  variant: "cicada" | "fixed-travel" | "portrait";
+  lang: "en" | "zh";
+}) {
+  const uid = `fy-${variant}`;
+
+  return (
+    <svg
+      viewBox="0 0 320 400"
+      className="h-full w-full select-none"
+      aria-label={`Gu Yue Fang Yuan · ${variant}`}
+    >
+      <defs>
+        <linearGradient id={`${uid}-bg`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor={variant === "fixed-travel" ? "#1E2624" : "#151413"} />
+          <stop offset="55%" stopColor={variant === "portrait" ? "#262523" : "#1B1917"} />
+          <stop offset="100%" stopColor="#0E0D0C" />
+        </linearGradient>
+        <radialGradient id={`${uid}-aura`} cx="50%" cy={variant === "portrait" ? "34%" : "64%"} r="46%">
+          <stop
+            offset="0%"
+            stopColor={
+              variant === "fixed-travel"
+                ? "#7DF0BE"
+                : variant === "cicada"
+                ? "#F6E2B3"
+                : "#C83E37"
+            }
+            stopOpacity={variant === "portrait" ? "0.14" : "0.45"}
+          />
+          <stop offset="55%" stopColor="#5BA890" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${uid}-robe`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#272524" />
+          <stop offset="50%" stopColor="#171615" />
+          <stop offset="100%" stopColor="#0B0A0A" />
+        </linearGradient>
+        <linearGradient id={`${uid}-skin`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#E6DFD3" />
+          <stop offset="100%" stopColor="#BEB5A7" />
+        </linearGradient>
+        <filter id={`${uid}-glow`} x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {/* Atmospheric Ink Background */}
+      <rect x="0" y="0" width="320" height="400" fill={`url(#${uid}-bg)`} />
+      <rect x="0" y="0" width="320" height="400" fill={`url(#${uid}-aura)`} />
+
+      {/* Distant Misty Mountain Silhouettes & Pines (especially for Fixed Immortal Travel) */}
+      <path
+        d="M0 245 L58 178 L112 224 L176 160 L248 214 L320 172 L320 310 L0 310 Z"
+        fill="#242C29"
+        fillOpacity={variant === "fixed-travel" ? "0.48" : "0.22"}
+      />
+      {variant === "fixed-travel" && (
+        <g fill="#19211E" opacity="0.65">
+          <polygon points="28,310 42,248 56,310" />
+          <polygon points="48,310 60,262 72,310" />
+          <polygon points="266,310 282,252 298,310" />
+        </g>
+      )}
+
+      {/* Ink Brush Radiance Streaks for Cicada Chiaroscuro */}
+      {variant === "cicada" && (
+        <g stroke="#EFE4CF" strokeOpacity="0.22" strokeLinecap="round">
+          {[-68, -48, -30, -14, 0, 16, 34, 52, 70].map((deg, idx) => {
+            const rad = ((deg - 90) * Math.PI) / 180;
+            const x2 = 160 + Math.cos(rad) * (75 + (idx % 3) * 22);
+            const y2 = 258 + Math.sin(rad) * (75 + (idx % 3) * 22);
+            return (
+              <line
+                key={deg}
+                x1="160"
+                y1="258"
+                x2={x2}
+                y2={y2}
+                strokeWidth={idx % 2 === 0 ? "1.3" : "0.8"}
+              />
+            );
+          })}
+        </g>
+      )}
+
+      {/* Long Ink-Black Hair Back Layer */}
+      <path
+        d="M160 44 C112 44, 88 92, 82 170 C76 244, 56 320, 40 398 L280 398 C264 320, 244 244, 238 170 C232 92, 208 44, 160 44 Z"
+        fill="#0D0C0C"
+      />
+
+      {/* Flowing Black Hanfu Robes & Crossed Collar */}
+      <path
+        d="M98 184 Q160 198 222 184 L286 400 L34 400 Z"
+        fill={`url(#${uid}-robe)`}
+        stroke="#36322E"
+        strokeWidth="1"
+      />
+      {/* Inner White/Jade Collar Trim (fixed-travel) or Dark Overlap */}
+      <path
+        d="M126 178 L160 228 L194 178 L184 174 L160 210 L136 174 Z"
+        fill={variant === "fixed-travel" ? "#D8D2C5" : "#24211E"}
+        opacity="0.9"
+      />
+      {/* Robe Diagonal Fold & Sash */}
+      <path
+        d="M126 178 L196 310 M194 178 L118 335"
+        fill="none"
+        stroke="#3D3833"
+        strokeWidth="1.4"
+        opacity="0.7"
+      />
+      <path
+        d="M106 340 Q160 352 214 340 L218 358 Q160 368 102 358 Z"
+        fill="#1F2B28"
+        opacity={variant === "fixed-travel" ? "0.9" : "0.45"}
+      />
+
+      {/* Neck & Pale Composed Face */}
+      <path d="M144 148 L144 192 L160 208 L176 192 L176 148 Z" fill={`url(#${uid}-skin)`} opacity="0.88" />
+      <path
+        d="M132 92 C132 72, 188 72, 188 92 C189 124, 180 148, 160 158 C140 148, 131 124, 132 92 Z"
+        fill={`url(#${uid}-skin)`}
+      />
+
+      {/* Hair Parting & Side Locks Framing Face */}
+      <path
+        d="M160 54 C144 54, 128 66, 124 96 C120 132, 122 220, 114 290 C124 250, 128 164, 134 106 C140 86, 152 80, 160 74 C168 80, 180 86, 186 106 C192 164, 196 250, 206 290 C198 220, 200 132, 196 96 C192 66, 176 54, 160 54 Z"
+        fill="#0B0A0A"
+      />
+      {/* Delicate Loose Wisps */}
+      <path
+        d="M134 104 Q126 140 132 182 M186 104 Q194 140 188 182 M104 140 Q76 230 56 330 M216 140 Q244 230 264 330"
+        fill="none"
+        stroke="#22201E"
+        strokeWidth="1.2"
+        opacity="0.7"
+      />
+
+      {/* Calm Deep Obsidian Eyes, Brows & Indifferent Mouth */}
+      <g stroke="#181615" fill="none" strokeLinecap="round">
+        <path d="M138 107 L152 110" strokeWidth="1.3" opacity="0.8" />
+        <path d="M182 107 L168 110" strokeWidth="1.3" opacity="0.8" />
+        <path d="M138 116 Q145 113 152 116" strokeWidth="1.6" />
+        <path d="M168 116 Q175 113 182 116" strokeWidth="1.6" />
+        <ellipse cx="145" cy="117" rx="3.2" ry="2" fill="#121110" stroke="none" />
+        <ellipse cx="175" cy="117" rx="3.2" ry="2" fill="#121110" stroke="none" />
+        <path d="M160 118 L159 134 L162 135" strokeWidth="1" opacity="0.55" />
+        <path d="M153 144 Q160 143 167 144" strokeWidth="1.2" opacity="0.8" />
+      </g>
+
+      {/* Variant-Specific Foregrounds */}
+      {variant === "cicada" && (
+        <g>
+          {/* Open Palm Holding Glowing Spring Autumn Cicada */}
+          <path
+            d="M114 294 Q138 272 164 274 L198 278 Q210 282 204 292 L176 306 Q142 316 116 306 Z"
+            fill="#C7BFB2"
+            stroke="#2B2724"
+            strokeWidth="1.2"
+          />
+          <path d="M162 280 L198 283 M162 288 L194 290 M158 295 L186 297" stroke="#4D4640" strokeWidth="0.9" />
+          {/* Luminous Cicada */}
+          <g transform="translate(160, 256)" filter={`url(#${uid}-glow)`}>
+            <ellipse cx="0" cy="0" rx="20" ry="9" fill="#E8C476" fillOpacity="0.28" />
+            <path d="M-4 -2 C-20 -16, -28 -4, -14 6 Z" fill="#A6F0D8" fillOpacity="0.55" stroke="#E8C476" strokeWidth="1" />
+            <path d="M4 -2 C20 -16, 28 -4, 14 6 Z" fill="#A6F0D8" fillOpacity="0.55" stroke="#E8C476" strokeWidth="1" />
+            <ellipse cx="0" cy="1" rx="5.5" ry="12" fill="#3B2B1E" stroke="#E8C476" strokeWidth="1.2" />
+            <circle cx="-2.5" cy="-8" r="1.6" fill="#E34B42" />
+            <circle cx="2.5" cy="-8" r="1.6" fill="#E34B42" />
+          </g>
+        </g>
+      )}
+
+      {variant === "fixed-travel" && (
+        <g>
+          {/* Extended Palm Receiving Emerald Butterfly */}
+          <path
+            d="M122 288 Q154 296 184 282 L208 268 Q215 270 212 278 L192 298 Q162 314 126 302 Z"
+            fill="#CFC7B9"
+            stroke="#2D2926"
+            strokeWidth="1.1"
+          />
+          {/* Glowing Emerald Fixed Immortal Travel Butterfly */}
+          <g transform="translate(174, 246)" filter={`url(#${uid}-glow)`}>
+            <circle cx="0" cy="0" r="24" fill="#68BBA2" fillOpacity="0.32" />
+            <path d="M0 0 C-18 -24, -34 -10, -22 8 C-14 16, -4 10, 0 4 Z" fill="#8BF5CE" fillOpacity="0.82" stroke="#D7FFF0" strokeWidth="1" />
+            <path d="M0 0 C18 -24, 34 -10, 22 8 C14 16, 4 10, 0 4 Z" fill="#8BF5CE" fillOpacity="0.82" stroke="#D7FFF0" strokeWidth="1" />
+            <path d="M0 4 C-12 10, -16 24, -6 26 C-1 26, 0 14, 0 8 Z" fill="#5BA890" fillOpacity="0.8" />
+            <path d="M0 4 C12 10, 16 24, 6 26 C1 26, 0 14, 0 8 Z" fill="#5BA890" fillOpacity="0.8" />
+            <ellipse cx="0" cy="5" rx="2" ry="11" fill="#1F6A54" />
+          </g>
+
+          {/* Classical Vertical Calligraphy Accent */}
+          {lang === "zh" ? (
+            <g fill="#EAE3D5" fillOpacity="0.82" fontFamily="serif" fontSize="14" fontWeight="600">
+              {["荡", "魂", "山", "上", "石", "人", "泪"].map((ch, idx) => (
+                <text key={ch + idx} x="56" y={108 + idx * 20} textAnchor="middle">
+                  {ch}
+                </text>
+              ))}
+              {["定", "仙", "游", "走", "魔", "向", "北"].map((ch, idx) => (
+                <text key={ch + idx} x="32" y={128 + idx * 20} textAnchor="middle">
+                  {ch}
+                </text>
+              ))}
+            </g>
+          ) : (
+            <g fill="#EAE3D5" fillOpacity="0.65" fontFamily="monospace" fontSize="9" fontWeight="600" letterSpacing="0.16em">
+              <text x="36" y="120" textAnchor="middle" transform="rotate(-90 36 120)">
+                FIXED IMMORTAL TRAVEL
+              </text>
+              <text x="56" y="164" textAnchor="middle" transform="rotate(-90 56 164)">
+                RANK VI · SPACE PATH
+              </text>
+            </g>
+          )}
+        </g>
+      )}
+
+      {variant === "portrait" && (
+        <g>
+          {/* Subtle Floating Ink Mist + Cinnabar Seal */}
+          <path
+            d="M36 290 Q110 264 168 286 T292 276"
+            fill="none"
+            stroke="#C83E37"
+            strokeOpacity="0.28"
+            strokeWidth="1.4"
+          />
+          <g transform="translate(30, 32)">
+            <rect x="0" y="0" width="26" height="26" rx="4" fill="#AE2F29" fillOpacity="0.18" stroke="#C83E37" strokeWidth="1.4" />
+            <text x="13" y="18" textAnchor="middle" fill="#E87A72" fontSize="13" fontWeight="700" fontFamily="serif">
+              {lang === "zh" ? "魔" : "FY"}
+            </text>
+          </g>
+        </g>
+      )}
+
+      {/* Archival Inner Hairline Border */}
+      <rect
+        x="10"
+        y="10"
+        width="300"
+        height="380"
+        rx="10"
+        fill="none"
+        stroke="#E8C476"
+        strokeOpacity="0.16"
+        strokeWidth="1"
+      />
     </svg>
   );
 }

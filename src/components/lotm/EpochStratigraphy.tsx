@@ -20,14 +20,14 @@ const STRATA_TONES = [
 ];
 
 const DEPTH_LABELS = [
-  "0m · 1349",
-  "-400m · 4th",
-  "-900m · 3rd",
-  "-1.5km · 2nd",
-  "-2.4km · 1st",
+  { en: "0m · 1349", zh: "地表 · 1349年" },
+  { en: "-400m · 4th", zh: "-400m · 第四纪" },
+  { en: "-900m · 3rd", zh: "-900m · 第三纪" },
+  { en: "-1.5km · 2nd", zh: "-1.5km · 第二纪" },
+  { en: "-2.4km · 1st", zh: "-2.4km · 第一纪" },
 ];
 
-function EpochIllustration({ type }: { type: string }) {
+function EpochIllustration({ type, lang }: { type: string; lang: "en" | "zh" }) {
   if (type === "chaos") {
     return (
       <svg viewBox="0 0 260 120" className="h-28 w-full">
@@ -40,7 +40,9 @@ function EpochIllustration({ type }: { type: string }) {
         <line x1="130" y1="86" x2="148" y2="108" stroke="#E8C476" strokeWidth="1.5" />
         <circle cx="130" cy="36" r="3" fill="#F6DDA0" />
         <text x="16" y="22" fill="#D8B979" fontSize="9.5" fontFamily="monospace">
-          CHERNOBYL RUIN · PRE-CATACLYSM EARTH
+          {lang === "zh"
+            ? "切尔诺贝利遗迹 · 灾变前地球"
+            : "CHERNOBYL RUIN · PRE-CATACLYSM EARTH"}
         </text>
       </svg>
     );
@@ -54,7 +56,9 @@ function EpochIllustration({ type }: { type: string }) {
         <path d="M135 48 L135 84 M118 58 L152 58 M135 84 L122 106 M135 84 L148 106" stroke="#E8C476" strokeWidth="1.6" />
         <path d="M195 95 L208 55 L220 95 M202 74 L214 74" fill="none" stroke="#9DE2EE" strokeWidth="1.4" />
         <text x="16" y="22" fill="#E8C476" fontSize="9.5" fontFamily="monospace">
-          ANCIENT RACES &amp; SLAVE HUMANITY
+          {lang === "zh"
+            ? "八大古神种族与被奴役的人类"
+            : "ANCIENT RACES & SLAVE HUMANITY"}
         </text>
       </svg>
     );
@@ -78,7 +82,9 @@ function EpochIllustration({ type }: { type: string }) {
           </g>
         ))}
         <text x="16" y="104" fill="#E8C476" fontSize="9.5" fontFamily="monospace">
-          GOLD RINGS = 3 ANGELS AT FEAST OF BETRAYAL
+          {lang === "zh"
+            ? "金环 = 背叛盛宴中分食太阳神的三位天使"
+            : "GOLD RINGS = 3 ANGELS AT FEAST OF BETRAYAL"}
         </text>
       </svg>
     );
@@ -91,7 +97,9 @@ function EpochIllustration({ type }: { type: string }) {
         <polygon points="110,86 130,32 150,86" fill="none" stroke="#D95850" strokeWidth="1.8" />
         <polygon points="170,86 190,40 210,86" fill="none" stroke="#A795EF" strokeWidth="1.6" />
         <text x="16" y="22" fill="#E8C476" fontSize="9.5" fontFamily="monospace">
-          FOUR EMPERORS &amp; HIDDEN MAUSOLEUMS
+          {lang === "zh"
+            ? "四皇之战与秘密黑皇帝陵寝"
+            : "FOUR EMPERORS & HIDDEN MAUSOLEUMS"}
         </text>
       </svg>
     );
@@ -103,7 +111,9 @@ function EpochIllustration({ type }: { type: string }) {
       <circle cx="130" cy="60" r="18" fill="#22466E" stroke="#7BAEEB" strokeWidth="1.5" />
       <path d="M90 36 L112 46 M174 42 L152 52 M168 88 L148 74" stroke="#E86C65" strokeWidth="1.8" />
       <text x="14" y="20" fill="#F2948D" fontSize="9.5" fontFamily="monospace">
-        ASTRAL BARRIER · CRACKING YEAR BY YEAR
+        {lang === "zh"
+          ? "星界世界屏障 · 逐年崩裂中"
+          : "ASTRAL BARRIER · CRACKING YEAR BY YEAR"}
       </text>
     </svg>
   );
@@ -221,22 +231,17 @@ export function EpochStratigraphy() {
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span className="hidden w-24 shrink-0 font-mono text-xs text-ink-muted sm:inline-block">
-                        {DEPTH_LABELS[idx]}
+                        {lang === "zh" ? DEPTH_LABELS[idx].zh : DEPTH_LABELS[idx].en}
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold">
                           <span>{lang === "zh" && epZh ? epZh.number : epoch.number}</span>
                           <span className="text-ink-muted sm:hidden">
-                            · {DEPTH_LABELS[idx]}
+                            · {lang === "zh" ? DEPTH_LABELS[idx].zh : DEPTH_LABELS[idx].en}
                           </span>
                         </div>
                         <div className="mt-0.5 truncate font-cinzel text-base font-semibold text-ink">
                           {lang === "zh" && epZh ? epZh.name : epoch.name}
-                          {lang === "zh" && (
-                            <span className="ml-1.5 text-xs font-normal text-ink-secondary">
-                              ({epoch.name})
-                            </span>
-                          )}
                         </div>
                       </div>
                     </div>
@@ -265,11 +270,6 @@ export function EpochStratigraphy() {
                       ? LOTM_EPOCHS_ZH[activeEpoch.id]?.number ?? activeEpoch.number
                       : activeEpoch.number}
                   </span>
-                  {lang === "zh" && (
-                    <span className="text-xs font-medium text-ink-muted">
-                      {activeEpoch.name}
-                    </span>
-                  )}
                 </div>
 
                 <h3 className="mt-2 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
@@ -279,7 +279,7 @@ export function EpochStratigraphy() {
                 </h3>
 
                 <div className="mt-4 overflow-hidden rounded-xl border border-line/15">
-                  <EpochIllustration type={activeEpoch.eraIconType} />
+                  <EpochIllustration type={activeEpoch.eraIconType} lang={lang} />
                 </div>
 
                 <div className="mt-5 rounded-xl border border-cinnabar/25 bg-cinnabar/8 p-4">
@@ -357,11 +357,6 @@ export function EpochStratigraphy() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-cinzel text-base font-bold text-ink">
                     {lang === "zh" ? activeDeity.zhName : activeDeity.name}
-                    {lang === "zh" && (
-                      <span className="ml-1.5 text-xs font-normal text-gold">
-                        ({activeDeity.name})
-                      </span>
-                    )}
                   </span>
                   <span className="rounded-full border border-line/12 bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-muted">
                     {lang === "zh"

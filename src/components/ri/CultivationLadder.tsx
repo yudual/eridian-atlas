@@ -25,7 +25,9 @@ const TRIBULATION_LEDGER = [
     heavenly: "100 yrs",
     zhHeavenly: "百年一天劫",
     grand: "—",
+    zhGrand: "—",
     myriad: "—",
+    zhMyriad: "—",
   },
   {
     rank: "Rank 7",
@@ -35,7 +37,9 @@ const TRIBULATION_LEDGER = [
     heavenly: "50 yrs",
     zhHeavenly: "五十年",
     grand: "100 yrs",
+    zhGrand: "百年一浩劫",
     myriad: "—",
+    zhMyriad: "—",
   },
   {
     rank: "Rank 8",
@@ -45,7 +49,9 @@ const TRIBULATION_LEDGER = [
     heavenly: "10 yrs",
     zhHeavenly: "十年",
     grand: "50 yrs",
+    zhGrand: "五十年",
     myriad: "100 yrs",
+    zhMyriad: "百年一万劫",
   },
   {
     rank: "Rank 9",
@@ -55,9 +61,18 @@ const TRIBULATION_LEDGER = [
     heavenly: "—",
     zhHeavenly: "—",
     grand: "10 yrs",
+    zhGrand: "十年一浩劫",
     myriad: "50 yrs (Chaotic 100 yrs)",
+    zhMyriad: "五十年万劫 · 百年混沌大难",
   },
 ];
+
+const RANK_TRIBULATION_ZH: Record<number, string> = {
+  6: "十年一地灾 · 百年一天劫",
+  7: "十年一地灾 · 五十年一天劫 · 百年一浩劫",
+  8: "十年一天劫 · 五十年一浩劫 · 百年一万劫",
+  9: "十年一浩劫 · 五十年一万劫 · 百年一混沌大难",
+};
 
 export function CultivationLadder() {
   const { playStone, playTick } = useSound();
@@ -194,7 +209,7 @@ export function CultivationLadder() {
                               : `Rank ${r.rank} · ${r.title}`}
                           </div>
                           <div className="truncate text-xs text-ink-muted">
-                            {lang === "zh" ? r.title : r.essenceColor}
+                            {lang === "zh" ? rZh?.realm : r.essenceColor}
                           </div>
                         </div>
                       </div>
@@ -284,7 +299,11 @@ export function CultivationLadder() {
                       {activeRank.tribulationNote && (
                         <div className="mt-3.5 inline-flex items-center gap-2 rounded-lg border border-cinnabar/25 bg-cinnabar/10 px-3 py-1.5 text-xs font-medium text-cinnabar">
                           <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
-                          <span>{activeRank.tribulationNote}</span>
+                          <span>
+                            {lang === "zh"
+                              ? RANK_TRIBULATION_ZH[activeRank.rank] ?? activeRank.tribulationNote
+                              : activeRank.tribulationNote}
+                          </span>
                         </div>
                       )}
                     </m.div>
@@ -438,9 +457,7 @@ export function CultivationLadder() {
                             </span>
                           </div>
                           <div className="mt-0.5 text-xs text-ink-muted">
-                            {lang === "zh" && vZh
-                              ? `${activeVenerable.name} · ${vZh.era}`
-                              : activeVenerable.era}
+                            {lang === "zh" && vZh ? vZh.era : activeVenerable.era}
                           </div>
                         </div>
                       </div>
@@ -580,8 +597,12 @@ export function CultivationLadder() {
                         <td className="py-3 px-3 text-ink-secondary">
                           {lang === "zh" ? row.zhHeavenly : row.heavenly}
                         </td>
-                        <td className="py-3 px-3 text-cinnabar font-medium">{row.grand}</td>
-                        <td className="py-3 pl-3 text-gold font-medium">{row.myriad}</td>
+                        <td className="py-3 px-3 text-cinnabar font-medium">
+                          {lang === "zh" ? row.zhGrand : row.grand}
+                        </td>
+                        <td className="py-3 pl-3 text-gold font-medium">
+                          {lang === "zh" ? row.zhMyriad : row.myriad}
+                        </td>
                       </tr>
                     ))}
                   </tbody>

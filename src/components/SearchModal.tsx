@@ -24,6 +24,23 @@ import {
   RI_CULTURE_MEMES,
   VENERABLES,
 } from "@/data/ri";
+import {
+  LOTM_CULTURE_ZH,
+  LOTM_DEITIES_ZH,
+  LOTM_EPOCHS_ZH,
+  LOTM_PATHWAYS_ZH,
+  LOTM_REL_NODES_ZH,
+  LOTM_SEFIROT_ZH,
+  LOTM_TAROT_ZH,
+  RI_MEMES_ZH,
+  RI_MOMENTS_ZH,
+  RI_PARABLES_ZH,
+  RI_RANKS_ZH,
+  RI_REGIONS_ZH,
+  RI_TIMELINE_ZH,
+  RI_VENERABLES_ZH,
+  TIER_ZH,
+} from "@/data/zh-lore";
 import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
 import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -35,8 +52,10 @@ interface SearchEntry {
   title: string;
   zhTitle?: string;
   subtitle: string;
+  zhSubtitle?: string;
   novel: "Lord of the Mysteries" | "Reverend Insanity";
   category: string;
+  zhCategory?: string;
   accentColor: string;
   baseRoute: string;
   hash: string;
@@ -110,13 +129,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     const items: SearchEntry[] = [];
 
     for (const p of PATHWAYS) {
+      const pZh = LOTM_PATHWAYS_ZH[p.id];
       items.push({
         id: `lotm-pathway-${p.id}`,
         title: `${p.name} Pathway`,
-        zhTitle: p.zhName,
+        zhTitle: `${pZh?.name ?? p.zhName}途径`,
         subtitle: `${p.archetype} · ${p.shortRole}`,
+        zhSubtitle: `${pZh?.archetype ?? p.archetype} · ${pZh?.shortRole ?? p.shortRole}`,
         novel: "Lord of the Mysteries",
         category: "Pathway",
+        zhCategory: "途径",
         accentColor: p.color,
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "pathways",
@@ -132,8 +154,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           title: `Seq ${s.seq}: ${s.name}`,
           zhTitle: `序列 ${s.seq} · ${s.zhName}`,
           subtitle: `${p.name} · ${s.tier}`,
+          zhSubtitle: `${pZh?.name ?? p.zhName}途径 · ${TIER_ZH[s.tier]}`,
           novel: "Lord of the Mysteries",
           category: `Seq ${s.seq}`,
+          zhCategory: `序列 ${s.seq}`,
           accentColor: p.color,
           baseRoute: "/novels/lord-of-the-mysteries",
           hash: "pathways",
@@ -147,13 +171,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const s of SEFIROT) {
+      const sZh = LOTM_SEFIROT_ZH[s.id];
       items.push({
         id: `lotm-sefirah-${s.id}`,
         title: s.name,
-        zhTitle: s.zhName,
+        zhTitle: sZh?.name ?? s.zhName,
         subtitle: `${s.domain} · ${s.pillarStatus}`,
+        zhSubtitle: `${sZh?.domain ?? s.domain} · ${sZh?.pillarStatus ?? s.pillarStatus}`,
         novel: "Lord of the Mysteries",
         category: "Sefirah",
+        zhCategory: "源质",
         accentColor: s.color,
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "sefirot",
@@ -165,13 +192,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const e of EPOCHS) {
+      const eZh = LOTM_EPOCHS_ZH[e.id];
       items.push({
         id: `lotm-epoch-${e.id}`,
         title: `${e.number}: ${e.name}`,
-        zhTitle: e.zhName,
+        zhTitle: `${eZh?.number ?? e.number} · ${eZh?.name ?? e.zhName}`,
         subtitle: e.keyEvent,
+        zhSubtitle: eZh?.keyEvent ?? e.keyEvent,
         novel: "Lord of the Mysteries",
         category: "Epoch",
+        zhCategory: "纪元",
         accentColor: "#DFC180",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "epochs",
@@ -183,13 +213,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const d of ORTHODOX_DEITIES) {
+      const dZh = LOTM_DEITIES_ZH[d.name];
       items.push({
         id: `lotm-deity-${d.name}`,
         title: d.name,
         zhTitle: d.zhName,
         subtitle: `${d.pathway} Pathway`,
+        zhSubtitle: dZh?.pathway ?? d.pathway,
         novel: "Lord of the Mysteries",
         category: "Deity",
+        zhCategory: "神灵",
         accentColor: d.betrayedASG ? "#DFC180" : "#9DE2EE",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "epochs",
@@ -201,13 +234,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const tItem of TAROT_CLUB) {
+      const tZh = LOTM_TAROT_ZH[tItem.id];
       items.push({
         id: `lotm-tarot-${tItem.id}`,
         title: `${tItem.codename} — Tarot Club`,
         zhTitle: `${tItem.zhCodename} · 塔罗会`,
         subtitle: `${tItem.pathway} · ${tItem.faction}`,
+        zhSubtitle: `${tZh?.pathway ?? tItem.pathway} · ${tZh?.faction ?? tItem.faction}`,
         novel: "Lord of the Mysteries",
         category: "Tarot",
+        zhCategory: "塔罗会",
         accentColor: "#DFC180",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "tarot-club",
@@ -219,13 +255,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const r of RELATIONSHIP_NODES) {
+      const rZh = LOTM_REL_NODES_ZH[r.id];
       items.push({
         id: `lotm-rel-${r.id}`,
         title: `${r.name} (${r.relationLabel})`,
-        zhTitle: r.zhName,
+        zhTitle: `${rZh?.name ?? r.zhName}（${rZh?.relationLabel ?? r.relationLabel}）`,
         subtitle: `${r.role} · ${r.pathway}`,
+        zhSubtitle: `${rZh?.role ?? r.role} · ${rZh?.pathway ?? r.pathway}`,
         novel: "Lord of the Mysteries",
         category: "Character",
+        zhCategory: "人物",
         accentColor:
           r.relationToKlein === "nemesis"
             ? "#E85D5D"
@@ -242,13 +281,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const c of CULTURE_ENTRIES) {
+      const cZh = LOTM_CULTURE_ZH[c.id];
       items.push({
         id: `lotm-culture-${c.id}`,
         title: c.title,
-        zhTitle: c.zhTerm,
+        zhTitle: cZh?.title ?? c.zhTerm,
         subtitle: `${c.tag} · ${c.sourceVol}`,
+        zhSubtitle: `${cZh?.tag ?? c.tag} · ${cZh?.sourceVol ?? c.sourceVol}`,
         novel: "Lord of the Mysteries",
         category: "Culture",
+        zhCategory: "圈内文化",
         accentColor: "#DFC180",
         baseRoute: "/novels/lord-of-the-mysteries",
         hash: "culture",
@@ -260,13 +302,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const r of GU_RANKS) {
+      const rZh = RI_RANKS_ZH[r.rank];
       items.push({
         id: `ri-rank-${r.rank}`,
         title: `Rank ${r.rank} · ${r.title}`,
         zhTitle: r.zhTitle,
         subtitle: `${r.realm} · ${r.capacity}`,
+        zhSubtitle: `${rZh?.realm ?? r.realm} · ${rZh?.capacity ?? r.capacity}`,
         novel: "Reverend Insanity",
         category: `Rank ${r.rank}`,
+        zhCategory: `${r.rank}转`,
         accentColor: r.essenceHex,
         baseRoute: "/novels/reverend-insanity",
         hash: "nine-ranks",
@@ -278,13 +323,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const v of VENERABLES) {
+      const vZh = RI_VENERABLES_ZH[v.name];
       items.push({
         id: `ri-ven-${v.name}`,
         title: v.name,
-        zhTitle: v.zhName,
+        zhTitle: vZh?.name ?? v.zhName,
         subtitle: `${v.alignment} · ${v.path}`,
+        zhSubtitle: `${vZh?.alignment ?? v.alignment} · ${vZh?.path ?? v.path}`,
         novel: "Reverend Insanity",
         category: "Venerable",
+        zhCategory: "尊者",
         accentColor: v.alignment === "Demonic" ? "#C84B43" : "#5BA890",
         baseRoute: "/novels/reverend-insanity",
         hash: "nine-ranks",
@@ -301,8 +349,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         title: gu.name,
         zhTitle: gu.zhName,
         subtitle: `${gu.rank} · ${gu.path}`,
+        zhSubtitle: `${gu.zhRank} · ${gu.zhPath}`,
         novel: "Reverend Insanity",
         category: "Iconic Gu",
+        zhCategory: "名蛊",
         accentColor: gu.accent,
         baseRoute: "/novels/reverend-insanity",
         hash: "gu-system",
@@ -319,8 +369,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         title: poem.title,
         zhTitle: poem.zhTitle,
         subtitle: poem.chapterRef,
+        zhSubtitle: poem.zhChapterRef,
         novel: "Reverend Insanity",
         category: "Poem",
+        zhCategory: "诗词",
         accentColor: "#C83E37",
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
@@ -332,13 +384,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const m of FANG_YUAN_MOMENTS) {
+      const mZh = RI_MOMENTS_ZH[m.id];
       items.push({
         id: `ri-moment-${m.id}`,
         title: m.title,
-        zhTitle: m.zhTitle,
+        zhTitle: mZh?.title ?? m.zhTitle,
         subtitle: m.guName,
+        zhSubtitle: mZh?.guName ?? m.guName,
         novel: "Reverend Insanity",
         category: "Fang Yuan",
+        zhCategory: "方源",
         accentColor: "#C84B43",
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
@@ -350,13 +405,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const tl of FANG_YUAN_TIMELINE) {
+      const tlZh = RI_TIMELINE_ZH[tl.id];
       items.push({
         id: `ri-tl-${tl.id}`,
         title: tl.title,
-        zhTitle: tl.zhTitle,
+        zhTitle: tlZh?.title ?? tl.zhTitle,
         subtitle: `${tl.era} · ${tl.rank}`,
+        zhSubtitle: `${tlZh?.era ?? tl.era} · ${tlZh?.rank ?? tl.rank}`,
         novel: "Reverend Insanity",
         category: "Timeline",
+        zhCategory: "编年史",
         accentColor: "#C84B43",
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
@@ -368,13 +426,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const reg of FIVE_REGIONS) {
+      const regZh = RI_REGIONS_ZH[reg.id];
       items.push({
         id: `ri-region-${reg.id}`,
         title: reg.name,
         zhTitle: reg.zhName,
         subtitle: `${reg.terrain} · ${reg.rulingPower}`,
+        zhSubtitle: `${regZh?.terrain ?? reg.terrain} · ${regZh?.rulingPower ?? reg.rulingPower}`,
         novel: "Reverend Insanity",
         category: "Region",
+        zhCategory: "五域",
         accentColor: reg.color,
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
@@ -386,13 +447,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const p of REN_ZU_PARABLES) {
+      const pZh = RI_PARABLES_ZH[p.id];
       items.push({
         id: `ri-parable-${p.id}`,
         title: p.title,
-        zhTitle: p.zhTitle,
+        zhTitle: pZh?.title ?? p.zhTitle,
         subtitle: p.guFeatured,
+        zhSubtitle: pZh?.guFeatured ?? p.guFeatured,
         novel: "Reverend Insanity",
         category: "Ren Zu",
+        zhCategory: "人祖传",
         accentColor: "#5BA890",
         baseRoute: "/novels/reverend-insanity",
         hash: "fang-yuan",
@@ -404,13 +468,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
 
     for (const rm of RI_CULTURE_MEMES) {
+      const rmZh = RI_MEMES_ZH[rm.id];
       items.push({
         id: `ri-culture-${rm.id}`,
         title: rm.title,
-        zhTitle: rm.zhTerm,
+        zhTitle: rmZh?.title ?? rm.zhTerm,
         subtitle: rm.tag,
+        zhSubtitle: rmZh?.tag ?? rm.tag,
         novel: "Reverend Insanity",
         category: "Culture",
+        zhCategory: "读者文化",
         accentColor: "#C84B43",
         baseRoute: "/novels/reverend-insanity",
         hash: "culture",
@@ -535,7 +602,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     const locked = !isRevealed(item.spoilerLevel);
     const primaryTitle =
       lang === "zh" && item.zhTitle ? item.zhTitle : item.title;
-    const secondaryTitle = lang === "zh" ? item.title : undefined;
+    const primarySubtitle =
+      lang === "zh" && item.zhSubtitle ? item.zhSubtitle : item.subtitle;
+    const primaryCategory =
+      lang === "zh" && item.zhCategory ? item.zhCategory : item.category;
 
     return (
       <button
@@ -558,11 +628,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               <span className="truncate text-[15px] font-medium text-ink">
                 <HighlightMatch text={primaryTitle} query={query} />
               </span>
-              {secondaryTitle && (
-                <span className="hidden truncate text-xs text-ink-muted sm:inline">
-                  {secondaryTitle}
-                </span>
-              )}
             </div>
             <p className="mt-0.5 flex items-center gap-1.5 truncate text-[13px] text-ink-secondary">
               {locked ? (
@@ -571,7 +636,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                   <span>{t("Spoiler shielded", "防剧透已遮罩")}</span>
                 </>
               ) : (
-                <HighlightMatch text={item.subtitle} query={query} />
+                <HighlightMatch text={primarySubtitle} query={query} />
               )}
             </p>
           </div>
@@ -579,7 +644,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
         <div className="flex shrink-0 items-center gap-2">
           <span className="rounded-md border border-line/10 bg-surface px-2 py-0.5 text-xs text-ink-muted">
-            {item.category}
+            {primaryCategory}
           </span>
           <ArrowUpRight className="h-4 w-4 text-ink-muted transition group-hover:text-ink" />
         </div>

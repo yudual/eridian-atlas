@@ -285,11 +285,11 @@ export function Navbar() {
             >
               <Languages className="h-3.5 w-3.5 shrink-0" />
               <span className={lang === "zh" ? "text-ink" : "opacity-55"}>
-                中
+                {t("ZH", "中")}
               </span>
               <span className="opacity-30">/</span>
               <span className={lang === "en" ? "text-ink" : "opacity-55"}>
-                EN
+                {t("EN", "英")}
               </span>
             </button>
           </div>

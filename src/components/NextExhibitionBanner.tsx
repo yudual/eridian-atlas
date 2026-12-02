@@ -43,11 +43,8 @@ export function NextExhibitionBanner({ target }: NextExhibitionBannerProps) {
             </span>
             <h3 className="mt-2 font-cinzel text-2xl font-bold text-ink sm:text-3xl">
               {isTargetRi
-                ? t("Reverend Insanity", "蛊真人 · Reverend Insanity")
-                : t(
-                    "Lord of the Mysteries",
-                    "诡秘之主 · Lord of the Mysteries"
-                  )}
+                ? t("Reverend Insanity", "蛊真人")
+                : t("Lord of the Mysteries", "诡秘之主")}
             </h3>
             <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
               {isTargetRi

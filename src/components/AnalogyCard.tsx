@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface AnalogyCardProps {
   label?: string;
@@ -15,6 +18,7 @@ export function AnalogyCard({
   theme = "lotm",
   className = "",
 }: AnalogyCardProps) {
+  const { t } = useLanguage();
   const isRi = theme === "ri";
 
   return (
@@ -39,7 +43,9 @@ export function AnalogyCard({
           {label}
         </span>
         {isRi && (
-          <span className="text-xs font-semibold text-cinnabar/80">蛊</span>
+          <span className="text-xs font-semibold text-cinnabar/80">
+            {t("GU", "蛊")}
+          </span>
         )}
       </div>
 
