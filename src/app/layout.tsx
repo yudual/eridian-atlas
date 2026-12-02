@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SpoilerProvider } from "@/context/SpoilerContext";
@@ -29,6 +29,13 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#08090D",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -84,11 +91,11 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen bg-[#08090D] font-sans text-[#F4F1EA] antialiased selection:bg-gold/30 selection:text-gold-bright">
+      <body className="min-h-[100dvh] bg-[#08090D] font-sans text-[#F4F1EA] antialiased selection:bg-gold/30 selection:text-gold-bright">
         <SoundProvider>
           <SpoilerProvider>
             <Navbar />
-            <main className="min-h-[calc(100vh-4rem)]">{children}</main>
+            <main className="min-h-[calc(100dvh-4rem)]">{children}</main>
             <Footer />
             <BackToTop />
           </SpoilerProvider>

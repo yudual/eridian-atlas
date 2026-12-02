@@ -68,16 +68,16 @@ export function TarotTable() {
   return (
     <section
       id="tarot-club"
-      className="relative bg-gradient-to-b from-[#08090D] via-[#0E1019] to-[#08090D] pb-20 sm:pb-24"
+      className="relative bg-gradient-to-b from-[#08090D] via-[#0E1019] to-[#08090D] pb-14 sm:pb-24"
     >
-      <div className="hairline-divider mb-20 sm:mb-24" />
+      <div className="hairline-divider mb-12 sm:mb-24" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
               05 · ABOVE THE GREY FOG
             </span>
-            <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
+            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
               Tarot Club &amp; Character Constellation
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
@@ -87,14 +87,14 @@ export function TarotTable() {
           </div>
 
           {/* Dual View Switcher */}
-          <div className="inline-flex w-fit items-center gap-1 rounded-full border border-white/15 bg-[#0B0D14] p-1">
+          <div className="flex w-full items-center gap-1 rounded-full border border-white/15 bg-[#0B0D14] p-1 sm:inline-flex sm:w-fit">
             <button
               type="button"
               onClick={() => {
                 playTick();
                 setViewMode("table");
               }}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition ${
+              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 font-mono text-[10.5px] uppercase tracking-wider transition sm:flex-none sm:px-4 sm:py-1.5 sm:text-[11px] ${
                 viewMode === "table"
                   ? "bg-gold/20 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.28)]"
                   : "text-[#8E93A4] hover:text-white"
@@ -109,7 +109,7 @@ export function TarotTable() {
                 playChime();
                 setViewMode("map");
               }}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition ${
+              className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 font-mono text-[10.5px] uppercase tracking-wider transition sm:flex-none sm:px-4 sm:py-1.5 sm:text-[11px] ${
                 viewMode === "map"
                   ? "bg-gold/20 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.28)]"
                   : "text-[#8E93A4] hover:text-white"
@@ -127,9 +127,9 @@ export function TarotTable() {
             onSelectNode={setSelectedRelId}
           />
         ) : (
-          <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
+          <div className="mt-8 grid items-center gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
             {/* Left: Symmetric 1+4+4+1 Bronze Long Table */}
-            <div className="surface-stage relative overflow-hidden rounded-2xl p-6 sm:p-8 lg:col-span-7">
+            <div className="surface-stage relative overflow-hidden rounded-2xl p-4 sm:p-8 lg:col-span-7">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(232,196,118,0.12),transparent_65%)]"
@@ -140,7 +140,7 @@ export function TarotTable() {
                 <button
                   type="button"
                   onClick={() => handleSelectSeat(headSeat)}
-                  className={`flex flex-col items-center rounded-lg border px-5 py-2.5 transition-all ${
+                  className={`flex flex-col items-center rounded-lg border px-4 py-2 transition-all sm:px-5 sm:py-2.5 ${
                     selectedId === headSeat.id
                       ? "border-gold bg-gold/15 shadow-[0_0_28px_rgba(232,196,118,0.28)]"
                       : "border-white/15 bg-[#11141E]/80 hover:border-gold/50"
@@ -149,14 +149,14 @@ export function TarotTable() {
                   <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-gold">
                     Head Seat · Ruler
                   </span>
-                  <span className="mt-0.5 font-cinzel text-sm font-bold text-white">
+                  <span className="mt-0.5 font-cinzel text-xs font-bold text-white sm:text-sm">
                     {headSeat.codename} ({headSeat.zhCodename})
                   </span>
                 </button>
 
                 {/* Table + Symmetric 4 Left & 4 Right Chairs */}
-                <div className="my-4 grid w-full max-w-xl grid-cols-12 items-stretch gap-3">
-                  <div className="col-span-4 flex flex-col justify-between gap-2.5">
+                <div className="my-3.5 grid w-full max-w-xl grid-cols-[1fr_44px_1fr] items-stretch gap-2 sm:my-4 sm:grid-cols-12 sm:gap-3">
+                  <div className="flex flex-col justify-between gap-2 sm:col-span-4 sm:gap-2.5">
                     {leftSeats.map((seat) => {
                       const active = seat.id === selectedId;
                       return (
@@ -164,16 +164,16 @@ export function TarotTable() {
                           key={seat.id}
                           type="button"
                           onClick={() => handleSelectSeat(seat)}
-                          className={`rounded-md border px-2.5 py-2 text-left transition ${
+                          className={`rounded-md border px-2 py-2 text-left transition sm:px-2.5 ${
                             active
                               ? "border-gold bg-gold/15 text-gold-bright shadow-[0_0_18px_rgba(232,196,118,0.2)]"
                               : "border-white/10 bg-[#10131C]/80 text-[#C8C4BA] hover:border-white/30"
                           }`}
                         >
-                          <div className="font-cinzel text-xs font-semibold">
+                          <div className="font-cinzel text-[11px] font-semibold leading-tight sm:text-xs">
                             {seat.codename}
                           </div>
-                          <div className="font-mono text-[9px] text-[#8E93A4]">
+                          <div className="mt-0.5 font-mono text-[9px] text-[#8E93A4]">
                             {seat.zhCodename}
                           </div>
                         </button>
@@ -182,16 +182,16 @@ export function TarotTable() {
                   </div>
 
                   {/* Central Luminous Bronze Long Table */}
-                  <div className="col-span-4 flex items-center justify-center py-1">
-                    <div className="relative flex h-full min-h-[220px] w-full flex-col items-center justify-center rounded-sm border-2 border-gold/65 bg-gradient-to-b from-[#3A2D18]/80 via-[#241C10]/90 to-[#18120B]/95 px-2 shadow-[0_0_40px_rgba(232,196,118,0.16)]">
+                  <div className="flex items-center justify-center py-1 sm:col-span-4">
+                    <div className="relative flex h-full min-h-[190px] w-full flex-col items-center justify-center rounded-sm border-2 border-gold/65 bg-gradient-to-b from-[#3A2D18]/80 via-[#241C10]/90 to-[#18120B]/95 px-1 shadow-[0_0_40px_rgba(232,196,118,0.16)] sm:min-h-[220px] sm:px-2">
                       <div className="h-3/4 w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent" />
-                      <span className="absolute font-mono text-[9px] uppercase tracking-[0.26em] text-gold/75 [writing-mode:vertical-rl]">
+                      <span className="absolute font-mono text-[8px] uppercase tracking-[0.22em] text-gold/75 [writing-mode:vertical-rl] sm:text-[9px] sm:tracking-[0.26em]">
                         SEFIRAH CASTLE
                       </span>
                     </div>
                   </div>
 
-                  <div className="col-span-4 flex flex-col justify-between gap-2.5">
+                  <div className="flex flex-col justify-between gap-2 sm:col-span-4 sm:gap-2.5">
                     {rightSeats.map((seat) => {
                       const active = seat.id === selectedId;
                       return (
@@ -199,16 +199,16 @@ export function TarotTable() {
                           key={seat.id}
                           type="button"
                           onClick={() => handleSelectSeat(seat)}
-                          className={`rounded-md border px-2.5 py-2 text-right transition ${
+                          className={`rounded-md border px-2 py-2 text-right transition sm:px-2.5 ${
                             active
                               ? "border-gold bg-gold/15 text-gold-bright shadow-[0_0_18px_rgba(232,196,118,0.2)]"
                               : "border-white/10 bg-[#10131C]/80 text-[#C8C4BA] hover:border-white/30"
                           }`}
                         >
-                          <div className="font-cinzel text-xs font-semibold">
+                          <div className="font-cinzel text-[11px] font-semibold leading-tight sm:text-xs">
                             {seat.codename}
                           </div>
-                          <div className="font-mono text-[9px] text-[#8E93A4]">
+                          <div className="mt-0.5 font-mono text-[9px] text-[#8E93A4]">
                             {seat.zhCodename}
                           </div>
                         </button>
@@ -283,7 +283,7 @@ export function TarotTable() {
                   }`}
                 >
                   {/* FRONT: Public Persona (CSS Grid overlap prevents overflow clipping!) */}
-                  <div className="backface-hidden surface-plate-gold col-start-1 row-start-1 flex min-h-[390px] flex-col justify-between rounded-2xl p-7">
+                  <div className="backface-hidden surface-plate-gold col-start-1 row-start-1 flex min-h-[320px] flex-col justify-between rounded-2xl p-5 sm:min-h-[390px] sm:p-7">
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
@@ -294,32 +294,32 @@ export function TarotTable() {
                         </span>
                       </div>
 
-                      <h3 className="mt-4 font-cinzel text-3xl font-bold text-[#F7F3EA]">
+                      <h3 className="mt-3 font-cinzel text-2xl font-bold text-[#F7F3EA] sm:mt-4 sm:text-3xl">
                         {activeSeat.codename}
                       </h3>
 
-                      <div className="mt-5 rounded-lg border border-white/10 bg-[#08090D]/70 p-4">
+                      <div className="mt-4 rounded-lg border border-white/10 bg-[#08090D]/70 p-3.5 sm:mt-5 sm:p-4">
                         <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
                           Grey Fog Persona
                         </div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#D8D3C8]">
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-[#D8D3C8] sm:text-sm">
                           {activeSeat.publicPersona}
                         </p>
                       </div>
 
-                      <blockquote className="mt-5 border-l-2 border-gold/60 pl-4 font-cormorant text-xl italic text-gold-bright">
+                      <blockquote className="mt-4 border-l-2 border-gold/60 pl-3.5 font-cormorant text-lg italic text-gold-bright sm:mt-5 sm:pl-4 sm:text-xl">
                         “{activeSeat.quote}”
                       </blockquote>
                     </div>
 
-                    <div className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg border border-gold/50 bg-gold/10 py-2.5 text-xs font-semibold uppercase tracking-widest text-gold-bright transition hover:bg-gold/20">
+                    <div className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-gold/50 bg-gold/10 py-2.5 text-[11px] font-semibold uppercase tracking-widest text-gold-bright transition hover:bg-gold/20 sm:mt-6 sm:text-xs">
                       <RotateCw className="h-3.5 w-3.5" />
-                      Click Card · Reveal True Identity
+                      Tap Card · Reveal True Identity
                     </div>
                   </div>
 
                   {/* BACK: True Identity + Chinese Fandom Nickname */}
-                  <div className="backface-hidden rotate-y-180 surface-plate-gold col-start-1 row-start-1 flex min-h-[390px] flex-col justify-between rounded-2xl p-7">
+                  <div className="backface-hidden rotate-y-180 surface-plate-gold col-start-1 row-start-1 flex min-h-[320px] flex-col justify-between rounded-2xl p-5 sm:min-h-[390px] sm:p-7">
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">

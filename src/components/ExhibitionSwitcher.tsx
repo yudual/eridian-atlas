@@ -52,12 +52,14 @@ export function ExhibitionSwitcher({
     ? "Reverend Insanity"
     : "Exhibition Gallery";
 
+  const mobileTitle = isLotm ? "LOTM" : isRi ? "RI" : "Gallery";
+
   const currentZh = isLotm ? "诡秘之主" : isRi ? "蛊真人" : null;
 
   const dotColor = isRi ? "#C83E37" : isLotm ? "#E8C476" : "#E5E0D5";
 
   return (
-    <div className="relative" ref={containerRef}>
+    <div className="relative shrink-0" ref={containerRef}>
       {/* Trigger Pill with Live World Color Dot */}
       <button
         type="button"
@@ -68,7 +70,7 @@ export function ExhibitionSwitcher({
           if (!open) onBeforeOpen?.();
           setOpen((prev) => !prev);
         }}
-        className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition ${
+        className={`flex items-center gap-1 rounded-full border px-2 py-1 text-[10.5px] font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs ${
           open
             ? isRi
               ? "border-cinnabar/55 bg-cinnabar/10 text-white"
@@ -84,7 +86,8 @@ export function ExhibitionSwitcher({
             boxShadow: `0 0 8px ${dotColor}`,
           }}
         />
-        <span className="max-w-[130px] truncate sm:max-w-none">
+        <span className="sm:hidden">{mobileTitle}</span>
+        <span className="hidden truncate sm:inline">
           {currentTitle}
         </span>
         {currentZh && (
@@ -93,7 +96,7 @@ export function ExhibitionSwitcher({
           </span>
         )}
         <ChevronDown
-          className={`h-3.5 w-3.5 text-[#8E93A4] transition-transform duration-200 ${
+          className={`h-3 w-3 shrink-0 text-[#8E93A4] transition-transform duration-200 sm:h-3.5 sm:w-3.5 ${
             open ? "rotate-180 text-gold" : ""
           }`}
         />
@@ -103,7 +106,7 @@ export function ExhibitionSwitcher({
       {open && (
         <div
           role="menu"
-          className="surface-plate animate-menu-reveal fixed left-3 right-3 top-[68px] z-50 mx-auto max-w-[540px] rounded-2xl p-4 shadow-[0_32px_90px_rgba(0,0,0,0.88)] backdrop-blur-3xl sm:absolute sm:left-0 sm:right-auto sm:top-auto sm:mt-2.5 sm:w-[540px]"
+          className="surface-plate animate-menu-reveal fixed left-3 right-3 top-[60px] z-50 mx-auto max-h-[calc(100dvh-74px)] max-w-[540px] overflow-y-auto rounded-2xl p-3.5 shadow-[0_32px_90px_rgba(0,0,0,0.88)] backdrop-blur-3xl sm:absolute sm:left-0 sm:right-auto sm:top-auto sm:mt-2.5 sm:max-h-none sm:w-[540px] sm:overflow-visible sm:p-4"
         >
           {/* Top Header Row */}
           <div className="flex items-center justify-between border-b border-white/10 pb-3">

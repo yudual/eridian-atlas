@@ -95,13 +95,13 @@ export function SpoilerGate({
         type="button"
         onClick={() => setLocalReveal(true)}
         title="Click to reveal this spoiler"
-        className={`group inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-xs transition ${
+        className={`group inline-flex max-w-full flex-wrap items-center gap-1.5 rounded border px-2 py-1 text-left font-mono text-xs transition ${
           isRi
             ? "border-cinnabar/30 bg-[#170F0E]/90 text-red-200/85 hover:border-cinnabar hover:text-red-100"
             : "border-gold/25 bg-[#121521]/90 text-gold/80 hover:border-gold/60 hover:text-gold"
         } ${className}`}
       >
-        <Lock className={`h-3 w-3 ${isRi ? "text-cinnabar" : "text-gold/70"}`} />
+        <Lock className={`h-3 w-3 shrink-0 ${isRi ? "text-cinnabar" : "text-gold/70"}`} />
         <span className="select-none opacity-60 blur-[3px] transition group-hover:blur-[1.5px]">
           Redacted Lore
         </span>
@@ -118,7 +118,7 @@ export function SpoilerGate({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-lg border p-3 ${
+      className={`relative flex min-h-[104px] items-center justify-center overflow-hidden rounded-lg border p-3.5 ${
         isRi
           ? "border-cinnabar/25 bg-[#120D0C]/90"
           : "border-white/10 bg-[#0D0F17]/90"
@@ -126,23 +126,23 @@ export function SpoilerGate({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none opacity-25 blur-[6px] filter"
+        className="pointer-events-none select-none opacity-20 blur-[6px] filter"
       >
         {children}
       </div>
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-gradient-to-b from-[#08090D]/70 via-[#0D0F16]/85 to-[#08090D]/80 px-3 text-center backdrop-blur-[2px]">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-[#08090D]/75 via-[#0D0F16]/88 to-[#08090D]/80 px-3 py-2 text-center backdrop-blur-[2px]">
         <div
-          className={`flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] ${
+          className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] sm:text-[11px] ${
             isRi ? "text-[#F2877E]" : "text-gold"
           }`}
         >
-          <Lock className="h-3.5 w-3.5" />
+          <Lock className="h-3.5 w-3.5 shrink-0" />
           <span>{badgeText}</span>
         </div>
         <button
           type="button"
           onClick={() => setLocalReveal(true)}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
+          className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition active:scale-95 ${
             isRi
               ? "border-cinnabar/50 bg-cinnabar/15 text-red-100 hover:border-cinnabar hover:bg-cinnabar/25"
               : "border-gold/40 bg-gold/10 text-gold-bright hover:border-gold hover:bg-gold/20"

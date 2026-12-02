@@ -152,17 +152,17 @@ export function SefirotGallery() {
   return (
     <section
       id="sefirot"
-      className="relative bg-gradient-to-b from-[#08090D] via-[#0B0E17] to-[#08090D] pb-20 sm:pb-24"
+      className="relative bg-gradient-to-b from-[#08090D] via-[#0B0E17] to-[#08090D] pb-14 sm:pb-24"
     >
-      <div className="hairline-divider mb-20 sm:mb-24" />
+      <div className="hairline-divider mb-12 sm:mb-24" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Header + Dynamic Analogy */}
-        <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
               03 · ABOVE THE SEQUENCES
             </span>
-            <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
+            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
               The 9 Primordial Sefirot
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
@@ -182,9 +182,13 @@ export function SefirotGallery() {
           </div>
         </div>
 
-        {/* Equal-Height Sefirot Plaque Grid (5 cols on lg -> clean 5 + 4 gallery) */}
-        <div className="surface-plate mt-10 rounded-2xl p-5 sm:p-8">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {/* Equal-Height Sefirot Plaque Grid (Horizontal snap shelf on mobile -> 5+4 gallery on lg) */}
+        <div className="surface-plate mt-8 rounded-2xl p-4 sm:mt-10 sm:p-8">
+          <div className="mb-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4] sm:hidden">
+            <span>Swipe Sefirot Shelf ↔</span>
+            <span className="text-gold/80">9 Remnants</span>
+          </div>
+          <div className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5">
             {SEFIROT.map((sef) => {
               const active = sef.id === activeSefirah.id;
               return (
@@ -196,7 +200,7 @@ export function SefirotGallery() {
                     setSelectedSefirahId(sef.id);
                     setSelectedPathwayId(sef.pathwayIds[0]);
                   }}
-                  className={`group relative flex min-h-[126px] flex-col items-center justify-between rounded-xl p-3.5 text-center transition-all duration-300 ${
+                  className={`group relative flex min-h-[112px] w-[132px] shrink-0 snap-start flex-col items-center justify-between rounded-xl p-3 text-center transition-all duration-300 sm:min-h-[126px] sm:w-auto sm:p-3.5 ${
                     active
                       ? "surface-plate-gold"
                       : "surface-plate hover:border-white/25"
@@ -217,7 +221,7 @@ export function SefirotGallery() {
           </div>
 
           {/* Spotlight Cone + Clickable Uniqueness Medallions */}
-          <div className="surface-stage relative mt-8 overflow-hidden rounded-2xl px-5 py-8 sm:px-8">
+          <div className="surface-stage relative mt-5 overflow-hidden rounded-2xl px-4 py-6 sm:mt-8 sm:px-8 sm:py-8">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-full max-w-2xl"

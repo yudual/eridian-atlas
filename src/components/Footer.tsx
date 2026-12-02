@@ -6,9 +6,9 @@ export function Footer() {
   return (
     <footer className="bg-[#06070A] text-sm text-[#8E93A4]">
       <div className="hairline-divider" />
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-3">
-          <div>
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 md:gap-10">
+          <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5 font-cinzel text-sm font-semibold tracking-[0.26em] text-[#F4F1EA]">
               <BrandMark theme="gold" size="sm" />
               <span>MERIDIAN</span>
@@ -24,16 +24,16 @@ export function Footer() {
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold/80">
               Exhibitions
             </div>
-            <ul className="mt-3 space-y-2 text-xs">
+            <ul className="mt-3 space-y-1.5 text-xs">
               <li>
-                <Link href="/" className="transition hover:text-white">
+                <Link href="/" className="inline-block py-1 transition hover:text-white">
                   Exhibition Gallery
                 </Link>
               </li>
               <li>
                 <Link
                   href="/novels/lord-of-the-mysteries"
-                  className="transition hover:text-gold"
+                  className="inline-block py-1 transition hover:text-gold"
                 >
                   Lord of the Mysteries (诡秘之主)
                 </Link>
@@ -41,7 +41,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/novels/reverend-insanity"
-                  className="transition hover:text-cinnabar"
+                  className="inline-block py-1 transition hover:text-cinnabar"
                 >
                   Reverend Insanity (蛊真人)
                 </Link>
@@ -53,19 +53,19 @@ export function Footer() {
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold/80">
               Editorial &amp; Legal
             </div>
-            <ul className="mt-3 space-y-2 text-xs">
+            <ul className="mt-3 space-y-1.5 text-xs">
               <li>
-                <Link href="/about" className="transition hover:text-white">
+                <Link href="/about" className="inline-block py-1 transition hover:text-white">
                   About MERIDIAN
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="transition hover:text-white">
+                <Link href="/privacy" className="inline-block py-1 transition hover:text-white">
                   Privacy Policy &amp; Cookies
                 </Link>
               </li>
               <li>
-                <Link href="/copyright" className="transition hover:text-white">
+                <Link href="/copyright" className="inline-block py-1 transition hover:text-white">
                   Copyright &amp; DMCA Notice
                 </Link>
               </li>

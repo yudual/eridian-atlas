@@ -137,15 +137,15 @@ export function EpochStratigraphy() {
   const strataOrder = [...EPOCHS].reverse();
 
   return (
-    <section id="epochs" className="relative bg-[#08090D] pb-20 sm:pb-24">
-      <div className="hairline-divider mb-20 sm:mb-24" />
+    <section id="epochs" className="relative bg-[#08090D] pb-14 sm:pb-24">
+      <div className="hairline-divider mb-12 sm:mb-24" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
               04 · ARCHAEOLOGICAL HISTORY
             </span>
-            <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
+            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
               Five Epochs Beneath the Crimson Moon
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
@@ -163,17 +163,17 @@ export function EpochStratigraphy() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
           {/* Left: Interactive 5-Layer Geological Cross Section + Depth Scale */}
-          <div className="surface-stage overflow-hidden rounded-2xl p-3 lg:col-span-6">
-            <div className="relative h-24 overflow-hidden rounded-t-lg border-b border-white/15 bg-gradient-to-b from-[#17090E] to-[#231418]">
+          <div className="surface-stage overflow-hidden rounded-2xl p-2.5 sm:p-3 lg:col-span-6">
+            <div className="relative h-20 overflow-hidden rounded-t-lg border-b border-white/15 bg-gradient-to-b from-[#17090E] to-[#231418] sm:h-24">
               <div
                 aria-hidden="true"
-                className="absolute left-1/4 top-3 h-12 w-12 rounded-full bg-crimson-bright/80 shadow-[0_0_32px_rgba(214,69,69,0.75)]"
+                className="absolute left-1/4 top-3 h-10 w-10 rounded-full bg-crimson-bright/80 shadow-[0_0_32px_rgba(214,69,69,0.75)] sm:h-12 sm:w-12"
               />
               <svg
                 viewBox="0 0 400 60"
-                className="absolute bottom-0 left-0 h-14 w-full"
+                className="absolute bottom-0 left-0 h-12 w-full sm:h-14"
                 preserveAspectRatio="none"
               >
                 <path
@@ -181,7 +181,7 @@ export function EpochStratigraphy() {
                   fill="#0A0A0F"
                 />
               </svg>
-              <span className="absolute right-3 top-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-red-200/80">
+              <span className="absolute right-3 top-2.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-red-200/80 sm:text-[10px] sm:tracking-[0.2em]">
                 Surface · 1349 Iron Age
               </span>
             </div>
@@ -198,21 +198,24 @@ export function EpochStratigraphy() {
                       playStone();
                       setSelectedEpochId(epoch.id);
                     }}
-                    className={`flex w-full items-center justify-between gap-3 rounded-md border bg-gradient-to-r px-4 py-3.5 text-left transition-all ${grad} ${
+                    className={`flex w-full items-center justify-between gap-2.5 rounded-md border bg-gradient-to-r px-3 py-2.5 text-left transition-all sm:gap-3 sm:px-4 sm:py-3.5 ${grad} ${
                       active
                         ? "ring-1 ring-gold shadow-[0_0_24px_rgba(232,196,118,0.2)]"
                         : "opacity-75 hover:opacity-100"
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span className="hidden w-20 shrink-0 font-mono text-[9px] uppercase tracking-wider text-[#9AA0B4] sm:inline-block">
                         {DEPTH_LABELS[idx]}
                       </span>
-                      <div>
-                        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/80">
-                          {epoch.number}
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-gold/80 sm:text-[10px] sm:tracking-[0.2em]">
+                          <span>{epoch.number}</span>
+                          <span className="text-[#9AA0B4] sm:hidden">
+                            · {DEPTH_LABELS[idx]}
+                          </span>
                         </div>
-                        <div className="mt-0.5 font-cinzel text-base font-semibold text-[#F4F1EA]">
+                        <div className="mt-0.5 truncate font-cinzel text-sm font-semibold text-[#F4F1EA] sm:text-base">
                           {epoch.name}{" "}
                           <span className="text-xs font-normal text-[#A3A7B8]">
                             ({epoch.zhName})
@@ -230,7 +233,7 @@ export function EpochStratigraphy() {
           </div>
 
           {/* Right: Excavated Epoch Dossier + Interactive 7 Orthodox Deities */}
-          <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-6 lg:col-span-6">
+          <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-6">
             <div>
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
@@ -296,7 +299,7 @@ export function EpochStratigraphy() {
                         playTick();
                         setSelectedDeityName(god.name);
                       }}
-                      className={`rounded-full border px-2.5 py-1 text-[11px] transition ${
+                      className={`rounded-full border px-2.5 py-1.5 text-[11px] transition sm:py-1 ${
                         active
                           ? "border-gold bg-gold/20 text-gold-bright shadow-[0_0_12px_rgba(232,196,118,0.25)]"
                           : "border-white/10 bg-white/[0.03] text-[#C8C4BA] hover:border-white/30"

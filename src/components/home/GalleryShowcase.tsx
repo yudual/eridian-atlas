@@ -33,7 +33,7 @@ export function GalleryShowcase() {
   return (
     <div className="bg-[#08090D]">
       {/* Curatorial Hero with Dual-World Live Miniature Stage */}
-      <section className="relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-20">
+      <section className="relative overflow-hidden pb-12 pt-8 sm:pb-20 sm:pt-20">
         <div className="absolute inset-0 opacity-80">
           <AmbientCanvas
             accent={stageWorld === "ri" ? "cinnabar" : "gold"}
@@ -43,46 +43,46 @@ export function GalleryShowcase() {
 
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute left-1/2 top-0 h-[420px] w-[760px] -translate-x-1/2 rounded-full blur-3xl transition-colors duration-700 ${
+          className={`pointer-events-none absolute left-1/2 top-0 h-[320px] w-[540px] -translate-x-1/2 rounded-full blur-3xl transition-colors duration-700 sm:h-[420px] sm:w-[760px] ${
             stageWorld === "ri" ? "bg-cinnabar/[0.08]" : "bg-gold/[0.07]"
           }`}
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Editorial Intro */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.24em] text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.25)]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.25)] sm:px-3.5 sm:tracking-[0.24em]">
                 <Sparkles className="h-3 w-3" />
                 DIGITAL EXHIBITION ATLAS
               </div>
 
-              <h1 className="mt-6 font-cinzel text-4xl font-bold leading-tight tracking-wide text-metallic-gold text-glow-gold sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 font-cinzel text-[28px] font-bold leading-[1.15] tracking-wide text-metallic-gold text-glow-gold sm:mt-6 sm:text-5xl lg:text-6xl">
                 MERIDIAN — ATLAS OF CHINESE FICTION
               </h1>
 
-              <p className="mt-5 max-w-2xl font-cormorant text-xl italic leading-relaxed text-[#CFCAC0] sm:text-2xl">
+              <p className="mt-4 max-w-2xl font-cormorant text-lg italic leading-relaxed text-[#CFCAC0] sm:mt-5 sm:text-2xl">
                 “Interactive visual guides to China’s most legendary web
                 novels—built for global readers tired of cluttered wikis and
                 accidental spoilers.”
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <Link
                   href="/novels/lord-of-the-mysteries"
                   onClick={() => playTick()}
-                  className="btn-luxury-gold inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-widest text-gold-bright"
+                  className="btn-luxury-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[11px] font-semibold uppercase tracking-widest text-gold-bright sm:w-auto sm:px-6 sm:text-xs"
                 >
-                  Enter Exhibition 01: Lord of the Mysteries
-                  <ArrowUpRight className="h-4 w-4" />
+                  <span>Exhibit 01: Lord of the Mysteries</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </Link>
                 <Link
                   href="/novels/reverend-insanity"
                   onClick={() => playTick()}
-                  className="btn-luxury-cinnabar inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-widest text-red-200"
+                  className="btn-luxury-cinnabar inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[11px] font-semibold uppercase tracking-widest text-red-200 sm:w-auto sm:px-6 sm:text-xs"
                 >
-                  Exhibition 02: Reverend Insanity
-                  <ArrowUpRight className="h-4 w-4" />
+                  <span>Exhibit 02: Reverend Insanity</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </Link>
               </div>
             </div>
@@ -90,21 +90,21 @@ export function GalleryShowcase() {
             {/* Right: Dual-World Live Miniature Stage */}
             <div className="lg:col-span-5">
               <div
-                className={`overflow-hidden rounded-2xl p-4 transition-all duration-500 sm:p-5 ${
+                className={`overflow-hidden rounded-2xl p-3.5 transition-all duration-500 sm:p-5 ${
                   stageWorld === "ri"
                     ? "surface-plate-cinnabar"
                     : "surface-plate-gold"
                 }`}
               >
                 {/* Live Switcher Tabs */}
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/40 p-1">
+                <div className="flex items-center justify-between gap-1.5 rounded-xl border border-white/10 bg-black/40 p-1 sm:gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       playChime();
                       setStageWorld("lotm");
                     }}
-                    className={`flex-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition ${
+                    className={`flex-1 whitespace-nowrap rounded-lg px-2 py-2 font-mono text-[9.5px] uppercase tracking-wider transition sm:px-3 sm:py-1.5 sm:text-[10px] ${
                       stageWorld === "lotm"
                         ? "bg-gold/20 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.3)]"
                         : "text-[#8E93A4] hover:text-white"
@@ -118,7 +118,7 @@ export function GalleryShowcase() {
                       playChime();
                       setStageWorld("ri");
                     }}
-                    className={`flex-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition ${
+                    className={`flex-1 whitespace-nowrap rounded-lg px-2 py-2 font-mono text-[9.5px] uppercase tracking-wider transition sm:px-3 sm:py-1.5 sm:text-[10px] ${
                       stageWorld === "ri"
                         ? "bg-cinnabar/25 text-red-100 shadow-[inset_0_1px_0_rgba(242,135,126,0.3)]"
                         : "text-[#8E93A4] hover:text-white"
@@ -130,7 +130,7 @@ export function GalleryShowcase() {
 
                 {/* Live Animated Miniature Diorama */}
                 <div
-                  className={`mt-4 flex h-56 flex-col items-center justify-between rounded-xl p-5 transition-all duration-500 ${
+                  className={`mt-3 flex h-44 flex-col items-center justify-between rounded-xl p-4 transition-all duration-500 sm:mt-4 sm:h-56 sm:p-5 ${
                     stageWorld === "ri" ? "surface-stage-ri" : "surface-stage"
                   }`}
                 >
@@ -241,11 +241,11 @@ export function GalleryShowcase() {
           </div>
 
           {/* Minimal Genre Filter Bar */}
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div className="mt-10 flex flex-col justify-between gap-3 border-b border-white/10 pb-3.5 sm:mt-14 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:pb-4">
             <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#8E93A4]">
               Curated Exhibitions
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
               {(
                 [
                   { id: "all", label: "All Exhibits (4)" },
@@ -261,7 +261,7 @@ export function GalleryShowcase() {
                     playTick();
                     setFilter(tab.id);
                   }}
-                  className={`rounded-full border px-3.5 py-1 font-mono text-[10px] uppercase tracking-wider transition ${
+                  className={`shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider transition sm:py-1 ${
                     filter === tab.id
                       ? "border-gold/70 bg-gold/15 text-gold-bright"
                       : "border-white/10 bg-white/[0.02] text-[#9AA0B4] hover:border-white/25 hover:text-white"
@@ -275,13 +275,13 @@ export function GalleryShowcase() {
 
           {/* Featured Exhibition Cards */}
           {(showLotm || showRi) && (
-            <div className="mt-8 grid gap-8 lg:grid-cols-2">
+            <div className="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-2 lg:gap-8">
               {showLotm && (
                 <Link
                   href="/novels/lord-of-the-mysteries"
                   onMouseMove={(e) => trackPointer(e, setLotmGlow)}
                   onClick={() => playTick()}
-                  className="surface-plate-gold group relative flex flex-col justify-between overflow-hidden rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold/75 hover:shadow-[0_0_50px_rgba(232,196,118,0.18)] sm:p-9"
+                  className="surface-plate-gold group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/75 hover:shadow-[0_0_50px_rgba(232,196,118,0.18)] sm:p-9"
                 >
                   {/* Pointer-tracking spotlight sheen */}
                   <div
@@ -296,16 +296,16 @@ export function GalleryShowcase() {
                     className="pointer-events-none absolute right-4 top-4 h-3 w-3 border-r border-t border-gold/40"
                   />
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold sm:tracking-[0.22em]">
                         EXHIBIT 01 · #LOTM · XUANHUAN
                       </span>
-                      <span className="rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 font-mono text-[10px] text-gold-bright">
+                      <span className="shrink-0 rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 font-mono text-[10px] text-gold-bright">
                         诡秘之主
                       </span>
                     </div>
 
-                    <div className="surface-stage my-7 flex h-32 items-end justify-center gap-2 rounded-xl px-6 pb-4 pt-6">
+                    <div className="surface-stage my-5 flex h-28 items-end justify-center gap-1.5 rounded-xl px-4 pb-3.5 pt-5 sm:my-7 sm:h-32 sm:gap-2 sm:px-6 sm:pb-4 sm:pt-6">
                       {[
                         "#F3D37A",
                         "#9DE2EE",
@@ -321,7 +321,7 @@ export function GalleryShowcase() {
                       ].map((color, i) => (
                         <div
                           key={color}
-                          className="w-3 rounded-t-sm transition-all duration-500 group-hover:scale-y-110"
+                          className="w-2.5 rounded-t-sm transition-all duration-500 group-hover:scale-y-110 sm:w-3"
                           style={{
                             height: `${44 + ((i * 19) % 46)}%`,
                             backgroundColor: color,
@@ -335,7 +335,7 @@ export function GalleryShowcase() {
                     <h2 className="font-cinzel text-2xl font-bold text-metallic-gold sm:text-3xl">
                       Lord of the Mysteries
                     </h2>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A3A7B8]">
+                    <p className="mt-2.5 text-[13px] leading-relaxed text-[#A3A7B8] sm:text-sm">
                       Explore all 22 Beyonder Pathways in a curved luminous
                       pillar sanctuary, uncover the 9 Sefirot, map character
                       allegiances, and flip Tarot Club cards behind the Grey
@@ -343,8 +343,8 @@ export function GalleryShowcase() {
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-7 flex items-center justify-between border-t border-white/10 pt-5 font-mono text-xs text-gold">
-                    <span>7 INTERACTIVE DIORAMAS · SPOILER-SAFE</span>
+                  <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 font-mono text-[11px] text-gold sm:mt-7 sm:pt-5 sm:text-xs">
+                    <span>7 DIORAMAS · SPOILER-SAFE</span>
                     <span className="inline-flex items-center gap-1 transition group-hover:translate-x-1">
                       OPEN EXHIBIT <ArrowUpRight className="h-4 w-4" />
                     </span>
@@ -357,7 +357,7 @@ export function GalleryShowcase() {
                   href="/novels/reverend-insanity"
                   onMouseMove={(e) => trackPointer(e, setRiGlow)}
                   onClick={() => playTick()}
-                  className="surface-plate-cinnabar group relative flex flex-col justify-between overflow-hidden rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 hover:border-cinnabar hover:shadow-[0_0_50px_rgba(200,62,55,0.2)] sm:p-9"
+                  className="surface-plate-cinnabar group relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cinnabar hover:shadow-[0_0_50px_rgba(200,62,55,0.2)] sm:p-9"
                 >
                   <div
                     aria-hidden="true"
@@ -371,17 +371,17 @@ export function GalleryShowcase() {
                     className="pointer-events-none absolute right-4 top-4 h-3 w-3 border-r border-t border-cinnabar/45"
                   />
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-cinnabar">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cinnabar sm:tracking-[0.22em]">
                         EXHIBIT 02 · #RI · DARK XIANXIA
                       </span>
-                      <span className="rounded-sm border border-cinnabar/45 bg-cinnabar/15 px-2.5 py-0.5 font-mono text-[10px] text-red-200">
+                      <span className="shrink-0 rounded-sm border border-cinnabar/45 bg-cinnabar/15 px-2.5 py-0.5 font-mono text-[10px] text-red-200">
                         蛊真人
                       </span>
                     </div>
 
-                    <div className="surface-stage-ri my-7 flex h-32 items-center justify-between rounded-xl px-6">
-                      <svg viewBox="0 0 90 90" className="h-20 w-20">
+                    <div className="surface-stage-ri my-5 flex h-28 items-center justify-between rounded-xl px-3.5 sm:my-7 sm:h-32 sm:px-6">
+                      <svg viewBox="0 0 90 90" className="h-16 w-16 shrink-0 sm:h-20 sm:w-20">
                         <circle
                           cx="45"
                           cy="45"
@@ -407,19 +407,19 @@ export function GalleryShowcase() {
                           strokeWidth="1.3"
                         />
                       </svg>
-                      <div className="flex flex-1 flex-col gap-1.5 pl-6">
+                      <div className="flex min-w-0 flex-1 flex-col gap-1.5 pl-3 sm:pl-6">
                         {[
                           "Rank 9 · Venerable",
-                          "Five Regions & Two Heavens",
+                          "Five Regions Atlas",
                           "500-Year Regression",
                         ].map((label, idx) => (
                           <div
                             key={label}
-                            className="flex items-center justify-between rounded border border-white/10 bg-[#120E0D] px-3 py-1 font-mono text-[10px] text-[#D8CFC4]"
+                            className="flex items-center justify-between gap-2 rounded border border-white/10 bg-[#120E0D] px-2.5 py-1 font-mono text-[9.5px] text-[#D8CFC4] sm:px-3 sm:text-[10px]"
                           >
-                            <span>{label}</span>
+                            <span className="truncate">{label}</span>
                             <span
-                              className="h-2 w-2 rounded-full"
+                              className="h-2 w-2 shrink-0 rounded-full"
                               style={{
                                 backgroundColor:
                                   idx === 0
@@ -437,15 +437,15 @@ export function GalleryShowcase() {
                     <h2 className="font-cinzel text-2xl font-bold text-metallic-ink sm:text-3xl">
                       Reverend Insanity
                     </h2>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A8A096]">
+                    <p className="mt-2.5 text-[13px] leading-relaxed text-[#A8A096] sm:text-sm">
                       Climb Ranks 1–9 of Gu cultivation, explore the Five
                       Regions ink-wash atlas, trace Fang Yuan’s 500-year
                       regression, and unlock Legends of Ren Zu parables.
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-7 flex items-center justify-between border-t border-cinnabar/20 pt-5 font-mono text-xs text-cinnabar">
-                    <span>FIVE REGIONS ATLAS · 10 VENERABLES</span>
+                  <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-cinnabar/20 pt-4 font-mono text-[11px] text-cinnabar sm:mt-7 sm:pt-5 sm:text-xs">
+                    <span>FIVE REGIONS · 10 VENERABLES</span>
                     <span className="inline-flex items-center gap-1 transition group-hover:translate-x-1">
                       OPEN EXHIBIT <ArrowUpRight className="h-4 w-4" />
                     </span>
@@ -457,31 +457,31 @@ export function GalleryShowcase() {
 
           {/* Curating Next Strip */}
           {showUpcoming && (
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="surface-plate flex items-center justify-between rounded-2xl px-5 py-4 opacity-75">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7E8498]">
+            <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
+              <div className="surface-plate flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 opacity-75 sm:px-5 sm:py-4">
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7E8498] sm:tracking-[0.2em]">
                     CURATING NEXT · 凡人修仙传
                   </span>
-                  <div className="mt-1 font-cinzel text-base font-semibold text-[#D8D3C8]">
+                  <div className="mt-1 font-cinzel text-sm font-semibold text-[#D8D3C8] sm:text-base">
                     A Record of a Mortal’s Journey to Immortality
                   </div>
                 </div>
-                <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-[#7E8498]">
+                <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-[#7E8498]">
                   Coming Soon
                 </span>
               </div>
 
-              <div className="surface-plate flex items-center justify-between rounded-2xl px-5 py-4 opacity-75">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#7E8498]">
+              <div className="surface-plate flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 opacity-75 sm:px-5 sm:py-4">
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7E8498] sm:tracking-[0.2em]">
                     CURATING NEXT · 道诡异仙
                   </span>
-                  <div className="mt-1 font-cinzel text-base font-semibold text-[#D8D3C8]">
+                  <div className="mt-1 font-cinzel text-sm font-semibold text-[#D8D3C8] sm:text-base">
                     Dao of the Bizarre Immortal
                   </div>
                 </div>
-                <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-[#7E8498]">
+                <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-[#7E8498]">
                   Coming Soon
                 </span>
               </div>
@@ -493,40 +493,40 @@ export function GalleryShowcase() {
       <AdSlot slotLabel="Editorial sponsorship space reserved between exhibitions" />
 
       {/* Why MERIDIAN? 3-Pillar Editorial Value */}
-      <section className="bg-[#08090D] pb-16 sm:pb-20">
-        <div className="hairline-divider mb-16 sm:mb-20" />
+      <section className="bg-[#08090D] pb-12 sm:pb-20">
+        <div className="hairline-divider mb-10 sm:mb-20" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="surface-plate rounded-2xl p-6">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
+            <div className="surface-plate rounded-2xl p-5 sm:p-6">
               <Eye className="h-5 w-5 text-gold" />
               <h3 className="mt-3 font-cinzel text-lg font-bold text-[#F7F3EA]">
                 Visual First, Zero Clutter
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#A3A7B8]">
+              <p className="mt-2 text-[13px] leading-relaxed text-[#A3A7B8] sm:text-xs">
                 Instead of walls of dry wiki prose, every power hierarchy and
                 cosmology is rendered as interactive SVG geometry you can
                 inspect at your own pace.
               </p>
             </div>
 
-            <div className="surface-plate rounded-2xl p-6">
+            <div className="surface-plate rounded-2xl p-5 sm:p-6">
               <ShieldCheck className="h-5 w-5 text-gold" />
               <h3 className="mt-3 font-cinzel text-lg font-bold text-[#F7F3EA]">
                 Global Spoiler Shield
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#A3A7B8]">
+              <p className="mt-2 text-[13px] leading-relaxed text-[#A3A7B8] sm:text-xs">
                 Reading Volume 1? Keep your Shield on Vol. 1 Safe. Late-story
                 identities and cosmic twists stay softly veiled until you choose
                 to unlock them.
               </p>
             </div>
 
-            <div className="surface-plate rounded-2xl p-6">
+            <div className="surface-plate rounded-2xl p-5 sm:p-6">
               <Layers className="h-5 w-5 text-gold" />
               <h3 className="mt-3 font-cinzel text-lg font-bold text-[#F7F3EA]">
                 Chinese Reader Perspective
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#A3A7B8]">
+              <p className="mt-2 text-[13px] leading-relaxed text-[#A3A7B8] sm:text-xs">
                 We translate the memes, literary context, and cultural debates
                 from China’s domestic reader communities—without hosting a
                 single pirated chapter.

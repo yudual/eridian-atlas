@@ -116,7 +116,7 @@ export function LotmHero() {
   return (
     <section
       id="overview"
-      className="relative overflow-hidden bg-gradient-to-b from-[#07080D] via-[#0B0D16] to-[#08090D] pb-20 pt-14 sm:pb-24 sm:pt-20"
+      className="relative overflow-hidden bg-gradient-to-b from-[#07080D] via-[#0B0D16] to-[#08090D] pb-14 pt-8 sm:pb-24 sm:pt-20"
     >
       {/* Drifting Grey Fog Dust */}
       <div className="absolute inset-0 opacity-85">
@@ -126,67 +126,67 @@ export function LotmHero() {
       {/* Crimson Moon Ambient Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-crimson/25 blur-3xl sm:right-12 sm:top-6 sm:h-96 sm:w-96"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-crimson/25 blur-3xl sm:right-12 sm:top-6 sm:h-96 sm:w-96"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left: Title + Hook + Stats */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-gold-bright">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold-bright sm:tracking-[0.22em]">
               EXHIBITION NO. 01 · 诡秘之主
             </div>
 
-            <h1 className="mt-5 font-cinzel text-4xl font-bold tracking-wider text-metallic-gold text-glow-gold sm:text-6xl">
+            <h1 className="mt-4 font-cinzel text-3xl font-bold leading-[1.15] tracking-wider text-metallic-gold text-glow-gold sm:mt-5 sm:text-5xl lg:text-6xl">
               LORD OF THE MYSTERIES
             </h1>
 
-            <p className="mt-4 max-w-2xl font-cormorant text-xl italic leading-relaxed text-[#D8D3C8] sm:text-2xl">
+            <p className="mt-3.5 max-w-2xl font-cormorant text-lg italic leading-relaxed text-[#D8D3C8] sm:mt-4 sm:text-2xl">
               “A Chinese history graduate wakes up in a gaslamp Victorian world
               of steam engines, secret cults, and cosmic horror—and climbs from
               mortal Seer to the ruler above the Grey Fog.”
             </p>
 
             {/* Quick Stat Strip */}
-            <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 border-y border-white/10 py-4">
+            <div className="mt-5 grid max-w-xl grid-cols-3 gap-2.5 border-y border-white/10 py-3.5 sm:mt-7 sm:gap-3 sm:py-4">
               <div>
-                <div className="font-cinzel text-2xl font-bold text-gold">
+                <div className="font-cinzel text-xl font-bold text-gold sm:text-2xl">
                   22
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8E93A4]">
+                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#8E93A4] sm:text-[10px]">
                   Beyonder Pathways
                 </div>
               </div>
               <div>
-                <div className="font-cinzel text-2xl font-bold text-gold">
+                <div className="font-cinzel text-xl font-bold text-gold sm:text-2xl">
                   220
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8E93A4]">
+                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#8E93A4] sm:text-[10px]">
                   Total Sequences
                 </div>
               </div>
               <div>
-                <div className="font-cinzel text-2xl font-bold text-gold">
+                <div className="font-cinzel text-xl font-bold text-gold sm:text-2xl">
                   9
                 </div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#8E93A4]">
+                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#8E93A4] sm:text-[10px]">
                   Primordial Sefirot
                 </div>
               </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3">
               <a
                 href="#pathways"
                 onClick={() => playTick()}
-                className="btn-luxury-gold rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-gold-bright"
+                className="btn-luxury-gold flex items-center justify-center rounded-full px-3.5 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-gold-bright sm:px-5 sm:text-xs sm:tracking-widest"
               >
                 Explore 22 Pathways
               </a>
               <a
                 href="#tarot-club"
                 onClick={() => playTick()}
-                className="surface-plate rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#E9E4D8] hover:border-gold/50"
+                className="surface-plate flex items-center justify-center rounded-full px-3.5 py-2.5 text-center text-[11px] font-semibold uppercase tracking-wider text-[#E9E4D8] hover:border-gold/50 sm:px-5 sm:text-xs sm:tracking-widest"
               >
                 Enter Tarot Club
               </a>
@@ -194,14 +194,14 @@ export function LotmHero() {
           </div>
 
           {/* Right: Interactive Constellation Diorama + AnalogyCard */}
-          <div className="flex flex-col items-center gap-5 lg:col-span-5">
-            <div className="surface-stage relative flex w-full flex-col items-center justify-between rounded-2xl p-5">
+          <div className="flex flex-col items-center gap-4 sm:gap-5 lg:col-span-5">
+            <div className="surface-stage relative flex w-full flex-col items-center justify-between rounded-2xl p-4 sm:p-5">
               <div className="flex w-full items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[#8E93A4]">
                 <span>Interactive Constellation</span>
-                <span className="text-gold/80">Click nodes</span>
+                <span className="text-gold/80">Tap nodes</span>
               </div>
 
-              <svg viewBox="0 0 260 175" className="mt-2 h-44 w-full">
+              <svg viewBox="0 0 260 175" className="mt-2 h-40 w-full sm:h-44">
                 <defs>
                   <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%">
                     <feGaussianBlur stdDeviation="2.5" result="blur" />
@@ -262,7 +262,7 @@ export function LotmHero() {
                       <circle
                         cx={node.cx}
                         cy={node.cy}
-                        r={active ? 14 : 11}
+                        r={22}
                         fill="transparent"
                       />
                       <circle
@@ -282,6 +282,30 @@ export function LotmHero() {
                   );
                 })}
               </svg>
+
+              {/* Quick Touch Node Pills (Mobile-friendly selector) */}
+              <div className="mt-2 flex w-full flex-wrap gap-1.5 sm:hidden">
+                {STAR_NODES.map((node) => {
+                  const active = node.id === selectedStarId;
+                  return (
+                    <button
+                      key={node.id}
+                      type="button"
+                      onClick={() => {
+                        playTick();
+                        setSelectedStarId(node.id);
+                      }}
+                      className={`rounded-full border px-2.5 py-1 font-mono text-[10px] transition ${
+                        active
+                          ? "border-gold/60 bg-gold/15 text-gold-bright"
+                          : "border-white/10 bg-white/[0.03] text-[#9AA0B4]"
+                      }`}
+                    >
+                      {node.label}
+                    </button>
+                  );
+                })}
+              </div>
 
               {/* Floating Annotation Bar */}
               <div className="mt-2 w-full rounded-xl border border-white/10 bg-[#0A0C12]/90 px-3.5 py-2.5 text-left">
@@ -309,16 +333,16 @@ export function LotmHero() {
         </div>
 
         {/* 4-Act Story at a Glance Strip */}
-        <div className="mt-14">
-          <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E93A4]">
+        <div className="mt-10 sm:mt-14">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4] sm:tracking-[0.22em]">
             <span>Story at a Glance · 4 Acts</span>
-            <span className="text-gold/75">Acts III–IV Protected by Shield</span>
+            <span className="text-gold/75">Acts III–IV Shielded</span>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {STORY_ACTS.map((item) => (
               <div
                 key={item.act}
-                className="surface-plate rounded-xl p-4"
+                className="surface-plate w-[76vw] max-w-[270px] shrink-0 snap-start rounded-xl p-4 sm:w-auto sm:max-w-none"
               >
                 <div className="flex items-center justify-between font-mono text-[10px]">
                   <span className="text-gold">{item.act}</span>
@@ -343,11 +367,11 @@ export function LotmHero() {
         </div>
 
         {/* 3 Clickable Core World Rules with Micro-Diagrams */}
-        <div className="mt-12">
-          <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E93A4]">
-            Three Iron Laws of the Beyonder World (Click to inspect diagram)
+        <div className="mt-9 sm:mt-12">
+          <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8E93A4] sm:mb-4 sm:tracking-[0.22em]">
+            Three Iron Laws (Tap to inspect diagram)
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
             {CORE_RULES.map((rule) => {
               const active = rule.id === selectedRuleId;
               return (
@@ -358,7 +382,7 @@ export function LotmHero() {
                     playTick();
                     setSelectedRuleId(rule.id);
                   }}
-                  className={`rounded-xl p-5 text-left transition-all ${
+                  className={`rounded-xl p-4 text-left transition-all sm:p-5 ${
                     active
                       ? "surface-plate-gold"
                       : "surface-plate hover:border-white/25"

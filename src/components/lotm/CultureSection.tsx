@@ -27,14 +27,14 @@ export function CultureSection() {
   useFocusTarget("lotm-culture", handleFocus);
 
   return (
-    <section id="culture" className="relative bg-[#08090D] pb-20 sm:pb-24">
-      <div className="hairline-divider mb-20 sm:mb-24" />
+    <section id="culture" className="relative bg-[#08090D] pb-14 sm:pb-24">
+      <div className="hairline-divider mb-12 sm:mb-24" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-3xl">
           <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
             06 · CHINESE FANDOM &amp; GUIDE
           </span>
-          <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
+          <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
             Inside China’s Fandom &amp; Where to Read
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
@@ -44,7 +44,7 @@ export function CultureSection() {
         </div>
 
         {/* Truly Expandable Chinese Fandom Culture Cards */}
-        <div className="mt-10 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid items-start gap-3.5 sm:mt-10 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
           {CULTURE_ENTRIES.map((entry) => {
             const expanded = expandedId === entry.id;
             return (
@@ -107,26 +107,31 @@ export function CultureSection() {
         </div>
 
         {/* 8-Volume Spoiler-Free Reading Roadmap with Pacing Intensity Meter */}
-        <div className="surface-plate mt-14 rounded-2xl p-6 sm:p-8">
+        <div className="surface-plate mt-10 rounded-2xl p-4 sm:mt-14 sm:p-8">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
                 SPOILER-FREE PACING GUIDE
               </span>
-              <h3 className="mt-1 font-cinzel text-2xl font-bold text-white">
+              <h3 className="mt-1 font-cinzel text-xl font-bold text-white sm:text-2xl">
                 8-Volume Reading Roadmap (1,432 Chapters)
               </h3>
             </div>
-            <span className="font-mono text-xs text-[#8E93A4]">
+            <span className="font-mono text-[11px] text-[#8E93A4] sm:text-xs">
               Author: Cuttlefish That Loves Diving (爱潜水的乌贼)
             </span>
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-3 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-wider text-gold/75 sm:hidden">
+            <span>Swipe Volumes ↔</span>
+            <span>Vol. 1 → Vol. 8</span>
+          </div>
+
+          <div className="no-scrollbar -mx-1 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 sm:mx-0 sm:mt-6 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {READING_ROADMAP.map((v) => (
               <div
                 key={v.vol}
-                className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#08090D]/80 p-4"
+                className="flex w-[76vw] max-w-[268px] shrink-0 snap-start flex-col justify-between rounded-xl border border-white/10 bg-[#08090D]/80 p-4 sm:w-auto sm:max-w-none"
               >
                 <div>
                   <div className="flex items-center justify-between font-mono text-[10px] text-gold">
@@ -163,12 +168,12 @@ export function CultureSection() {
         </div>
 
         {/* Official & Community Hub Links */}
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-3.5 sm:mt-10 sm:gap-4 md:grid-cols-3">
           <a
             href="https://www.webnovel.com/book/lord-of-mysteries_11022733006234505"
             target="_blank"
             rel="noopener noreferrer"
-            className="surface-plate group flex items-start justify-between rounded-2xl p-5 transition hover:border-gold/50"
+            className="surface-plate group flex items-start justify-between rounded-2xl p-4 transition hover:border-gold/50 sm:p-5"
           >
             <div>
               <BookOpen className="h-5 w-5 text-gold" />

@@ -69,16 +69,16 @@ export function FangYuanDossier() {
     <>
       <section
         id="fang-yuan"
-        className="relative bg-gradient-to-b from-[#0A0908] via-[#110D0C] to-[#0A0908] pb-20 sm:pb-24"
+        className="relative bg-gradient-to-b from-[#0A0908] via-[#110D0C] to-[#0A0908] pb-14 sm:pb-24"
       >
-        <div className="hairline-divider-cinnabar mb-20 sm:mb-24" />
+        <div className="hairline-divider-cinnabar mb-12 sm:mb-24" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           {/* Spring Autumn Cicada + Fang Yuan Core Philosophy */}
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="surface-stage-ri flex flex-col items-center justify-center rounded-2xl p-8 text-center lg:col-span-5">
+          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
+            <div className="surface-stage-ri flex flex-col items-center justify-center rounded-2xl p-5 text-center sm:p-8 lg:col-span-5">
               <svg
                 viewBox="0 0 180 180"
-                className="h-44 w-44 animate-float-slow"
+                className="h-32 w-32 animate-float-slow sm:h-44 sm:w-44"
               >
                 <circle
                   cx="90"
@@ -136,7 +136,7 @@ export function FangYuanDossier() {
               <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-cinnabar">
                 03 · GU YUE FANG YUAN (古月方源)
               </span>
-              <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-metallic-ink sm:text-4xl">
+              <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-ink sm:text-4xl">
                 The Unbending Demon of Eternal Life
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#A8A096]">
@@ -145,7 +145,7 @@ export function FangYuanDossier() {
                 on cold calculation and terrifying perseverance.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                 {FANG_YUAN_MOMENTS.map((m) => (
                   <button
                     key={m.id}
@@ -154,7 +154,7 @@ export function FangYuanDossier() {
                       playTick();
                       setSelectedMomentId(m.id);
                     }}
-                    className={`rounded-full border px-4 py-1.5 text-xs font-medium transition ${
+                    className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition sm:px-4 ${
                       m.id === activeMoment.id
                         ? "border-cinnabar bg-cinnabar/20 text-red-100"
                         : "border-white/15 bg-white/[0.03] text-[#BFB8AC] hover:border-cinnabar/50"
@@ -165,12 +165,12 @@ export function FangYuanDossier() {
                 ))}
               </div>
 
-              <div className="surface-plate-cinnabar mt-5 rounded-2xl p-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-cinzel text-xl font-bold text-white">
+              <div className="surface-plate-cinnabar mt-4 rounded-2xl p-4 sm:mt-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-cinzel text-lg font-bold text-white sm:text-xl">
                     {activeMoment.title}
                   </span>
-                  <span className="font-mono text-xs text-jade">
+                  <span className="font-mono text-[11px] text-jade sm:text-xs">
                     {activeMoment.guName}
                   </span>
                 </div>
@@ -199,13 +199,13 @@ export function FangYuanDossier() {
           </div>
 
           {/* Interactive 500-Year Regression Timeline */}
-          <div className="surface-plate mt-14 rounded-2xl p-6 sm:p-8">
+          <div className="surface-plate mt-10 rounded-2xl p-4 sm:mt-14 sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-cinnabar">
                   CHRONICLE OF REGRESSION
                 </span>
-                <h3 className="mt-1 font-cinzel text-2xl font-bold text-[#F4EFE6]">
+                <h3 className="mt-1 font-cinzel text-xl font-bold text-[#F4EFE6] sm:text-2xl">
                   Fang Yuan’s 500-Year March Timeline
                 </h3>
               </div>
@@ -214,7 +214,7 @@ export function FangYuanDossier() {
               </span>
             </div>
 
-            <div className="mt-6 grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:grid-cols-3 lg:grid-cols-6">
               {FANG_YUAN_TIMELINE.map((step, idx) => {
                 const active = step.id === activeTimeline.id;
                 return (
@@ -273,25 +273,25 @@ export function FangYuanDossier() {
           </div>
 
           {/* Five Regions & Two Heavens Interactive Ink-Wash Map */}
-          <div className="surface-plate mt-12 rounded-2xl p-6 sm:p-8">
+          <div className="surface-plate mt-10 rounded-2xl p-4 sm:mt-12 sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-jade">
                   INTERACTIVE COSMOGRAPHY · 五域两天
                 </span>
-                <h3 className="mt-1 font-cinzel text-2xl font-bold text-[#F4EFE6]">
+                <h3 className="mt-1 font-cinzel text-xl font-bold text-[#F4EFE6] sm:text-2xl">
                   The Five Regions &amp; Two Heavens
                 </h3>
               </div>
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#8E93A4]">
                 <Compass className="h-3.5 w-3.5 text-cinnabar" />
-                Click any territory to inspect
+                Tap any territory to inspect
               </span>
             </div>
 
-            <div className="mt-6 grid items-center gap-8 lg:grid-cols-12">
-              <div className="surface-stage-ri overflow-hidden rounded-xl p-4 lg:col-span-6">
-                <svg viewBox="0 0 360 272" className="h-64 w-full sm:h-72">
+            <div className="mt-5 grid items-center gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-12">
+              <div className="surface-stage-ri overflow-hidden rounded-xl p-3 sm:p-4 lg:col-span-6">
+                <svg viewBox="0 0 360 272" className="aspect-[360/272] h-auto w-full">
                   {FIVE_REGIONS.map((reg) => {
                     const active = reg.id === activeRegion.id;
                     return (
@@ -326,9 +326,33 @@ export function FangYuanDossier() {
                     );
                   })}
                 </svg>
+
+                {/* Mobile Quick Region Pills */}
+                <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto border-t border-white/10 pt-3 md:hidden">
+                  {FIVE_REGIONS.map((reg) => {
+                    const active = reg.id === activeRegion.id;
+                    return (
+                      <button
+                        key={reg.id}
+                        type="button"
+                        onClick={() => {
+                          playChime();
+                          setSelectedRegionId(reg.id);
+                        }}
+                        className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] transition ${
+                          active
+                            ? "border-cinnabar bg-cinnabar/20 text-red-100"
+                            : "border-white/10 bg-white/[0.03] text-[#BFB8AC]"
+                        }`}
+                      >
+                        {reg.name}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              <div className="surface-plate-cinnabar rounded-2xl p-6 lg:col-span-6">
+              <div className="surface-plate-cinnabar rounded-2xl p-4 sm:p-6 lg:col-span-6">
                 <div className="flex items-center justify-between">
                   <span
                     className="font-mono text-xs uppercase tracking-[0.2em]"
@@ -373,13 +397,13 @@ export function FangYuanDossier() {
           </div>
 
           {/* Truly Expandable Legends of Ren Zu Parables */}
-          <div className="surface-plate mt-12 rounded-2xl p-6 sm:p-8">
+          <div className="surface-plate mt-10 rounded-2xl p-4 sm:mt-12 sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-jade">
                   BOOK-WITHIN-A-BOOK PHILOSOPHY
                 </span>
-                <h3 className="mt-1 font-cinzel text-2xl font-bold text-[#F4EFE6]">
+                <h3 className="mt-1 font-cinzel text-xl font-bold text-[#F4EFE6] sm:text-2xl">
                   The Legends of Ren Zu (《人祖传》)
                 </h3>
               </div>
@@ -440,18 +464,18 @@ export function FangYuanDossier() {
       </section>
 
       {/* Chinese Fandom & Hiatus Context */}
-      <section id="culture" className="bg-[#0A0908] pb-20 sm:pb-24">
-        <div className="hairline-divider-cinnabar mb-20 sm:mb-24" />
+      <section id="culture" className="bg-[#0A0908] pb-14 sm:pb-24">
+        <div className="hairline-divider-cinnabar mb-12 sm:mb-24" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-cinnabar">
             04 · CHINESE READER CONTEXT
           </span>
-          <h2 className="mt-2 font-cinzel text-3xl font-bold text-metallic-ink sm:text-4xl">
+          <h2 className="mt-2 font-cinzel text-2xl font-bold text-metallic-ink sm:text-4xl">
             Why It Became a Cult Phenomenon—And Stopped at Ch. 2,334
           </h2>
 
           {/* Truly Expandable RI Culture Cards */}
-          <div className="mt-8 grid items-start gap-4 md:grid-cols-2">
+          <div className="mt-6 grid items-start gap-3.5 sm:mt-8 sm:gap-4 md:grid-cols-2">
             {RI_CULTURE_MEMES.map((item) => {
               const expanded = item.id === expandedMemeId;
               return (
@@ -508,12 +532,12 @@ export function FangYuanDossier() {
             })}
           </div>
 
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <a
               href="https://www.reddit.com/r/ReverendInsanity/"
               target="_blank"
               rel="noopener noreferrer"
-              className="surface-plate-cinnabar group flex items-center justify-between rounded-2xl p-6 transition hover:border-cinnabar"
+              className="surface-plate-cinnabar group flex items-center justify-between gap-4 rounded-2xl p-4 transition hover:border-cinnabar sm:p-6"
             >
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-cinnabar">

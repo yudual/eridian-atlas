@@ -49,15 +49,15 @@ export function CultivationLadder() {
     VENERABLES[0];
 
   return (
-    <section id="nine-ranks" className="relative bg-[#0A0908] pb-20 sm:pb-24">
-      <div className="hairline-divider-cinnabar mb-20 sm:mb-24" />
+    <section id="nine-ranks" className="relative bg-[#0A0908] pb-14 sm:pb-24">
+      <div className="hairline-divider-cinnabar mb-12 sm:mb-24" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-cinnabar">
               02 · THE NINE RANKS OF GU
             </span>
-            <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-metallic-ink sm:text-4xl">
+            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-ink sm:text-4xl">
               From Mortal Aperture to Rank 9 Venerable
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A8A096] sm:text-base">
@@ -80,7 +80,7 @@ export function CultivationLadder() {
         </div>
 
         {/* 9-Rank Interactive Ladder with Power Scale Bars */}
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
           <div className="space-y-2 lg:col-span-6">
             {GU_RANKS.map((r) => {
               const active = r.rank === selectedRank;
@@ -88,29 +88,30 @@ export function CultivationLadder() {
               return (
                 <React.Fragment key={r.rank}>
                   {isBoundary && (
-                    <div className="my-3 flex items-center gap-3 px-2 py-1">
+                    <div className="my-3 flex items-center gap-2 px-1 py-1 sm:gap-3 sm:px-2">
                       <span className="h-px flex-1 bg-gradient-to-r from-transparent via-cinnabar to-transparent" />
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cinnabar/60 bg-cinnabar/15 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-red-200">
-                        <Flame className="h-3 w-3 text-cinnabar" />
-                        Ascension Calamity · Mortal vs Immortal
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cinnabar/60 bg-cinnabar/15 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-red-200 sm:px-3 sm:text-[10px] sm:tracking-[0.18em]">
+                        <Flame className="h-3 w-3 shrink-0 text-cinnabar" />
+                        <span>Ascension · Mortal vs Immortal</span>
                       </span>
                       <span className="h-px flex-1 bg-gradient-to-r from-transparent via-cinnabar to-transparent" />
                     </div>
                   )}
                   <button
                     type="button"
+                    aria-expanded={active}
                     onClick={() => {
                       playStone();
                       setSelectedRank(r.rank);
                     }}
-                    className={`w-full rounded-xl px-4 py-3 text-left transition ${
+                    className={`w-full rounded-xl px-3.5 py-3 text-left transition sm:px-4 ${
                       active
                         ? "surface-plate-cinnabar"
                         : "surface-plate hover:border-cinnabar/40"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-between gap-2.5 sm:gap-3">
+                      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                         <span
                           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 font-mono text-xs font-bold text-[#0A0908] shadow-[inset_0_1px_2px_rgba(255,255,255,0.45),0_2px_8px_rgba(0,0,0,0.6)]"
                           style={{
@@ -119,16 +120,16 @@ export function CultivationLadder() {
                         >
                           R{r.rank}
                         </span>
-                        <div>
-                          <div className="font-cinzel text-sm font-bold text-[#F4EFE6]">
+                        <div className="min-w-0">
+                          <div className="truncate font-cinzel text-sm font-bold text-[#F4EFE6]">
                             Rank {r.rank} · {r.title}
                           </div>
-                          <div className="font-mono text-[10px] text-[#9E958A]">
+                          <div className="truncate font-mono text-[10px] text-[#9E958A]">
                             {r.zhTitle}
                           </div>
                         </div>
                       </div>
-                      <span className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[10px] text-[#C8C0B4]">
+                      <span className="hidden shrink-0 rounded-full border border-white/10 px-2 py-0.5 font-mono text-[9.5px] text-[#C8C0B4] min-[400px]:inline-block sm:px-2.5 sm:text-[10px]">
                         {r.capacity}
                       </span>
                     </div>
@@ -144,15 +145,39 @@ export function CultivationLadder() {
                         }}
                       />
                     </div>
+
+                    {/* Inline Mobile Rank Inspector (avoids scrolling down on mobile) */}
+                    {active && (
+                      <div className="mt-3 border-t border-cinnabar/25 pt-3 lg:hidden">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cinnabar">
+                            {r.realm} Tier · {r.capacity}
+                          </span>
+                          <span
+                            className="inline-flex items-center gap-1.5 font-mono text-[10px]"
+                            style={{ color: r.essenceHex }}
+                          >
+                            <span
+                              className="h-2 w-2 rounded-full"
+                              style={{ backgroundColor: r.essenceHex }}
+                            />
+                            {r.essenceColor}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-[#CFC8BE]">
+                          {r.description}
+                        </p>
+                      </div>
+                    )}
                   </button>
                 </React.Fragment>
               );
             })}
           </div>
 
-          {/* Right: Rank Inspector + Alignment-Filtered 10 Venerables */}
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <div className="surface-plate-cinnabar rounded-2xl p-6">
+          {/* Right: Rank Inspector (Desktop) + Alignment-Filtered 10 Venerables */}
+          <div className="flex flex-col gap-5 sm:gap-6 lg:col-span-6">
+            <div className="surface-plate-cinnabar hidden rounded-2xl p-6 lg:block">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-cinnabar">
                   {activeRank.realm} Tier · Rank {activeRank.rank}
@@ -178,7 +203,7 @@ export function CultivationLadder() {
             </div>
 
             {/* All 10 Rank 9 Venerables with Alignment Filter */}
-            <div className="surface-plate rounded-2xl p-6">
+            <div className="surface-plate rounded-2xl p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
                   <Crown className="h-4 w-4" />

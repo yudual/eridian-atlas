@@ -41,21 +41,24 @@ const RI_CHAPTERS: ChapterNavItem[] = [
 
 const SHIELD_META: Record<
   SpoilerLevel,
-  { label: string; short: string; tone: string }
+  { label: string; short: string; mobileShort: string; tone: string }
 > = {
   safe: {
     label: "Vol. 1 Safe",
     short: "Vol. 1 Safe",
+    mobileShort: "Safe",
     tone: "border-emerald-500/35 bg-emerald-950/35 text-emerald-300 shadow-[inset_0_1px_0_rgba(110,231,183,0.16)]",
   },
   mid: {
     label: "Mid-Story",
     short: "Mid-Story",
+    mobileShort: "Mid",
     tone: "border-gold/45 bg-gold/10 text-gold-bright shadow-[inset_0_1px_0_rgba(246,221,160,0.2)]",
   },
   full: {
     label: "Full Lore",
     short: "Full Lore",
+    mobileShort: "Full",
     tone: "border-cinnabar/55 bg-cinnabar/15 text-red-200 shadow-[inset_0_1px_0_rgba(242,135,126,0.2)]",
   },
 };
@@ -69,11 +72,24 @@ export function Navbar() {
   const [activeId, setActiveId] = useState("overview");
 
   const shieldRef = useRef<HTMLDivElement>(null);
+  const mobileNavRef = useRef<HTMLDivElement>(null);
 
   const isLotm = pathname?.startsWith("/novels/lord-of-the-mysteries");
   const isRi = pathname?.startsWith("/novels/reverend-insanity");
 
   const chapters = isLotm ? LOTM_CHAPTERS : isRi ? RI_CHAPTERS : [];
+
+  useEffect(() => {
+    const navEl = mobileNavRef.current;
+    if (!navEl) return;
+    const activeLink = navEl.querySelector<HTMLElement>(
+      `[data-chapter-id="${activeId}"]`
+    );
+    if (!activeLink) return;
+    const targetLeft =
+      activeLink.offsetLeft - navEl.clientWidth / 2 + activeLink.clientWidth / 2;
+    navEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+  }, [activeId]);
 
   useEffect(() => {
     setShieldOpen(false);
@@ -170,14 +186,14 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-[#07080C]/80 backdrop-blur-2xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+      <header className="sticky top-0 z-50 bg-[#07080C]/88 backdrop-blur-2xl">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 px-3 sm:h-16 sm:gap-3 sm:px-6">
           {/* Control 1: Geometric BrandMark + MERIDIAN + Visual Exhibition Switcher */}
-          <div className="relative flex items-center gap-3">
+          <div className="relative flex min-w-0 items-center gap-1.5 sm:gap-3">
             <Link
               href="/"
               onClick={() => playTick()}
-              className={`group flex items-center gap-2.5 font-cinzel text-sm font-semibold tracking-[0.28em] text-[#F4F1EA] transition sm:text-[15px] ${
+              className={`group flex shrink-0 items-center gap-1.5 font-cinzel text-[11px] font-semibold tracking-[0.12em] text-[#F4F1EA] transition sm:gap-2.5 sm:text-[15px] sm:tracking-[0.28em] ${
                 isRi ? "hover:text-cinnabar" : "hover:text-gold"
               }`}
             >
@@ -186,7 +202,7 @@ export function Navbar() {
                 size="sm"
                 className="transition-transform duration-300 group-hover:rotate-12"
               />
-              <span>MERIDIAN</span>
+              <span className="hidden min-[355px]:inline">MERIDIAN</span>
             </Link>
 
             <span className="hidden h-4 w-px bg-white/15 sm:inline-block" />
@@ -235,7 +251,7 @@ export function Navbar() {
           )}
 
           {/* Control 3, 4 & 5: Sound Toggle + Spotlight Search + Spoiler Shield */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={toggleSound}
@@ -243,7 +259,7 @@ export function Navbar() {
                 soundEnabled ? "Mute tactile audio" : "Enable tactile audio"
               }
               title={soundEnabled ? "Tactile Audio: On" : "Tactile Audio: Muted"}
-              className={`flex h-8 w-8 items-center justify-center rounded-full border transition ${
+              className={`flex h-7 w-7 items-center justify-center rounded-full border transition sm:h-8 sm:w-8 ${
                 soundEnabled
                   ? isRi
                     ? "border-cinnabar/40 bg-cinnabar/10 text-red-200 hover:border-cinnabar"
@@ -266,7 +282,7 @@ export function Navbar() {
                 setSearchOpen(true);
               }}
               aria-label="Search archive"
-              className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-1.5 text-xs text-[#C8C4BA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-gold/40 hover:text-white"
+              className="flex h-7 w-7 items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] text-xs text-[#C8C4BA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-gold/40 hover:text-white sm:h-auto sm:w-auto sm:px-2.5 sm:py-1.5"
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9px] text-[#8E93A4] md:inline">
@@ -284,13 +300,14 @@ export function Navbar() {
                   setShieldOpen((prev) => !prev);
                 }}
                 aria-label="Toggle Spoiler Shield"
-                className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition ${SHIELD_META[level].tone}`}
+                className={`flex items-center gap-1 rounded-full border px-2 py-1 font-mono text-[10px] uppercase tracking-wide transition sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-wider ${SHIELD_META[level].tone}`}
               >
-                <ShieldIcon className="h-3.5 w-3.5" />
+                <ShieldIcon className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
                 <span className="hidden xl:inline">Shield:</span>
-                <span>{SHIELD_META[level].short}</span>
+                <span className="sm:hidden">{SHIELD_META[level].mobileShort}</span>
+                <span className="hidden sm:inline">{SHIELD_META[level].short}</span>
                 <ChevronDown
-                  className={`h-3 w-3 opacity-80 transition-transform duration-200 ${
+                  className={`h-2.5 w-2.5 shrink-0 opacity-80 transition-transform duration-200 sm:h-3 sm:w-3 ${
                     shieldOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -299,7 +316,7 @@ export function Navbar() {
               {shieldOpen && (
                 <div
                   role="menu"
-                  className="surface-plate animate-menu-reveal absolute right-0 mt-2 w-64 rounded-xl p-2 backdrop-blur-2xl"
+                  className="surface-plate animate-menu-reveal absolute right-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-xl p-2 backdrop-blur-2xl"
                 >
                   <div className="px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E93A4]">
                     Spoiler Shield Level
@@ -314,7 +331,7 @@ export function Navbar() {
                         setLevel(opt);
                         setShieldOpen(false);
                       }}
-                      className={`mt-1 flex w-full items-start justify-between rounded-lg px-2.5 py-2 text-left text-xs transition ${
+                      className={`mt-1 flex w-full items-start justify-between rounded-lg px-2.5 py-2.5 text-left text-xs transition ${
                         level === opt
                           ? "bg-white/10 text-white"
                           : "text-[#B8B4AA] hover:bg-white/5"
@@ -349,29 +366,39 @@ export function Navbar() {
 
         {/* Compact mobile/tablet section bar */}
         {chapters.length > 0 && (
-          <div className="flex items-center gap-4 overflow-x-auto border-t border-white/5 px-4 py-2 xl:hidden">
-            {chapters.map((item) => {
-              const active = activeId === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => {
-                    playTick();
-                    setActiveId(item.id);
-                  }}
-                  className={`shrink-0 font-mono text-[10px] tracking-[0.16em] ${
-                    active
-                      ? isRi
-                        ? "text-cinnabar"
-                        : "text-gold"
-                      : "text-[#8E93A4]"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+          <div className="relative border-t border-white/5 xl:hidden">
+            <div
+              ref={mobileNavRef}
+              className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3 py-1.5 pr-8 sm:px-6"
+            >
+              {chapters.map((item) => {
+                const active = activeId === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    data-chapter-id={item.id}
+                    onClick={() => {
+                      playTick();
+                      setActiveId(item.id);
+                    }}
+                    className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] transition ${
+                      active
+                        ? isRi
+                          ? "border-cinnabar/55 bg-cinnabar/15 text-red-200"
+                          : "border-gold/45 bg-gold/12 text-gold-bright"
+                        : "border-transparent text-[#8E93A4] active:bg-white/5"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-[#07080C] to-transparent"
+            />
           </div>
         )}
 

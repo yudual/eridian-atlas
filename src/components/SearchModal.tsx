@@ -551,7 +551,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         type="button"
         onMouseEnter={() => setSelectedIdx(flatIndex)}
         onClick={() => navigateToEntry(item)}
-        className={`group relative flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-all duration-150 ${
+        className={`group relative flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-3 text-left transition-all duration-150 sm:gap-3 sm:px-3.5 sm:py-2.5 ${
           active ? "bg-white/[0.065]" : "hover:bg-white/[0.03]"
         }`}
       >
@@ -621,11 +621,11 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Search MERIDIAN Atlas"
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/75 px-3 pt-14 backdrop-blur-xl sm:px-4 sm:pt-20"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/80 px-2.5 pt-3 pb-3 backdrop-blur-xl sm:px-4 sm:pt-20"
       onClick={onClose}
     >
       <div
-        className="animate-menu-reveal relative w-full max-w-[880px] overflow-hidden rounded-[22px] border border-white/[0.12] bg-[#0A0C12]/95 shadow-[0_40px_120px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-3xl"
+        className="animate-menu-reveal relative flex max-h-[86dvh] w-full max-w-[880px] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0A0C12]/95 shadow-[0_40px_120px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-3xl sm:max-h-[80vh] sm:rounded-[22px]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Whisper-soft top theme glow */}
@@ -640,7 +640,7 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         />
 
         {/* Airy Spotlight Search Header */}
-        <div className="relative z-10 flex h-16 items-center gap-3.5 border-b border-white/[0.08] px-5 sm:px-6">
+        <div className="relative z-10 flex h-14 shrink-0 items-center gap-3 border-b border-white/[0.08] px-4 sm:h-16 sm:gap-3.5 sm:px-6">
           <Search
             className={`h-[18px] w-[18px] shrink-0 ${
               isRi ? "text-cinnabar" : "text-gold"
@@ -652,15 +652,15 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search pathways, sequences, characters, Sefirot, Gu ranks..."
-            className="w-full bg-transparent text-[15px] text-[#F7F3EA] placeholder:text-[#6B7085] sm:text-base"
+            placeholder="Search pathways, characters, Gu..."
+            className="w-full bg-transparent text-base text-[#F7F3EA] placeholder:text-[#6B7085]"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear query"
-              className="rounded-full p-1 text-[#7D8296] transition hover:bg-white/[0.06] hover:text-white"
+              className="rounded-full p-1.5 text-[#7D8296] transition hover:bg-white/[0.06] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -669,14 +669,15 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="shrink-0 rounded-md border border-white/15 bg-white/[0.05] px-2 py-1 font-mono text-[10px] tracking-widest text-[#9AA0B4] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition hover:border-white/30 hover:text-white"
+            className="shrink-0 rounded-md border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] tracking-widest text-[#9AA0B4] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition hover:border-white/30 hover:text-white"
           >
-            ESC
+            <span className="sm:hidden">CLOSE</span>
+            <span className="hidden sm:inline">ESC</span>
           </button>
         </div>
 
         {/* Clean Underline Segmented Tabs (No Pill Clutter) */}
-        <div className="relative z-10 flex h-11 items-center gap-5 overflow-x-auto border-b border-white/[0.08] px-5 sm:px-6">
+        <div className="no-scrollbar relative z-10 flex h-11 shrink-0 items-center gap-4 overflow-x-auto border-b border-white/[0.08] px-4 sm:gap-5 sm:px-6">
           {FILTER_TABS.map((cat) => {
             const active = filterCat === cat;
             return (
@@ -709,9 +710,9 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         </div>
 
         {/* Sculptural Two-Column Spotlight Body */}
-        <div className="relative z-10 grid max-h-[58vh] md:grid-cols-12">
+        <div className="relative z-10 grid min-h-0 flex-1 overflow-hidden md:grid-cols-12">
           {/* Left Column: Calm Grouped Results */}
-          <div className="max-h-[56vh] overflow-y-auto border-b border-white/[0.08] p-3 md:col-span-7 md:border-b-0 md:border-r">
+          <div className="h-full overflow-y-auto border-b border-white/[0.08] p-2.5 sm:p-3 md:col-span-7 md:max-h-[56vh] md:border-b-0 md:border-r">
             {groupedResults.flat.length === 0 ? (
               <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
                 <Compass className="h-7 w-7 text-[#555A6E]" />
@@ -857,8 +858,8 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
         </div>
 
         {/* Matte Physical Keycap Footer */}
-        <div className="relative z-10 flex items-center justify-between border-t border-white/[0.07] bg-black/40 px-5 py-2.5 font-mono text-[10px] text-[#72778C] sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="relative z-10 flex shrink-0 items-center justify-between border-t border-white/[0.07] bg-black/40 px-4 py-2 font-mono text-[10px] text-[#72778C] sm:px-6 sm:py-2.5">
+          <div className="hidden items-center gap-3 md:flex">
             <span className="flex items-center gap-1">
               <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 text-[9px] text-[#B8B4AA]">
                 ↑
@@ -875,9 +876,11 @@ export function SearchModal({ open, onClose, theme }: SearchModalProps) {
               <span>Open</span>
             </span>
           </div>
+          <span className="md:hidden">Tap any entry to jump</span>
           <span>
             {groupedResults.flat.length} result
-            {groupedResults.flat.length === 1 ? "" : "s"} · ⌘K
+            {groupedResults.flat.length === 1 ? "" : "s"}
+            <span className="hidden md:inline"> · ⌘K</span>
           </span>
         </div>
       </div>

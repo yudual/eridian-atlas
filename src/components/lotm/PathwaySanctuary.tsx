@@ -45,6 +45,7 @@ export function PathwaySanctuary() {
   const [compareId, setCompareId] = useState<string>("error");
   const [activeSeq, setActiveSeq] = useState<number>(9);
   const [tierFilter, setTierFilter] = useState<TierFilter>("all");
+  const [mobileStageView, setMobileStageView] = useState<"selector" | "panorama">("selector");
 
   const handleFocus = useCallback((id: string, subId?: string) => {
     if (PATHWAYS.some((p) => p.id === id)) {
@@ -155,16 +156,16 @@ export function PathwaySanctuary() {
   ]);
 
   return (
-    <section id="pathways" className="relative bg-[#08090D] pb-20 sm:pb-24">
-      <div className="hairline-divider mb-20 sm:mb-24" />
+    <section id="pathways" className="relative bg-[#08090D] pb-14 sm:pb-24">
+      <div className="hairline-divider mb-12 sm:mb-24" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Section Header + Video-style Analogy Card */}
-        <div className="grid items-start gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold">
               02 · THE BEYONDER SYSTEM
             </span>
-            <h2 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
+            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-metallic-gold sm:text-4xl">
               The 22 Luminous Pathways
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A3A7B8] sm:text-base">
@@ -231,12 +232,12 @@ export function PathwaySanctuary() {
         </div>
 
         {/* Curved 22-Pillar Interactive Amphitheater */}
-        <div className="surface-stage relative mt-10 overflow-hidden rounded-2xl p-4 sm:p-8">
+        <div className="surface-stage relative mt-8 overflow-hidden rounded-2xl p-3.5 sm:mt-10 sm:p-8">
           {/* Full Bilingual Floating Nameplate Bar (Zero truncation!) */}
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#07080D]/80 px-4 py-2.5">
-            <div className="flex items-center gap-2.5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#07080D]/80 px-3 py-2 sm:px-4 sm:py-2.5">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
               <span
-                className="h-2.5 w-2.5 rounded-full"
+                className="h-2.5 w-2.5 shrink-0 rounded-full"
                 style={{
                   backgroundColor: displayNameplate.color,
                   boxShadow: `0 0 12px ${displayNameplate.color}`,
@@ -253,9 +254,173 @@ export function PathwaySanctuary() {
               </span>
             </div>
             <div className="font-mono text-[10px] uppercase tracking-wider text-[#9AA0B4]">
-              College: <span className="text-gold">{displayNameplateSefirah.name}</span> · Active: Seq {activeSeq}
+              College: <span className="text-gold">{displayNameplateSefirah.name}</span> · Seq {activeSeq}
             </div>
           </div>
+
+          {/* Mobile Mode Toggle: Touch Selector vs 22-Pillar Panorama */}
+          <div className="relative z-10 mb-3 flex items-center justify-between gap-2 md:hidden">
+            <div className="inline-flex w-full rounded-xl border border-white/10 bg-black/40 p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  playTick();
+                  setMobileStageView("selector");
+                }}
+                className={`flex-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition ${
+                  mobileStageView === "selector"
+                    ? "bg-gold/20 text-gold-bright"
+                    : "text-[#8E93A4]"
+                }`}
+              >
+                Touch Selector
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTick();
+                  setMobileStageView("panorama");
+                }}
+                className={`flex-1 rounded-lg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition ${
+                  mobileStageView === "panorama"
+                    ? "bg-gold/20 text-gold-bright"
+                    : "text-[#8E93A4]"
+                }`}
+              >
+                22-Pillar Panorama ↔
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Touch-First Pathway & Sequence Picker */}
+          {mobileStageView === "selector" && (
+            <div className="relative z-10 space-y-3 md:hidden">
+              {/* 9 Colleges Strip */}
+              <div>
+                <div className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                  1. Sefirot Colleges (9)
+                </div>
+                <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+                  {SEFIRAH_GROUPS.map((grp) => {
+                    const isGrpActive = selectedSefirah.id === grp.id;
+                    return (
+                      <button
+                        key={grp.id}
+                        type="button"
+                        onClick={() => {
+                          playChime();
+                          if (compareMode) {
+                            if (grp.leadId !== selectedId) setCompareId(grp.leadId);
+                          } else {
+                            setSelectedId(grp.leadId);
+                            setActiveSeq(9);
+                          }
+                        }}
+                        className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] transition ${
+                          isGrpActive
+                            ? "border-gold/70 bg-gold/15 text-gold-bright"
+                            : "border-white/10 bg-white/[0.03] text-[#9AA0B4]"
+                        }`}
+                      >
+                        {grp.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 22 Pathways 2-Row Swipeable Grid */}
+              <div>
+                <div className="mb-1.5 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                  <span>2. {compareMode ? "Pick 2nd Pathway" : "22 Pathways (Swipe ↔)"}</span>
+                  <span className="text-gold/80">
+                    #{String(selectedPathway.pillarIndex + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="no-scrollbar grid grid-flow-col grid-rows-2 gap-1.5 overflow-x-auto pb-1">
+                  {PATHWAYS.map((pathway, idx) => {
+                    const isSelected = pathway.id === selectedId;
+                    const isCompare = compareMode && pathway.id === compareId;
+                    const isNeighbor = neighborIds.includes(pathway.id);
+                    return (
+                      <button
+                        key={pathway.id}
+                        type="button"
+                        onClick={() => handleSegmentClick(pathway.id, activeSeq)}
+                        className={`flex w-[142px] items-center gap-2 rounded-lg border px-2.5 py-2 text-left transition ${
+                          isSelected
+                            ? "border-gold bg-gold/15 text-gold-bright shadow-[0_0_16px_rgba(232,196,118,0.2)]"
+                            : isCompare
+                            ? isCompatibleSwitch
+                              ? "border-emerald-400 bg-emerald-950/70 text-emerald-200"
+                              : "border-crimson-bright bg-crimson/35 text-red-200"
+                            : isNeighbor && !compareMode
+                            ? "border-white/25 bg-[#131622] text-[#F4F1EA]"
+                            : "border-white/10 bg-[#0B0D14]/85 text-[#B8B4AA]"
+                        }`}
+                      >
+                        <span
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                          style={{
+                            backgroundColor: pathway.color,
+                            boxShadow: isSelected ? `0 0 10px ${pathway.color}` : "none",
+                          }}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-[11px] font-semibold leading-tight">
+                            {String(idx + 1).padStart(2, "0")} · {pathway.name}
+                          </div>
+                          <div className="truncate font-mono text-[9px] text-[#8E93A4]">
+                            {pathway.zhName}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 10-Rung Tappable Sequence Pad (Seq 9 -> Seq 0) */}
+              <div>
+                <div className="mb-1.5 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
+                  <span>3. Select Sequence Rung</span>
+                  <span className="text-gold/80">Seq 9 (Base) → Seq 0 (God)</span>
+                </div>
+                <div className="grid grid-cols-5 gap-1.5">
+                  {selectedPathway.sequences.map((s) => {
+                    const active = s.seq === activeSeq;
+                    return (
+                      <button
+                        key={s.seq}
+                        type="button"
+                        onClick={() => {
+                          playTick();
+                          setActiveSeq(s.seq);
+                          setTierFilter("all");
+                        }}
+                        className={`flex flex-col items-center justify-center rounded-lg border py-2 text-center transition active:scale-95 ${
+                          active
+                            ? "border-gold bg-gold/20 text-gold-bright shadow-[0_0_16px_rgba(232,196,118,0.28)]"
+                            : "border-white/10 bg-[#0B0D14]/85 text-[#C8C4BA]"
+                        }`}
+                      >
+                        <span
+                          className="mb-1 h-1.5 w-6 rounded-full"
+                          style={{
+                            backgroundColor: active ? "#FFFFFF" : selectedPathway.color,
+                            opacity: active ? 1 : s.seq <= 4 ? 0.85 : 0.5,
+                          }}
+                        />
+                        <span className="font-mono text-[10px] font-bold">
+                          S{s.seq}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Drifting grey fog floor glow */}
           <div
@@ -263,7 +428,11 @@ export function PathwaySanctuary() {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[radial-gradient(ellipse_at_bottom,rgba(232,196,118,0.12),transparent_70%)]"
           />
 
-          <div className="overflow-x-auto pb-2">
+          <div
+            className={`overflow-x-auto pb-2 ${
+              mobileStageView === "panorama" ? "block" : "hidden md:block"
+            }`}
+          >
             <div className="relative mx-auto min-w-[780px] max-w-[1100px] pt-6">
               {/* SVG Energy Arc Overlay */}
               <svg
@@ -492,16 +661,16 @@ export function PathwaySanctuary() {
                 );
               })}
             </div>
-            <span className="font-mono text-[11px] text-[#7D8296]">
+            <span className="hidden font-mono text-[11px] text-[#7D8296] md:inline">
               Tip: Click top segments for Seq 0–4, bottom for Seq 5–9
             </span>
           </div>
         </div>
 
         {/* 10-Sequence Ladder Inspector */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-12">
+        <div className="mt-6 grid gap-5 sm:mt-8 sm:gap-6 lg:grid-cols-12">
           {/* Pathway Dossier Summary */}
-          <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-6 lg:col-span-4">
+          <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-4">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span
@@ -523,9 +692,30 @@ export function PathwaySanctuary() {
                 {selectedPathway.zhName} · Sefirah: {selectedSefirah.name}
               </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#B6BAC9]">
+              <p className="mt-3 text-sm leading-relaxed text-[#B6BAC9] sm:mt-4">
                 {selectedPathway.shortRole}.
               </p>
+
+              {/* Quick Seq Stepper on mobile/tablet inside Dossier */}
+              <div className="mt-4 flex flex-wrap gap-1.5 lg:hidden">
+                {selectedPathway.sequences.map((s) => (
+                  <button
+                    key={s.seq}
+                    type="button"
+                    onClick={() => {
+                      playTick();
+                      setActiveSeq(s.seq);
+                    }}
+                    className={`rounded-md border px-2 py-1 font-mono text-[10px] transition ${
+                      s.seq === activeSeq
+                        ? "border-gold bg-gold/20 text-gold-bright"
+                        : "border-white/10 bg-white/[0.03] text-[#9AA0B4]"
+                    }`}
+                  >
+                    S{s.seq}
+                  </button>
+                ))}
+              </div>
 
               {(() => {
                 const seqObj =

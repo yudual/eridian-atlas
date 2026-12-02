@@ -19,7 +19,7 @@ export function AnalogyCard({
 
   return (
     <aside
-      className={`relative overflow-hidden rounded-sm px-5 py-4 backdrop-blur-xl ${
+      className={`relative overflow-hidden rounded-sm px-4 py-3.5 backdrop-blur-xl sm:px-5 sm:py-4 ${
         isRi ? "surface-plate-cinnabar" : "surface-plate-gold"
       } ${className}`}
     >
@@ -67,11 +67,11 @@ export function AnalogyCard({
           </span>
         )}
       </div>
-      <p className="relative z-10 mt-1.5 font-cormorant text-xl font-semibold leading-tight tracking-wide text-[#F7F3EA] sm:text-2xl">
+      <p className="relative z-10 mt-1.5 font-cormorant text-lg font-semibold leading-tight tracking-wide text-[#F7F3EA] sm:text-2xl">
         {headline}
       </p>
       {subtext && (
-        <p className="relative z-10 mt-1.5 text-xs leading-relaxed text-[#ABA79E] sm:text-[13px]">
+        <p className="relative z-10 mt-1.5 text-[12.5px] leading-relaxed text-[#ABA79E] sm:text-[13px]">
           {subtext}
         </p>
       )}

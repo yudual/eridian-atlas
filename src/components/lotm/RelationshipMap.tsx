@@ -47,9 +47,9 @@ export function RelationshipMap({
   }, [activeNode, connectedEdges]);
 
   return (
-    <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
+    <div className="mt-8 grid items-center gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
       {/* Left: Interactive SVG Constellation Relationship Map */}
-      <div className="surface-stage relative overflow-hidden rounded-2xl p-5 sm:p-6 lg:col-span-7">
+      <div className="surface-stage relative overflow-hidden rounded-2xl p-4 sm:p-6 lg:col-span-7">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#8E93A4]">
           <span>KLEIN MORETTI · CONSTELLATION WEB</span>
           <div className="flex items-center gap-3">
@@ -66,7 +66,7 @@ export function RelationshipMap({
           </div>
         </div>
 
-        <svg viewBox="0 0 640 390" className="h-[340px] w-full sm:h-[370px]">
+        <svg viewBox="0 0 640 390" className="aspect-[640/390] h-auto w-full">
           <defs>
             <filter id="nodeGlow" x="-30%" y="-30%" width="160%" height="160%">
               <feGaussianBlur stdDeviation="3" result="blur" />
@@ -121,6 +121,10 @@ export function RelationshipMap({
                 className="cursor-pointer"
               >
                 <circle
+                  r={26}
+                  fill="transparent"
+                />
+                <circle
                   r={node.isCenter ? 24 : active ? 20 : 16}
                   fill="#090B12"
                   stroke={ringColor}
@@ -134,10 +138,10 @@ export function RelationshipMap({
                   opacity={related ? 1 : 0.45}
                 />
                 <text
-                  y={node.isCenter ? 38 : 30}
+                  y={node.isCenter ? 39 : 31}
                   textAnchor="middle"
                   fill={active ? "#FFF4D1" : related ? "#E4DFD3" : "#74798D"}
-                  fontSize="11"
+                  fontSize="12"
                   fontWeight={active ? "700" : "500"}
                   fontFamily="sans-serif"
                 >
@@ -147,10 +151,43 @@ export function RelationshipMap({
             );
           })}
         </svg>
+
+        {/* Mobile Quick Character Strip (for comfortable thumb selection) */}
+        <div className="mt-3 border-t border-white/10 pt-3 md:hidden">
+          <div className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#8E93A4]">
+            Tap Character Node
+          </div>
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+            {RELATIONSHIP_NODES.map((node) => {
+              const active = node.id === activeNode.id;
+              return (
+                <button
+                  key={node.id}
+                  type="button"
+                  onClick={() => {
+                    playChime();
+                    onSelectNode(node.id);
+                  }}
+                  className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+                    active
+                      ? node.relationToKlein === "nemesis"
+                        ? "border-crimson-bright bg-crimson/25 text-red-100"
+                        : node.relationToKlein === "complex"
+                        ? "border-purple-400 bg-purple-950/50 text-purple-200"
+                        : "border-gold bg-gold/15 text-gold-bright"
+                      : "border-white/10 bg-white/[0.03] text-[#B8B4AA]"
+                  }`}
+                >
+                  {node.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* Right: Character Relationship Dossier */}
-      <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+      <div className="surface-plate-gold flex flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-5">
         <div>
           <div className="flex items-center justify-between gap-2">
             <span

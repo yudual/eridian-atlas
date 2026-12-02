@@ -35,6 +35,10 @@ export function AmbientCanvas({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const isMobile =
+      typeof window !== "undefined" && window.innerWidth < 640;
+    const count = isMobile ? Math.min(density, 22) : density;
+
     let width = (canvas.width = canvas.offsetWidth);
     let height = (canvas.height = canvas.offsetHeight);
 
@@ -46,7 +50,7 @@ export function AmbientCanvas({
 
     window.addEventListener("resize", handleResize);
 
-    const particles: Particle[] = Array.from({ length: density }, (_, i) => ({
+    const particles: Particle[] = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       r: Math.random() * 1.7 + 0.5,
@@ -76,16 +80,16 @@ export function AmbientCanvas({
           if (p.x > width + 10) p.x = -10;
         }
 
+        const rgb = p.ember ? emberRgb : dustRgb;
+        if (p.ember) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${p.alpha * 0.16})`;
+          ctx.fill();
+        }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        const rgb = p.ember ? emberRgb : dustRgb;
         ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
-        if (p.ember) {
-          ctx.shadowColor = `rgba(${emberRgb}, 0.65)`;
-          ctx.shadowBlur = 8;
-        } else {
-          ctx.shadowBlur = 0;
-        }
         ctx.fill();
       }
 

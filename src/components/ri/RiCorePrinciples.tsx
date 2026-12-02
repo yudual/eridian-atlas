@@ -9,11 +9,11 @@ export function RiCorePrinciples() {
   const [selectedId, setSelectedId] = useState<string>(RI_CORE_PRINCIPLES[0].id);
 
   return (
-    <div className="mt-14">
-      <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#9E958A]">
-        Three Iron Laws of the Gu World (Click to inspect)
+    <div className="mt-10 sm:mt-14">
+      <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#9E958A] sm:mb-4 sm:tracking-[0.22em]">
+        Three Iron Laws of the Gu World (Tap to inspect)
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
         {RI_CORE_PRINCIPLES.map((rule) => {
           const active = rule.id === selectedId;
           return (
@@ -24,7 +24,7 @@ export function RiCorePrinciples() {
                 playTick();
                 setSelectedId(rule.id);
               }}
-              className={`rounded-xl p-5 text-left transition-all ${
+              className={`rounded-xl p-4 text-left transition-all sm:p-5 ${
                 active
                   ? "surface-plate-cinnabar"
                   : "surface-plate hover:border-cinnabar/40"
