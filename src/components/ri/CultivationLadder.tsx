@@ -4,11 +4,9 @@ import React, { useCallback, useMemo, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { Crown, Flame, ShieldAlert, Sparkles } from "lucide-react";
 import { APERTURE_GRADES, GU_RANKS, VENERABLES } from "@/data/ri";
-import { AnalogyCard } from "@/components/AnalogyCard";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { CinnabarSealStamp, VenerableSealSvg } from "@/components/ri/RiArtwork";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import { RI_RANKS_ZH, RI_VENERABLES_ZH } from "@/data/zh-lore";
@@ -75,7 +73,6 @@ const RANK_TRIBULATION_ZH: Record<number, string> = {
 };
 
 export function CultivationLadder() {
-  const { playStone, playTick } = useSound();
   const { lang, t } = useLanguage();
   const [selectedRank, setSelectedRank] = useState<number>(6);
   const [alignmentFilter, setAlignmentFilter] = useState<AlignmentFilter>("All");
@@ -120,8 +117,8 @@ export function CultivationLadder() {
       className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <Reveal className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cinnabar">
               {t("02 · The Nine Ranks of Gu", "02 · 一转到九转修行阶梯")}
             </span>
@@ -131,27 +128,18 @@ export function CultivationLadder() {
                 "从凡人开窍到九转无敌尊者"
               )}
             </h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-secondary sm:text-base">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
               {t(
-                "Each Rank spans Initial, Middle, Upper, and Peak stages. Ranks 1–5 burn Primeval Essence; crossing Rank 6 shatters the aperture into a Blessed Land where every Immortal Essence tier jumps 100× in power—and Heaven comes to collect with Tribulations.",
-                "一至九转每转细分初、中、高、巅峰。五转皆凡，六转碎窍化作福地仙窍：仙元每升一层威力暴涨百倍，但每隔十年、百年便要硬扛天地浩劫的收账。"
+                "Ranks 1–5 are mortal; Rank 6 shatters the aperture into a Blessed Land where Immortal Essence jumps 100× per tier.",
+                "五转皆凡，六转碎窍成仙：仙元每升一转威力暴涨百倍，代价是天地定期降下灾劫。"
               )}
             </p>
           </div>
 
-          <div className="lg:col-span-5">
-            <AnalogyCard
-              theme="ri"
-              label={t("Think of It As", "通俗类比")}
-              headline={t(
-                "Gu Worms Are Living Apps; Primeval Essence Is Your Battery",
-                "蛊虫是活体功能 App，真元仙元就是你的能量电池"
-              )}
-              subtext={t(
-                "Ranks 1–5 upgrade battery voltage from copper to crystal. Rank 6+ turns your phone into an entire self-sustaining pocket world—taxed by lightning.",
-                "一到五转是从青铜到紫晶扩容电池；六转成仙后直接化身自给自足的小世界——代价是天劫定期收租。"
-              )}
-            />
+          <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-cinnabar/25 bg-surface px-4 py-2 text-xs font-medium text-ink-secondary">
+            <span className="text-ink">{t("R1–5 Mortal", "1–5转 凡人")}</span>
+            <span>→</span>
+            <span className="font-semibold text-cinnabar">{t("R6–9 Immortal (100×)", "6–9转 蛊仙百倍跃迁")}</span>
           </div>
         </Reveal>
 
@@ -182,10 +170,7 @@ export function CultivationLadder() {
                   <button
                     type="button"
                     aria-expanded={active}
-                    onClick={() => {
-                      playStone();
-                      setSelectedRank(r.rank);
-                    }}
+                    onClick={() => setSelectedRank(r.rank)}
                     className={`w-full rounded-xl px-4 py-3.5 text-left transition ${
                       active
                         ? "surface-plate-cinnabar"
@@ -327,10 +312,7 @@ export function CultivationLadder() {
                         <button
                           key={f}
                           type="button"
-                          onClick={() => {
-                            playTick();
-                            setAlignmentFilter(f);
-                          }}
+                          onClick={() => setAlignmentFilter(f)}
                           className={`relative rounded-full px-3 py-1 text-xs font-medium transition ${
                             active
                               ? f === "Demonic"
@@ -376,10 +358,7 @@ export function CultivationLadder() {
                     <button
                       key={v.name}
                       type="button"
-                      onClick={() => {
-                        playStone();
-                        setSelectedVenerableName(v.name);
-                      }}
+                      onClick={() => setSelectedVenerableName(v.name)}
                       className={`group flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-medium transition ${
                         active
                           ? v.alignment === "Demonic"
@@ -507,10 +486,7 @@ export function CultivationLadder() {
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setSubTab(tab.id);
-                    }}
+                    onClick={() => setSubTab(tab.id)}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                       active
                         ? "border-cinnabar bg-cinnabar/15 text-cinnabar"
@@ -540,25 +516,28 @@ export function CultivationLadder() {
                     className="flex flex-col justify-between rounded-xl border border-line/12 bg-stage/60 p-4"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-baseline justify-between gap-2">
                         <span className="font-cinzel text-sm font-bold text-ink">
                           {lang === "zh" ? g.zhGrade : g.grade}
                         </span>
+                        <span className="font-mono text-sm font-bold" style={{ color: g.color }}>
+                          {g.percent}%
+                        </span>
                       </div>
-                      <div className="mt-1 text-xs font-medium" style={{ color: g.color }}>
+                      <div className="mt-1 text-[11px] font-medium text-ink-muted">
                         {lang === "zh" ? g.zhCapacityRange : g.capacityRange}
                       </div>
-                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-line/10">
+                      <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-line/10">
                         <div
                           className="h-full rounded-full"
                           style={{ width: `${g.percent}%`, backgroundColor: g.color }}
                         />
                       </div>
-                      <p className="mt-2.5 text-xs leading-relaxed text-ink-secondary">
+                      <p className="mt-3 text-[13px] leading-[1.65] text-ink-secondary">
                         {lang === "zh" ? g.zhNote : g.note}
                       </p>
                     </div>
-                    <div className="mt-3 border-t border-line/10 pt-2 text-[11px] font-semibold text-ink-muted">
+                    <div className="mt-3 inline-flex w-fit rounded-md border border-line/12 bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink-muted">
                       {lang === "zh" ? g.zhCeiling : g.ceiling}
                     </div>
                   </div>

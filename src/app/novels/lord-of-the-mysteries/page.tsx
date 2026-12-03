@@ -1,13 +1,5 @@
 import type { Metadata } from "next";
-import { LotmHero } from "@/components/lotm/LotmHero";
-import { PathwaySanctuary } from "@/components/lotm/PathwaySanctuary";
-import { PathwayQuiz } from "@/components/lotm/PathwayQuiz";
-import { SefirotGallery } from "@/components/lotm/SefirotGallery";
-import { EpochStratigraphy } from "@/components/lotm/EpochStratigraphy";
-import { TarotTable } from "@/components/lotm/TarotTable";
-import { CultureSection } from "@/components/lotm/CultureSection";
-import { NextExhibitionBanner } from "@/components/NextExhibitionBanner";
-import { AdSlot } from "@/components/AdSlot";
+import { LotmExhibitionShell } from "@/components/lotm/LotmExhibitionShell";
 
 export const metadata: Metadata = {
   title:
@@ -85,31 +77,12 @@ export default function LordOfTheMysteriesPage() {
   ];
 
   return (
-    <div className="bg-canvas text-ink">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <LotmHero />
-
-      <PathwaySanctuary />
-
-      <PathwayQuiz />
-
-      <AdSlot slotLabel="In-Content Exhibition Ad Slot — Lord of the Mysteries Lore Guide" />
-
-      <SefirotGallery />
-
-      <EpochStratigraphy />
-
-      <AdSlot slotLabel="In-Content Exhibition Ad Slot — Tarot Club & Reading Roadmap" />
-
-      <TarotTable />
-
-      <CultureSection />
-
-      <NextExhibitionBanner target="ri" />
-    </div>
+      <LotmExhibitionShell />
+    </>
   );
 }

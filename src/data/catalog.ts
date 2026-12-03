@@ -43,9 +43,10 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
     tagline: "22 Pathways · 9 Sefirot · Tarot Club",
     zhTagline: "22条途径 · 九大源质 · 塔罗会",
     summary:
-      "22 Beyonder Pathways, 9 Sefirot, Five Epochs, and the Tarot Club mapped in spoiler-safe clarity.",
+      "22 Pathways, 9 Sefirot, and Tarot Club dossiers—mapped in spoiler-safe clarity.",
     zhSummary:
-      "完整拆解 22 条非凡途径、九大源质归属、五纪元历史地层与灰雾之上的塔罗会人物关系。",
+      "22 条非凡途径、九大源质与塔罗会图鉴，一图看懂且全程防剧透。",
+    coverImage: "/images/art/lotm-hero.png",
     highlights: [
       { en: "22 Pathways", zh: "22 条途径" },
       { en: "9 Sefirot", zh: "九大源质" },
@@ -70,9 +71,10 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
     tagline: "9 Gu Ranks · 10 Venerables · Five Regions",
     zhTagline: "一至九转 · 十大尊者 · 五域两天",
     summary:
-      "Ranks 1–9 Gu progression, Ten Venerables, the Five Regions map, and Fang Yuan’s 500-year chronicle.",
+      "Ranks 1–9 Gu progression, Ten Venerables, Five Regions map, and Fang Yuan’s 500-year march.",
     zhSummary:
-      "梳理一至九转修仙阶梯、古今十大尊者、五域两天与方源五百年逆流时间线。",
+      "一至九转修仙梯、十大尊者、五域两天舆图与方源五百年逆流路。",
+    coverImage: "/images/art/ri-hero.png",
     highlights: [
       { en: "Ranks 1–9 Gu", zh: "一至九转" },
       { en: "10 Venerables", zh: "十大尊者" },

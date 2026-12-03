@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import { RiHero } from "@/components/ri/RiHero";
-import { CultivationLadder } from "@/components/ri/CultivationLadder";
-import { GuCombatSystem } from "@/components/ri/GuCombatSystem";
-import { FangYuanDossier } from "@/components/ri/FangYuanDossier";
-import { NextExhibitionBanner } from "@/components/NextExhibitionBanner";
-import { AdSlot } from "@/components/AdSlot";
+import { RiExhibitionShell } from "@/components/ri/RiExhibitionShell";
 
 export const metadata: Metadata = {
   title:
@@ -82,23 +77,12 @@ export default function ReverendInsanityPage() {
   ];
 
   return (
-    <div className="bg-canvas text-ink">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <RiHero />
-
-      <CultivationLadder />
-
-      <AdSlot slotLabel="In-Content Exhibition Ad Slot — Reverend Insanity Cultivation Guide" />
-
-      <GuCombatSystem />
-
-      <FangYuanDossier />
-
-      <NextExhibitionBanner target="lotm" />
-    </div>
+      <RiExhibitionShell />
+    </>
   );
 }

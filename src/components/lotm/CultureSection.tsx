@@ -11,17 +11,13 @@ import {
 } from "lucide-react";
 import { CULTURE_ENTRIES, READING_ROADMAP } from "@/data/lotm";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import { LOTM_CULTURE_ZH, LOTM_ROADMAP_ZH } from "@/data/zh-lore";
 
 export function CultureSection() {
-  const { playTick } = useSound();
   const { lang, t } = useLanguage();
-  const [expandedId, setExpandedId] = useState<string | null>(
-    CULTURE_ENTRIES[0].id
-  );
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const handleFocus = useCallback((id: string) => {
     if (CULTURE_ENTRIES.some((c) => c.id === id)) {
@@ -62,11 +58,8 @@ export function CultureSection() {
                 key={entry.id}
                 type="button"
                 aria-expanded={expanded}
-                onClick={() => {
-                  playTick();
-                  setExpandedId(expanded ? null : entry.id);
-                }}
-                className={`flex flex-col justify-between rounded-2xl p-6 text-left transition-all ${
+                onClick={() => setExpandedId(expanded ? null : entry.id)}
+                className={`flex flex-col justify-between rounded-2xl p-5 text-left transition-all ${
                   expanded
                     ? "surface-plate-gold"
                     : "surface-plate hover:border-line/25"
@@ -81,12 +74,17 @@ export function CultureSection() {
                       {lang === "zh" && zh ? zh.sourceVol : entry.sourceVol}
                     </span>
                   </div>
-                  <h3 className="mt-2.5 font-cinzel text-xl font-bold text-ink">
+                  <h3 className="mt-2 font-cinzel text-lg font-bold text-ink">
                     {lang === "zh" && zh ? zh.title : entry.title}
                   </h3>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-ink-secondary">
+                  <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-ink-secondary">
                     {lang === "zh" && zh ? zh.summary : entry.summary}
                   </p>
+                  {!expanded && (
+                    <div className="mt-3 rounded-lg border border-line/10 bg-stage/60 px-3 py-1.5 font-cormorant text-[15px] italic text-ink line-clamp-1">
+                      {lang === "zh" && zh ? zh.classicLine : entry.classicLine}
+                    </div>
+                  )}
                 </div>
 
                 {expanded ? (
@@ -151,41 +149,36 @@ export function CultureSection() {
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs font-semibold text-gold">
                       <span>{lang === "zh" && vZh ? vZh.title : v.title}</span>
-                      <span className="text-ink-muted">
-                        {lang === "zh" && vZh ? vZh.chapters : v.chapters}
-                      </span>
+                      <div className="flex items-center gap-1" title={`Pacing: ${v.pacingLevel}/5`}>
+                        {[1, 2, 3, 4, 5].map((bar) => (
+                          <m.span
+                            key={bar}
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={{ once: true, amount: "some" }}
+                            transition={{
+                              duration: 0.35,
+                              delay: bar * 0.06,
+                              ease: EASE_EDITORIAL,
+                            }}
+                            className={`h-1.5 w-2.5 origin-left rounded-full ${
+                              bar <= v.pacingLevel ? "bg-gold" : "bg-line/15"
+                            }`}
+                          />
+                        ))}
+                      </div>
                     </div>
-                    <p className="mt-2 text-sm font-medium text-ink">
+                    <p className="mt-2 text-sm font-semibold text-ink">
                       {lang === "zh" && vZh ? vZh.vibe : v.vibe}
                     </p>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-secondary">
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
                       {lang === "zh" && vZh ? vZh.spoilerTip : v.spoilerTip}
                     </p>
                   </div>
 
-                  {/* 5-Bar Pacing Intensity Meter */}
-                  <div className="mt-4 flex items-center justify-between border-t border-line/10 pt-3">
-                    <span className="text-xs font-medium text-ink-muted">
-                      {lang === "zh" && vZh ? vZh.pacingLabel : v.pacingLabel}
-                    </span>
-                    <div className="flex items-center gap-1" title={`Pacing: ${v.pacingLevel}/5`}>
-                      {[1, 2, 3, 4, 5].map((bar) => (
-                        <m.span
-                          key={bar}
-                          initial={{ scaleX: 0 }}
-                          whileInView={{ scaleX: 1 }}
-                          viewport={{ once: true, amount: "some" }}
-                          transition={{
-                            duration: 0.35,
-                            delay: bar * 0.06,
-                            ease: EASE_EDITORIAL,
-                          }}
-                          className={`h-2 w-3 origin-left rounded-full ${
-                            bar <= v.pacingLevel ? "bg-gold" : "bg-line/15"
-                          }`}
-                        />
-                      ))}
-                    </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-line/10 pt-2.5 text-[11px] text-ink-muted">
+                    <span>{lang === "zh" && vZh ? vZh.chapters : v.chapters}</span>
+                    <span>{lang === "zh" && vZh ? vZh.pacingLabel : v.pacingLabel}</span>
                   </div>
                 </div>
               );

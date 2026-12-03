@@ -21,13 +21,10 @@ import {
 import { SpoilerGate } from "@/components/SpoilerGate";
 import {
   CinnabarSealStamp,
-  FangYuanInkPlateSvg,
   FiveRegionsMapSvg,
-  IconicGuArt,
   ManAndGuScaleSvg,
   RenZuWoodblockSvg,
 } from "@/components/ri/RiArtwork";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import {
@@ -42,9 +39,9 @@ const FANG_YUAN_PLATES = [
   {
     id: "cicada-art",
     momentId: "cicada",
-    variant: "cicada" as const,
+    imageSrc: "/images/art/fy-cicada.jpg",
     seal: "蝉",
-    label: "Spring Autumn Cicada",
+    label: "Cicada",
     zhLabel: "执蝉逆流",
     caption: "Rewinding 500 years upstream along the River of Time.",
     zhCaption: "手托春秋蝉，五百年血战后逆流光阴归来。",
@@ -52,9 +49,9 @@ const FANG_YUAN_PLATES = [
   {
     id: "fixed-travel-art",
     momentId: "fixed-travel",
-    variant: "fixed-travel" as const,
+    imageSrc: "/images/art/fy-fixed-travel.jpg",
     seal: "游",
-    label: "Fixed Immortal Travel",
+    label: "Fixed Travel",
     zhLabel: "定仙游",
     caption: "“At Dang Hun Mountain stone men weep; Fixed Immortal Travel bears the demon north.”",
     zhCaption: "荡魂山上石人泪，定仙游走魔向北。",
@@ -62,9 +59,9 @@ const FANG_YUAN_PLATES = [
   {
     id: "portrait-art",
     momentId: "benefits",
-    variant: "portrait" as const,
+    imageSrc: "/images/art/fy-portrait.jpg",
     seal: "魔",
-    label: "Gu Yue Fang Yuan",
+    label: "Portrait",
     zhLabel: "古月方源",
     caption: "Calm, unmoved by mortal love or hatred—only Eternal Life.",
     zhCaption: "黑袍长发，不喜不悲，唯求永恒永生。",
@@ -72,17 +69,16 @@ const FANG_YUAN_PLATES = [
   {
     id: "cicada-svg",
     momentId: "perseverance",
-    variant: null,
+    imageSrc: "/images/art/gu-cicada.png",
     seal: "宙",
-    label: "Seal Diagram",
-    zhLabel: "仙蛊印图",
+    label: "Specimen",
+    zhLabel: "仙蛊标本",
     caption: "Rank 6 Time Path Gu — Carry one's will backward upstream along the River of Time.",
     zhCaption: "六转宙道仙蛊 —— 携带个人意志逆着光阴长河上游穿梭五百年。",
   },
 ] as const;
 
 export function FangYuanDossier() {
-  const { playTick, playStone, playChime } = useSound();
   const { lang, t } = useLanguage();
   const [selectedMomentId, setSelectedMomentId] = useState<string>(
     FANG_YUAN_MOMENTS[0].id
@@ -97,12 +93,8 @@ export function FangYuanDossier() {
     FANG_YUAN_TIMELINE[0].id
   );
   const [selectedRegionId, setSelectedRegionId] = useState<string>("central");
-  const [expandedParableId, setExpandedParableId] = useState<string | null>(
-    REN_ZU_PARABLES[0].id
-  );
-  const [expandedMemeId, setExpandedMemeId] = useState<string | null>(
-    RI_CULTURE_MEMES[0].id
-  );
+  const [expandedParableId, setExpandedParableId] = useState<string | null>(null);
+  const [expandedMemeId, setExpandedMemeId] = useState<string | null>(null);
 
   const handleMomentFocus = useCallback((id: string) => {
     if (FANG_YUAN_MOMENTS.some((m) => m.id === id)) setSelectedMomentId(id);
@@ -175,50 +167,33 @@ export function FangYuanDossier() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-                  className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-cinnabar/25 bg-[#141210]"
+                  className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-cinnabar/25 bg-[#141210]"
                 >
-                  {activePlate.variant ? (
-                    <>
-                      <FangYuanInkPlateSvg variant={activePlate.variant} lang={lang} />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 text-left">
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E87A72]">
-                          {lang === "zh" ? activePlate.zhLabel : activePlate.label}
-                        </div>
-                        <p className="mt-1 text-xs leading-relaxed text-[#E9E2D8]">
-                          {lang === "zh" ? activePlate.zhCaption : activePlate.caption}
-                        </p>
-                      </div>
-                    </>
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                      <IconicGuArt
-                        id="cicada"
-                        lang={lang}
-                        className="h-52 w-52 animate-float-slow sm:h-60 sm:w-60"
-                      />
-                      <span className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E87A72]">
-                        {t("Spring Autumn Cicada", "六转宙道仙蛊 · 春秋蝉")}
-                      </span>
-                      <p className="mt-2 text-xs leading-relaxed text-[#CFC6B8]">
-                        {lang === "zh" ? activePlate.zhCaption : activePlate.caption}
-                      </p>
+                  <img
+                    src={activePlate.imageSrc}
+                    alt={lang === "zh" ? activePlate.zhLabel : activePlate.label}
+                    className="h-full w-full object-cover object-top"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 text-left">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E87A72]">
+                      {lang === "zh" ? activePlate.zhLabel : activePlate.label}
                     </div>
-                  )}
+                    <p className="mt-1 text-xs leading-relaxed text-[#E9E2D8]">
+                      {lang === "zh" ? activePlate.zhCaption : activePlate.caption}
+                    </p>
+                  </div>
                 </m.div>
               </AnimatePresence>
 
               {/* Plate Switcher Pills */}
-              <div className="mt-3 grid grid-cols-4 gap-1.5">
+              <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 {FANG_YUAN_PLATES.map((plate) => {
                   const active = plate.id === activePlate.id;
                   return (
                     <button
                       key={plate.id}
                       type="button"
-                      onClick={() => {
-                        playChime();
-                        setSelectedPlateId(plate.id);
-                      }}
+                      onClick={() => setSelectedPlateId(plate.id)}
                       className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition ${
                         active
                           ? "border-cinnabar bg-cinnabar/15 text-cinnabar"
@@ -226,7 +201,7 @@ export function FangYuanDossier() {
                       }`}
                     >
                       <span className="block truncate">
-                        {lang === "zh" ? plate.zhLabel : plate.label.split(" ")[0]}
+                        {lang === "zh" ? plate.zhLabel : plate.label}
                       </span>
                     </button>
                   );
@@ -256,7 +231,6 @@ export function FangYuanDossier() {
                       key={m.id}
                       type="button"
                       onClick={() => {
-                        playTick();
                         setSelectedMomentId(m.id);
                         const matchPlate = FANG_YUAN_PLATES.find(
                           (p) => p.momentId === m.id
@@ -349,10 +323,7 @@ export function FangYuanDossier() {
                   <button
                     key={poem.id}
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setSelectedPoemId(poem.id);
-                    }}
+                    onClick={() => setSelectedPoemId(poem.id)}
                     className={`shrink-0 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
                       active
                         ? "border-cinnabar bg-cinnabar/15 text-cinnabar font-semibold"
@@ -530,10 +501,7 @@ export function FangYuanDossier() {
                   <button
                     key={step.id}
                     type="button"
-                    onClick={() => {
-                      playStone();
-                      setSelectedTimelineId(step.id);
-                    }}
+                    onClick={() => setSelectedTimelineId(step.id)}
                     className={`rounded-xl border p-3.5 text-left transition ${
                       active
                         ? "border-cinnabar bg-cinnabar/12 shadow-sm"
@@ -618,10 +586,7 @@ export function FangYuanDossier() {
               <div className="surface-stage-ri overflow-hidden rounded-xl p-3 sm:p-4 lg:col-span-6">
                 <FiveRegionsMapSvg
                   activeRegionId={activeRegion.id}
-                  onSelectRegion={(id) => {
-                    playChime();
-                    setSelectedRegionId(id);
-                  }}
+                  onSelectRegion={(id) => setSelectedRegionId(id)}
                   lang={lang}
                 />
 
@@ -633,10 +598,7 @@ export function FangYuanDossier() {
                       <button
                         key={reg.id}
                         type="button"
-                        onClick={() => {
-                          playChime();
-                          setSelectedRegionId(reg.id);
-                        }}
+                        onClick={() => setSelectedRegionId(reg.id)}
                         className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition ${
                           active
                             ? "border-cinnabar bg-cinnabar/15 text-cinnabar font-semibold"
@@ -760,10 +722,7 @@ export function FangYuanDossier() {
                     key={p.id}
                     type="button"
                     aria-expanded={expanded}
-                    onClick={() => {
-                      playTick();
-                      setExpandedParableId(expanded ? null : p.id);
-                    }}
+                    onClick={() => setExpandedParableId(expanded ? null : p.id)}
                     className={`rounded-2xl border p-5 text-left transition ${
                       expanded
                         ? "border-jade bg-jade/10"
@@ -841,10 +800,7 @@ export function FangYuanDossier() {
                   key={item.id}
                   type="button"
                   aria-expanded={expanded}
-                  onClick={() => {
-                    playTick();
-                    setExpandedMemeId(expanded ? null : item.id);
-                  }}
+                  onClick={() => setExpandedMemeId(expanded ? null : item.id)}
                   className={`rounded-2xl p-6 text-left transition ${
                     expanded
                       ? "surface-plate-cinnabar"

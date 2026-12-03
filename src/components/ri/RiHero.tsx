@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { AmbientCanvas } from "@/components/AmbientCanvas";
-import { AnalogyCard } from "@/components/AnalogyCard";
 import {
   AtmosphericWash,
   CountUpNumber,
@@ -13,7 +12,7 @@ import { SpoilerGate } from "@/components/SpoilerGate";
 import { RiCorePrinciples } from "@/components/ri/RiCorePrinciples";
 import { CinnabarSealStamp } from "@/components/ri/RiArtwork";
 import { useLanguage } from "@/context/LanguageContext";
-import { useSound } from "@/context/SoundContext";
+import { dispatchHashJump } from "@/lib/focusBus";
 
 interface WorldLayerNode {
   id: string;
@@ -21,8 +20,8 @@ interface WorldLayerNode {
   enSeal: string;
   label: string;
   zhLabel: string;
-  cx: number;
-  cy: number;
+  left: string;
+  top: string;
   note: string;
   zhNote: string;
 }
@@ -34,10 +33,10 @@ const WORLD_LAYERS: WorldLayerNode[] = [
     enSeal: "I",
     label: "Nine Heavens → Two",
     zhLabel: "天地 · 黑白两天",
-    cx: 130,
-    cy: 34,
-    note: "Originally Nine Heavens (Red to Purple plus Black & White). Ren Zu's ten children shattered seven—leaving only Black & White Two Heavens above the Five Regions.",
-    zhNote: "古之九天本有赤橙黄绿青蓝紫与黑白两天；人祖十子打塌七重，只余黑白两天悬于五域之上。",
+    left: "52%",
+    top: "18%",
+    note: "Ren Zu's ten children shattered seven of the Nine Heavens—leaving only Black & White Two Heavens above.",
+    zhNote: "古之九天塌毁七重，唯余黑白两天悬于五域之上。",
   },
   {
     id: "nine-ranks",
@@ -45,10 +44,10 @@ const WORLD_LAYERS: WorldLayerNode[] = [
     enSeal: "II",
     label: "Nine Ranks & Calamities",
     zhLabel: "九转 · 凡仙天堑",
-    cx: 74,
-    cy: 74,
-    note: "Ranks 1–5 are mortal; Rank 6 breaks the aperture into a Blessed Land, with every Immortal Essence tier multiplying potency 100× under relentless Tribulations.",
-    zhNote: "五转皆凡，六转碎窍成仙；仙元四境每升一转威力百倍，却要定期扛过地灾天劫浩劫。",
+    left: "64%",
+    top: "38%",
+    note: "Ranks 1–5 are mortal; Rank 6 shatters the aperture into a Blessed Land taxed by Tribulations.",
+    zhNote: "五转皆凡，六转碎窍化福地；仙元百倍跃迁，却需硬扛天地浩劫。",
   },
   {
     id: "gu-worms",
@@ -56,10 +55,10 @@ const WORLD_LAYERS: WorldLayerNode[] = [
     enSeal: "III",
     label: "Nurture · Refine · Use",
     zhLabel: "蛊 · 养炼用三字",
-    cx: 186,
-    cy: 74,
-    note: "Gu are living fragments of Great Dao. Immortal Gu are strictly unique across the world—turning Gu Recipes into harder currency than gold.",
-    zhNote: "蛊是大道碎片；仙蛊天地间独一无二，只认“养、炼、用”三字，一张蛊方足以换一条命。",
+    left: "52%",
+    top: "76%",
+    note: "Gu are fragments of Great Dao; Immortal Gu are strictly one-of-a-kind across the world.",
+    zhNote: "蛊是大道碎片；仙蛊天地唯一，只认养、炼、用三字铁律。",
   },
   {
     id: "venerables",
@@ -67,10 +66,10 @@ const WORLD_LAYERS: WorldLayerNode[] = [
     enSeal: "IV",
     label: "Venerables & Fate",
     zhLabel: "尊者 · 谁定规矩",
-    cx: 92,
-    cy: 124,
-    note: "Ten Rank 9 Venerables ruled three million years—yet even they fought beneath Fate Gu's weave across Heavenly Court, Shadow Sect, and Longevity Heaven.",
-    zhNote: "三百万年仅出十位九转尊者；天庭守规矩、影宗掀桌子、长生天算账，皆在宿命笼罩之下。",
+    left: "82%",
+    top: "52%",
+    note: "Ten Rank 9 Venerables ruled three million years—all beneath Fate Gu's weave until Fang Yuan.",
+    zhNote: "三百万年仅出十位九转尊者，皆在宿命蛊织就的棋盘中落子。",
   },
   {
     id: "fang-yuan",
@@ -78,10 +77,10 @@ const WORLD_LAYERS: WorldLayerNode[] = [
     enSeal: "V",
     label: "Gu Yue Fang Yuan",
     zhLabel: "人 · 古月方源",
-    cx: 168,
-    cy: 124,
-    note: "500 years of ruthless grit rewound via Spring Autumn Cicada. From Qing Mao Mountain to 'Great Love Immortal Venerable', he walks only toward Eternal Life.",
-    zhNote: "五百年血战自爆春秋蝉归来，从青茅山丙等少年到自封“大爱仙尊”，唯求永生不悔。",
+    left: "22%",
+    top: "38%",
+    note: "500 years of ruthless grit rewound via Spring Autumn Cicada—walking alone toward Eternal Life.",
+    zhNote: "五百年血战自爆春秋蝉归来，唯求永生，绝不妥协。",
   },
 ];
 
@@ -132,9 +131,8 @@ const RI_STORY_ARCS = [
   },
 ];
 
-export function RiHero() {
+export function RiHeroBanner() {
   const { lang, t } = useLanguage();
-  const { playTick } = useSound();
   const [selectedLayerId, setSelectedLayerId] = useState<string>("fang-yuan");
 
   const activeLayer =
@@ -143,7 +141,7 @@ export function RiHero() {
   return (
     <section
       id="overview"
-      className="relative overflow-hidden border-b border-line/10 bg-canvas pb-14 pt-10 sm:pb-20 sm:pt-16"
+      className="relative overflow-hidden border-b border-line/10 bg-canvas pb-12 pt-10 sm:pb-16 sm:pt-14"
     >
       <AtmosphericWash variant="ri" />
       <div className="absolute inset-0 opacity-80">
@@ -165,14 +163,22 @@ export function RiHero() {
               {t("REVEREND INSANITY", "蛊真人 · 设定图鉴")}
             </h1>
 
-            <p className="mt-4 max-w-2xl font-cormorant text-xl italic leading-relaxed text-ink-secondary sm:text-2xl">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-cinnabar/25 bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
+              <span className="h-1.5 w-1.5 rounded-full bg-cinnabar" />
               {t(
-                "“Man is the spirit of all living beings; Gu are the essence of heaven and earth. Rewinding 500 years on Spring Autumn Cicada, Gu Yue Fang Yuan walks alone to trample Fate for Eternal Life.”",
-                "“人是万物之灵，蛊是天地真精。活过五百年的古月方源催动春秋蝉逆流归来——凭定仙游破局，于逆流河坚持，终成‘大爱仙尊’，唯求永生。”"
+                "One Scale Weighing Man & Gu Equally · Zero Plot Armor",
+                "天秤两端并立：无廉价光环，唯求永生"
+              )}
+            </div>
+
+            <p className="mt-3.5 max-w-2xl font-cormorant text-xl italic leading-relaxed text-ink-secondary sm:text-2xl">
+              {t(
+                "“Man is the spirit of all living beings; Gu are the essence of heaven and earth.”",
+                "“人是万物之灵，蛊是天地真精。催动春秋蝉逆流归来，踏碎宿命，唯求永生。”"
               )}
             </p>
 
-            <div className="mt-6 grid max-w-xl grid-cols-3 gap-4 border-y border-cinnabar/25 py-4 sm:mt-8">
+            <div className="mt-6 grid max-w-xl grid-cols-3 gap-4 border-y border-cinnabar/25 py-4 sm:mt-7">
               <div>
                 <div className="font-cinzel text-2xl font-bold text-cinnabar sm:text-3xl">
                   <CountUpNumber value={9} />
@@ -200,122 +206,76 @@ export function RiHero() {
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3.5">
-              <a
-                href="#nine-ranks"
-                onClick={() => playTick()}
+              <button
+                type="button"
+                onClick={() => dispatchHashJump("nine-ranks")}
                 className="btn-luxury-cinnabar flex items-center justify-center rounded-xl px-4 py-3 text-center text-sm font-semibold sm:px-6"
               >
                 {t("Explore 9 Ranks & Venerables", "探索九转与尊者")}
-              </a>
-              <a
-                href="#fang-yuan"
-                onClick={() => playTick()}
+              </button>
+              <button
+                type="button"
+                onClick={() => dispatchHashJump("fang-yuan")}
                 className="surface-plate flex items-center justify-center rounded-xl px-4 py-3 text-center text-sm font-semibold text-ink hover:border-cinnabar/50 sm:px-6"
               >
                 {t("Fang Yuan & Iconic Poems", "方源诗志与五域图")}
-              </a>
+              </button>
             </div>
           </div>
 
-          {/* Right: Interactive Five-Layer Gu World Seal Tablet + Analogy */}
-          <div className="flex flex-col items-center gap-5 lg:col-span-5">
-            <div className="relative flex w-full flex-col items-center justify-between rounded-2xl border border-cinnabar/25 bg-[#1B1715] p-5 text-[#F5F0E8] shadow-md dark:bg-[#131110]">
-              <div className="flex w-full items-center justify-between text-xs font-medium uppercase tracking-[0.16em] text-[#B8AFA3]">
-                <span>{t("Five Cold Layers of the Gu World", "蛊界五层冷峻架构")}</span>
-                <span className="text-[#E87A72]">{t("Tap seals", "点击印章")}</span>
+          {/* Right: Illustrated Gu World Showcase */}
+          <div className="lg:col-span-5">
+            <div className="relative w-full overflow-hidden rounded-2xl border border-cinnabar/30 bg-[#181412] text-[#F5F0E8] shadow-lg">
+              <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B8AFA3]">
+                <span>{t("Five Layers of the Gu World", "蛊界五层架构图卷")}</span>
+                <span className="text-[#E87A72]">{t("Tap Seals", "点击印章")}</span>
               </div>
 
-              <svg viewBox="0 0 260 165" className="mt-2 h-40 w-full sm:h-44">
-                <defs>
-                  <filter id="riSealGlow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="2.5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                {/* Celestial Vault / Collapsed Nine Heavens */}
-                <path
-                  d="M22 44 Q130 12 238 44"
-                  fill="none"
-                  stroke="#E8C476"
-                  strokeOpacity="0.35"
-                  strokeWidth="1.2"
-                  strokeDasharray="4 4"
+              <div className="relative h-56 w-full overflow-hidden sm:h-64">
+                <img
+                  src="/images/art/ri-hero.png"
+                  alt={t("The Gu World and River of Time", "蛊界山川与光阴长河水墨画卷")}
+                  className="h-full w-full object-cover"
                 />
-                {/* River of Time */}
-                <path
-                  d="M18 148 Q74 136 130 148 T242 146"
-                  fill="none"
-                  stroke="#5BA890"
-                  strokeOpacity="0.5"
-                  strokeWidth="1.6"
-                  strokeDasharray="5 3"
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181412] via-transparent to-black/20"
                 />
 
-                {/* Causal Connections */}
-                <g stroke="#D95850" strokeOpacity="0.4" strokeWidth="1.2" fill="none">
-                  <line x1="130" y1="34" x2="74" y2="74" />
-                  <line x1="130" y1="34" x2="186" y2="74" />
-                  <line x1="74" y1="74" x2="186" y2="74" />
-                  <line x1="74" y1="74" x2="92" y2="124" />
-                  <line x1="186" y1="74" x2="168" y2="124" />
-                  <line x1="92" y1="124" x2="168" y2="124" />
-                </g>
-
-                {WORLD_LAYERS.map((node) => {
-                  const active = node.id === selectedLayerId;
-                  return (
-                    <g
-                      key={node.id}
-                      className="cursor-pointer"
-                      onClick={() => {
-                        playTick();
-                        setSelectedLayerId(node.id);
-                      }}
-                    >
-                      <circle cx={node.cx} cy={node.cy} r={24} fill="transparent" />
-                      <rect
-                        x={node.cx - 14}
-                        y={node.cy - 14}
-                        width="28"
-                        height="28"
-                        rx="5"
-                        fill={active ? "#AE2F29" : "#251E1B"}
-                        stroke={active ? "#F2948D" : "#8E635D"}
-                        strokeWidth={active ? "1.8" : "1.1"}
-                        filter={active ? "url(#riSealGlow)" : undefined}
-                      />
-                      <text
-                        x={node.cx}
-                        y={node.cy + 5}
-                        textAnchor="middle"
-                        fill={active ? "#FDFBF7" : "#E3DFD6"}
-                        fontSize="13"
-                        fontWeight="700"
-                        fontFamily="serif"
-                      >
-                        {lang === "zh" ? node.seal : node.enSeal}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-
-              {/* Mobile Pills */}
-              <div className="mt-2 flex w-full flex-wrap gap-1.5 sm:hidden">
                 {WORLD_LAYERS.map((node) => {
                   const active = node.id === selectedLayerId;
                   return (
                     <button
                       key={node.id}
                       type="button"
-                      onClick={() => {
-                        playTick();
-                        setSelectedLayerId(node.id);
-                      }}
+                      onClick={() => setSelectedLayerId(node.id)}
+                      style={{ left: node.left, top: node.top }}
+                      aria-label={t(node.label, node.zhLabel)}
+                      className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+                    >
+                      <span
+                        className={`relative flex h-7 w-7 items-center justify-center rounded-md border font-serif text-xs font-bold transition ${
+                          active
+                            ? "scale-110 border-[#F6ACA6] bg-[#AE2F29] text-[#FDFBF7] shadow-[0_0_16px_rgba(217,88,80,0.85)]"
+                            : "border-[#E87A72]/60 bg-[#181412]/80 text-[#F2D5D2] hover:scale-110 hover:border-[#F6ACA6]"
+                        }`}
+                      >
+                        {lang === "zh" ? node.seal : node.enSeal}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Mobile Pills */}
+              <div className="flex flex-wrap gap-1.5 px-4 pt-3 sm:hidden">
+                {WORLD_LAYERS.map((node) => {
+                  const active = node.id === selectedLayerId;
+                  return (
+                    <button
+                      key={node.id}
+                      type="button"
+                      onClick={() => setSelectedLayerId(node.id)}
                       className={`rounded-full border px-2.5 py-1 text-xs font-medium transition ${
                         active
                           ? "border-[#D95850] bg-[#AE2F29]/25 text-[#F6ACA6]"
@@ -328,42 +288,36 @@ export function RiHero() {
                 })}
               </div>
 
-              <div className="mt-3 w-full rounded-xl border border-white/10 bg-[#120F0E] px-4 py-3 text-left">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <CinnabarSealStamp
-                      char={lang === "zh" ? activeLayer.seal : activeLayer.enSeal}
-                      size="sm"
-                    />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#E87A72]">
-                      {t(activeLayer.label, activeLayer.zhLabel)}
-                    </span>
-                  </div>
+              <div className="m-3.5 rounded-xl border border-white/10 bg-[#110E0D]/90 px-4 py-3 text-left">
+                <div className="flex items-center gap-2">
+                  <CinnabarSealStamp
+                    char={lang === "zh" ? activeLayer.seal : activeLayer.enSeal}
+                    size="sm"
+                  />
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#E87A72]">
+                    {t(activeLayer.label, activeLayer.zhLabel)}
+                  </span>
                 </div>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#E3DFD6]">
                   {t(activeLayer.note, activeLayer.zhNote)}
                 </p>
               </div>
             </div>
-
-            <AnalogyCard
-              theme="ri"
-              label={t("The Core Tone", "世界观基调")}
-              headline={t(
-                "One Scale Weighing Both Man and Gu Equally",
-                "天秤两端并立：人是万物之灵，蛊是天地真精"
-              )}
-              subtext={t(
-                "No cheap plot armor or sentimental mercy—Fang Yuan treats loyalty, betrayal, and the moniker 'Great Love' as cold assets toward Eternal Life.",
-                "没有廉价光环与圣母怜悯，方源把亲情、背叛甚至“大爱仙尊”的虚名都视作踏向永生的冰冷筹码。"
-              )}
-              className="w-full"
-            />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
 
+export function RiOverviewContent() {
+  const { t } = useLanguage();
+
+  return (
+    <section className="relative border-b border-line/10 bg-canvas pb-14 pt-10 sm:pb-20 sm:pt-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* 4-Part Book Arcs at a Glance */}
-        <Reveal className="mt-12 sm:mt-16">
+        <Reveal>
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             <span>{t("Story at a Glance · Six Books", "全书六卷核心脉络总览")}</span>
             <span className="text-cinnabar">

@@ -10,16 +10,73 @@ import {
 } from "@/data/ri";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
-import { CinnabarSealStamp, IconicGuArt } from "@/components/ri/RiArtwork";
+import { CinnabarSealStamp } from "@/components/ri/RiArtwork";
 import { useLanguage } from "@/context/LanguageContext";
-import { useSound } from "@/context/SoundContext";
 import { useFocusTarget } from "@/lib/focusBus";
+
+const GU_ART_IMAGES: Record<string, string> = {
+  cicada: "/images/art/gu-cicada.png",
+  "fixed-immortal-travel": "/images/art/gu-fixed-travel.png",
+  perseverance: "/images/art/gu-perseverance.png",
+  "sovereign-fetus": "/images/art/gu-sovereign.png",
+  "fate-gu": "/images/art/gu-fate.png",
+};
+
+const ATTAINMENT_SHORT_EN: Record<number, string> = {
+  1: "Ord.",
+  2: "Master",
+  3: "GM",
+  4: "GGM",
+  5: "Quasi",
+  6: "Supreme",
+  7: "Dao Lord",
+};
+
+const ATTAINMENT_SHORT_ZH: Record<number, string> = {
+  1: "普通",
+  2: "大师",
+  3: "宗师",
+  4: "大宗师",
+  5: "准无上",
+  6: "无上",
+  7: "道主",
+};
+
+const RADAR_PRESETS = [
+  {
+    id: "duke-long",
+    en: "Duke Long (Complete)",
+    zh: "龙公 · 完整六维",
+    scores: [95, 95, 88, 84, 86, 92],
+  },
+  {
+    id: "fang-yuan",
+    en: "Fang Yuan (Sovereign)",
+    zh: "方源 · 至尊全修",
+    scores: [92, 90, 98, 88, 94, 90],
+  },
+  {
+    id: "glass-cannon",
+    en: "Off-Balance Specialist",
+    zh: "偏科玻璃大炮",
+    scores: [98, 42, 60, 28, 45, 50],
+  },
+] as const;
+
+const RADAR_SHORT_LABELS: { en: string; zh: string }[] = [
+  { en: "ATK", zh: "攻" },
+  { en: "DEF", zh: "防" },
+  { en: "MOV", zh: "移" },
+  { en: "HEAL", zh: "疗" },
+  { en: "INV", zh: "侦" },
+  { en: "CTRL", zh: "控" },
+];
 
 export function GuCombatSystem() {
   const { lang, t } = useLanguage();
-  const { playTick, playStone, playChime } = useSound();
   const [selectedGuId, setSelectedGuId] = useState<string>("cicada");
   const [selectedPillarId, setSelectedPillarId] = useState<string>("movement");
+  const [selectedPresetId, setSelectedPresetId] = useState<string>("duke-long");
   const [selectedAttainment, setSelectedAttainment] = useState<number>(7);
   const [daoMode, setDaoMode] = useState<"normal" | "sovereign">("normal");
 
@@ -87,17 +144,21 @@ export function GuCombatSystem() {
             <AnimatePresence mode="wait">
               <m.div
                 key={activeGu.id}
-                initial={{ opacity: 0, scale: 0.94 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-                className="my-4 flex items-center justify-center"
+                className="relative my-4 flex h-56 w-56 items-center justify-center overflow-hidden rounded-2xl border border-gold/25 bg-[#161312] shadow-lg sm:h-64 sm:w-64"
               >
-                <IconicGuArt
-                  id={activeGu.id}
-                  lang={lang}
-                  className="h-44 w-44 animate-float-slow sm:h-52 sm:w-52"
+                <img
+                  src={GU_ART_IMAGES[activeGu.id] ?? GU_ART_IMAGES.cicada}
+                  alt={lang === "zh" ? activeGu.zhName : activeGu.name}
+                  className="h-full w-full object-cover"
                 />
+                <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-3 w-3 border-l border-t border-gold/55" />
+                <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-3 w-3 border-r border-t border-gold/55" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b border-l border-gold/55" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-3 w-3 border-b border-r border-gold/55" />
               </m.div>
             </AnimatePresence>
 
@@ -120,10 +181,7 @@ export function GuCombatSystem() {
                   <button
                     key={gu.id}
                     type="button"
-                    onClick={() => {
-                      playChime();
-                      setSelectedGuId(gu.id);
-                    }}
+                    onClick={() => setSelectedGuId(gu.id)}
                     className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
                       active
                         ? "border-cinnabar bg-cinnabar/15 text-cinnabar font-semibold"
@@ -202,68 +260,186 @@ export function GuCombatSystem() {
 
         {/* Lower Split: 6-Axis Killer Moves + 7 Attainment Levels & Dao Marks */}
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          {/* 6-Axis Killer Move Suite */}
+          {/* 6-Axis Killer Move Suite with Interactive Radar Chart */}
           <div className="surface-plate rounded-2xl p-5 sm:p-6 lg:col-span-6">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cinnabar">
                 <Swords className="h-4 w-4" />
                 {t("Killer Move Combat Matrix (1+1 > 2)", "杀招六维战斗体系（1+1 > 2）")}
               </div>
               <span className="text-xs text-ink-muted">
-                {t("6 Axes", "缺一不可")}
+                {t("Tap Radar Vertices", "点击六维顶点切换")}
               </span>
             </div>
-            <p className="mt-2 text-sm text-ink-secondary">
-              {t(
-                "A Killer Move isn't blind stacking—it fuses multiple Gu worms to forge an entire combat system across six tactical axes (like Duke Long's Dragon Palace).",
-                "杀招并非简单堆砌蛊虫，而是通过特定组合让多只蛊虫互相配合（如龙公拥有攻、防、移、疗、侦、控完整六维体系），毫无短板。"
-              )}
-            </p>
 
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {COMBAT_PILLARS.map((p) => {
-                const active = p.id === activePillar.id;
+            {/* Build Presets */}
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {RADAR_PRESETS.map((preset) => {
+                const active = preset.id === selectedPresetId;
                 return (
                   <button
-                    key={p.id}
+                    key={preset.id}
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setSelectedPillarId(p.id);
-                    }}
-                    className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
+                    onClick={() => setSelectedPresetId(preset.id)}
+                    className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
                       active
                         ? "border-cinnabar bg-cinnabar/15 text-cinnabar"
-                        : "border-line/12 bg-stage/55 text-ink-secondary hover:text-ink"
+                        : "border-line/12 bg-stage/60 text-ink-secondary hover:text-ink"
                     }`}
                   >
-                    {lang === "zh" ? p.zhRole : p.role}
+                    {lang === "zh" ? preset.zh : preset.en}
                   </button>
                 );
               })}
             </div>
 
-            <div className="mt-4 rounded-xl border border-line/12 bg-stage/65 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-cinzel text-base font-bold text-ink">
-                  {lang === "zh" ? activePillar.zhRole : activePillar.role}
-                </span>
-                <span className="rounded-full border border-jade/35 bg-jade/10 px-2.5 py-0.5 text-[11px] font-semibold text-jade">
-                  {lang === "zh"
-                    ? activePillar.zhGuExample
-                    : activePillar.guExample}
-                </span>
+            <div className="mt-4 grid items-center gap-4 sm:grid-cols-12">
+              {/* Hexagonal Radar Chart */}
+              <div className="flex justify-center sm:col-span-6">
+                {(() => {
+                  const activePreset =
+                    RADAR_PRESETS.find((p) => p.id === selectedPresetId) ??
+                    RADAR_PRESETS[0];
+                  const cx = 130;
+                  const cy = 114;
+                  const maxR = 76;
+                  const pointAt = (idx: number, pct: number) => {
+                    const angle = ((idx * 60 - 90) * Math.PI) / 180;
+                    const r = (pct / 100) * maxR;
+                    return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r] as const;
+                  };
+                  const polyPoints = activePreset.scores
+                    .map((val, idx) => pointAt(idx, val).join(","))
+                    .join(" ");
+
+                  return (
+                    <svg viewBox="0 0 260 228" className="h-52 w-full max-w-[260px] select-none">
+                      {/* Concentric Hex Rings */}
+                      {[33, 66, 100].map((ring) => (
+                        <polygon
+                          key={ring}
+                          points={COMBAT_PILLARS.map((_, idx) =>
+                            pointAt(idx, ring).join(",")
+                          ).join(" ")}
+                          fill="none"
+                          stroke="rgb(var(--rgb-line))"
+                          strokeOpacity={ring === 100 ? 0.24 : 0.12}
+                          strokeWidth="1"
+                        />
+                      ))}
+
+                      {/* Axis Spokes */}
+                      {COMBAT_PILLARS.map((p, idx) => {
+                        const [vx, vy] = pointAt(idx, 100);
+                        return (
+                          <line
+                            key={p.id}
+                            x1={cx}
+                            y1={cy}
+                            x2={vx}
+                            y2={vy}
+                            stroke="rgb(var(--rgb-line))"
+                            strokeOpacity="0.16"
+                            strokeWidth="1"
+                          />
+                        );
+                      })}
+
+                      {/* Filled Radar Polygon */}
+                      <polygon
+                        points={polyPoints}
+                        fill="rgb(var(--rgb-cinnabar))"
+                        fillOpacity="0.24"
+                        stroke="rgb(var(--rgb-cinnabar))"
+                        strokeWidth="2"
+                        strokeLinejoin="round"
+                      />
+
+                      {/* Interactive Vertices & Labels */}
+                      {COMBAT_PILLARS.map((p, idx) => {
+                        const [px, py] = pointAt(idx, activePreset.scores[idx]);
+                        const [lx, ly] = pointAt(idx, 124);
+                        const isSelected = p.id === activePillar.id;
+                        return (
+                          <g
+                            key={p.id}
+                            onClick={() => setSelectedPillarId(p.id)}
+                            className="cursor-pointer"
+                          >
+                            <circle cx={lx} cy={ly} r="18" fill="transparent" />
+                            <circle
+                              cx={px}
+                              cy={py}
+                              r={isSelected ? 5.5 : 3.8}
+                              fill={isSelected ? "rgb(var(--rgb-gold))" : "rgb(var(--rgb-cinnabar))"}
+                              stroke="rgb(var(--rgb-canvas))"
+                              strokeWidth="1.5"
+                            />
+                            <text
+                              x={lx}
+                              y={ly + 3}
+                              textAnchor="middle"
+                              fill={isSelected ? "rgb(var(--rgb-cinnabar))" : "rgb(var(--rgb-ink-secondary))"}
+                              fontSize="10"
+                              fontWeight={isSelected ? "700" : "600"}
+                            >
+                              {lang === "zh"
+                                ? RADAR_SHORT_LABELS[idx].zh
+                                : RADAR_SHORT_LABELS[idx].en}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  );
+                })()}
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                {lang === "zh" ? activePillar.zhDesc : activePillar.desc}
-              </p>
-              <div className="mt-2.5 text-xs font-medium text-cinnabar">
-                {t("Signature Killer Move:", "代表仙道杀招：")}{" "}
-                <span className="text-ink">
-                  {lang === "zh"
-                    ? activePillar.zhKillerMoveExample
-                    : activePillar.killerMoveExample}
-                </span>
+
+              {/* 6 Axis Selector Pills + Selected Pillar Lore */}
+              <div className="space-y-3 sm:col-span-6">
+                <div className="grid grid-cols-2 gap-1.5">
+                  {COMBAT_PILLARS.map((p) => {
+                    const active = p.id === activePillar.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setSelectedPillarId(p.id)}
+                        className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition ${
+                          active
+                            ? "border-cinnabar bg-cinnabar/15 text-cinnabar"
+                            : "border-line/12 bg-stage/55 text-ink-secondary hover:text-ink"
+                        }`}
+                      >
+                        <span className="block truncate">
+                          {lang === "zh" ? p.zhRole : p.role}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="rounded-xl border border-line/12 bg-stage/65 p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="font-cinzel text-sm font-bold text-ink">
+                      {lang === "zh" ? activePillar.zhRole : activePillar.role}
+                    </span>
+                    <span className="rounded-full border border-jade/35 bg-jade/10 px-2 py-0.5 text-[10px] font-semibold text-jade">
+                      {lang === "zh" ? activePillar.zhGuExample : activePillar.guExample}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs leading-[1.6] text-ink-secondary">
+                    {lang === "zh" ? activePillar.zhDesc : activePillar.desc}
+                  </p>
+                  <div className="mt-2 text-[11px] font-medium text-cinnabar">
+                    {t("Killer Move:", "代表杀招：")}{" "}
+                    <span className="text-ink">
+                      {lang === "zh"
+                        ? activePillar.zhKillerMoveExample
+                        : activePillar.killerMoveExample}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -281,28 +457,27 @@ export function GuCombatSystem() {
             </div>
 
             {/* 7-Stage Stepper */}
-            <div className="mt-4 grid grid-cols-7 gap-1.5">
+            <div className="mt-4 grid grid-cols-4 gap-1.5 sm:grid-cols-7">
               {ATTAINMENT_STAGES.map((st) => {
                 const active = st.level === selectedAttainment;
                 return (
                   <button
                     key={st.level}
                     type="button"
-                    onClick={() => {
-                      playStone();
-                      setSelectedAttainment(st.level);
-                    }}
-                    className={`rounded-lg border py-2 text-center transition ${
+                    onClick={() => setSelectedAttainment(st.level)}
+                    className={`rounded-lg border px-1 py-2 text-center transition ${
                       active
                         ? "border-jade bg-jade/15 text-jade font-bold"
                         : "border-line/12 bg-stage/55 text-ink-muted hover:text-ink"
                     }`}
                   >
-                    <div className="font-mono text-xs">
+                    <div className="font-mono text-[11px]">
                       {lang === "zh" ? `第${st.level}境` : `L${st.level}`}
                     </div>
-                    <div className="mt-0.5 truncate px-1 text-[10px]">
-                      {lang === "zh" ? st.zhTitle.slice(0, 3) : st.title.slice(0, 4)}
+                    <div className="mt-0.5 text-[11px] leading-tight">
+                      {lang === "zh"
+                        ? ATTAINMENT_SHORT_ZH[st.level]
+                        : ATTAINMENT_SHORT_EN[st.level]}
                     </div>
                   </button>
                 );
@@ -333,10 +508,7 @@ export function GuCombatSystem() {
                 <div className="flex gap-1">
                   <button
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setDaoMode("normal");
-                    }}
+                    onClick={() => setDaoMode("normal")}
                     className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
                       daoMode === "normal"
                         ? "bg-cinnabar text-white"
@@ -347,10 +519,7 @@ export function GuCombatSystem() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setDaoMode("sovereign");
-                    }}
+                    onClick={() => setDaoMode("sovereign")}
                     className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
                       daoMode === "sovereign"
                         ? "bg-gold text-black"
@@ -362,7 +531,39 @@ export function GuCombatSystem() {
                 </div>
               </div>
 
-              <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
+              {/* Visual Dao Mark Resonance vs Conflict Gauge */}
+              <div className="mt-3 space-y-2">
+                <div className="flex items-center gap-3 text-[11px]">
+                  <span className="w-24 shrink-0 font-medium text-ink-muted">
+                    {t("Main Path", "主修流派")}
+                  </span>
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-line/10">
+                    <div className="h-full w-full rounded-full bg-jade" />
+                  </div>
+                  <span className="w-10 text-right font-mono font-semibold text-jade">100%</span>
+                </div>
+                <div className="flex items-center gap-3 text-[11px]">
+                  <span className="w-24 shrink-0 font-medium text-ink-muted">
+                    {t("Cross-Path", "兼修异道")}
+                  </span>
+                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-line/10">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${
+                        daoMode === "sovereign" ? "w-full bg-gold" : "w-[32%] bg-cinnabar"
+                      }`}
+                    />
+                  </div>
+                  <span
+                    className={`w-10 text-right font-mono font-semibold ${
+                      daoMode === "sovereign" ? "text-gold" : "text-cinnabar"
+                    }`}
+                  >
+                    {daoMode === "sovereign" ? "100%" : "-68%"}
+                  </span>
+                </div>
+              </div>
+
+              <p className="mt-2.5 text-xs leading-[1.65] text-ink-secondary">
                 {daoMode === "normal"
                   ? t(
                       "Normal Gu Immortals suffer severe mutual suppression when mixing different paths—forcing them to specialize in one primary path (e.g., Sword or Qi). Even a Rank 8 can lose to a specialist if caught off-path.",

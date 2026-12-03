@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface NextExhibitionBannerProps {
@@ -11,7 +10,6 @@ interface NextExhibitionBannerProps {
 }
 
 export function NextExhibitionBanner({ target }: NextExhibitionBannerProps) {
-  const { playChime } = useSound();
   const { t } = useLanguage();
   const isTargetRi = target === "ri";
 
@@ -24,7 +22,6 @@ export function NextExhibitionBanner({ target }: NextExhibitionBannerProps) {
               ? "/novels/reverend-insanity"
               : "/novels/lord-of-the-mysteries"
           }
-          onClick={() => playChime()}
           className={`group flex flex-col items-start justify-between gap-5 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5 sm:flex-row sm:items-center sm:gap-8 sm:p-8 ${
             isTargetRi
               ? "surface-plate-cinnabar hover:border-cinnabar"

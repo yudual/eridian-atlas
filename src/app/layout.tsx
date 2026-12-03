@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import { SpoilerProvider } from "@/context/SpoilerContext";
-import { SoundProvider } from "@/context/SoundContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { MotionProvider } from "@/components/MotionPrimitives";
@@ -11,27 +11,42 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
+const cinzel = localFont({
+  src: "./fonts/cinzel-latin.woff2",
+  weight: "500 700",
   variable: "--font-cinzel",
-  weight: ["500", "600", "700"],
+  display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+const cormorant = localFont({
+  src: [
+    {
+      path: "./fonts/cormorant-latin-normal.woff2",
+      weight: "500 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/cormorant-latin-italic.woff2",
+      weight: "500 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-cormorant",
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-inter",
+  display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
   variable: "--font-mono",
+  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -114,30 +129,33 @@ export default function RootLayout({
     >
       <head>
         <script
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `(function(){try{if(localStorage.getItem('meridian_theme')==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`,
           }}
         />
-        <script
-          async
+      </head>
+      <body
+        suppressHydrationWarning
+        className="min-h-[100dvh] bg-canvas font-sans text-ink antialiased selection:bg-gold/25 selection:text-ink"
+      >
+        <Script
+          id="adsense-script"
+          strategy="afterInteractive"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060661031618843"
           crossOrigin="anonymous"
         />
-      </head>
-      <body className="min-h-[100dvh] bg-canvas font-sans text-ink antialiased selection:bg-gold/25 selection:text-ink">
         <MotionProvider>
           <ThemeProvider>
             <LanguageProvider>
-              <SoundProvider>
-                <SpoilerProvider>
-                  <Navbar />
-                  <main className="min-h-[calc(100dvh-4rem)]">
-                    <PageTransition>{children}</PageTransition>
-                  </main>
-                  <Footer />
-                  <BackToTop />
-                </SpoilerProvider>
-              </SoundProvider>
+              <SpoilerProvider>
+                <Navbar />
+                <main className="min-h-[calc(100dvh-4rem)]">
+                  <PageTransition>{children}</PageTransition>
+                </main>
+                <Footer />
+                <BackToTop />
+              </SpoilerProvider>
             </LanguageProvider>
           </ThemeProvider>
         </MotionProvider>

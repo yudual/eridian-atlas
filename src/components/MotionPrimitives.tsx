@@ -109,7 +109,7 @@ export function CountUpNumber({
 
   return (
     <span ref={ref} className={className}>
-      {display.toLocaleString()}
+      {display.toLocaleString("en-US")}
       {suffix}
     </span>
   );

@@ -4,7 +4,6 @@ import React from "react";
 import { Eye, ShieldCheck } from "lucide-react";
 import { useSpoiler } from "@/context/SpoilerContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { useSound } from "@/context/SoundContext";
 
 interface SpoilerBannerProps {
   theme?: "lotm" | "ri";
@@ -13,16 +12,12 @@ interface SpoilerBannerProps {
 export function SpoilerBanner({ theme = "lotm" }: SpoilerBannerProps) {
   const { showAllSpoilers, toggleAllSpoilers } = useSpoiler();
   const { t } = useLanguage();
-  const { playTick } = useSound();
   const isRi = theme === "ri";
 
   return (
     <button
       type="button"
-      onClick={() => {
-        playTick();
-        toggleAllSpoilers();
-      }}
+      onClick={toggleAllSpoilers}
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition active:scale-95 ${
         showAllSpoilers
           ? isRi

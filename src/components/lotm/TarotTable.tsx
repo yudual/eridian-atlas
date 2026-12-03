@@ -7,13 +7,11 @@ import { RELATIONSHIP_NODES, TAROT_CLUB, TarotSeat } from "@/data/lotm";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
 import { RelationshipMap } from "@/components/lotm/RelationshipMap";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import { LOTM_TAROT_ZH } from "@/data/zh-lore";
 
 export function TarotTable() {
-  const { playFlip, playTick, playChime } = useSound();
   const { lang, t } = useLanguage();
   const [viewMode, setViewMode] = useState<"table" | "map">("table");
   const [selectedId, setSelectedId] = useState<string>("fool-seat");
@@ -59,13 +57,11 @@ export function TarotTable() {
   ].filter((s): s is TarotSeat => Boolean(s));
 
   const handleSelectSeat = (seat: TarotSeat) => {
-    playTick();
     setSelectedId(seat.id);
     setFlipped(false);
   };
 
   const toggleFlip = () => {
-    playFlip();
     setFlipped((f) => !f);
   };
 
@@ -98,10 +94,7 @@ export function TarotTable() {
           <div className="flex w-full items-center gap-1 rounded-xl border border-line/12 bg-stage/80 p-1 sm:inline-flex sm:w-fit">
             <button
               type="button"
-              onClick={() => {
-                playTick();
-                setViewMode("table");
-              }}
+              onClick={() => setViewMode("table")}
               className={`relative inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
                 viewMode === "table" ? "text-ink" : "text-ink-muted hover:text-ink"
               }`}
@@ -120,10 +113,7 @@ export function TarotTable() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                playChime();
-                setViewMode("map");
-              }}
+              onClick={() => setViewMode("map")}
               className={`relative inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
                 viewMode === "map" ? "text-ink" : "text-ink-muted hover:text-ink"
               }`}
@@ -216,11 +206,60 @@ export function TarotTable() {
                     })}
                   </div>
 
-                  {/* Central Bronze Long Table */}
+                  {/* Central Engraved Bronze Long Table */}
                   <div className="flex items-center justify-center py-1 sm:col-span-4">
-                    <div className="relative flex h-full min-h-[200px] w-full flex-col items-center justify-center rounded-lg border-2 border-gold/65 bg-gradient-to-b from-[#4B391E] via-[#312414] to-[#23190D] px-1.5 shadow-md sm:min-h-[230px] sm:px-2">
-                      <div className="h-3/4 w-px bg-gradient-to-b from-transparent via-[#DFC180]/50 to-transparent" />
-                      <span className="absolute font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#F2DAA0]/85 [writing-mode:vertical-rl]">
+                    <div className="relative flex h-full min-h-[210px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-[#C89D54]/70 bg-gradient-to-b from-[#3E2E17] via-[#281D0F] to-[#1D150A] px-2 shadow-[inset_0_0_24px_rgba(0,0,0,0.65),0_8px_20px_-8px_rgba(0,0,0,0.45)] sm:min-h-[244px]">
+                      {/* Ornate Engraved Occult Altar SVG Overlay */}
+                      <svg
+                        viewBox="0 0 140 240"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+                      >
+                        <rect
+                          x="8"
+                          y="8"
+                          width="124"
+                          height="224"
+                          rx="6"
+                          fill="none"
+                          stroke="#DFC180"
+                          strokeOpacity="0.4"
+                          strokeWidth="1"
+                        />
+                        <rect
+                          x="14"
+                          y="14"
+                          width="112"
+                          height="212"
+                          rx="3"
+                          fill="none"
+                          stroke="#DFC180"
+                          strokeOpacity="0.2"
+                          strokeDasharray="3 3"
+                          strokeWidth="0.8"
+                        />
+                        {/* Central Compass Astrolabe */}
+                        <circle cx="70" cy="120" r="34" fill="none" stroke="#DFC180" strokeOpacity="0.32" strokeWidth="1" />
+                        <circle cx="70" cy="120" r="22" fill="none" stroke="#DFC180" strokeOpacity="0.24" strokeDasharray="2 3" strokeWidth="0.9" />
+                        <path
+                          d="M70 76 L74 114 L106 120 L74 126 L70 164 L66 126 L34 120 L66 114 Z"
+                          fill="#DFC180"
+                          fillOpacity="0.12"
+                          stroke="#DFC180"
+                          strokeOpacity="0.45"
+                          strokeWidth="0.9"
+                        />
+                        {/* Crimson Stars along table seats */}
+                        {[42, 94, 146, 198].map((yPos) => (
+                          <g key={yPos}>
+                            <circle cx="18" cy={yPos} r="2.2" fill="#E86A65" opacity="0.7" />
+                            <circle cx="122" cy={yPos} r="2.2" fill="#E86A65" opacity="0.7" />
+                          </g>
+                        ))}
+                        <circle cx="70" cy="22" r="2.8" fill="#FFF4D1" opacity="0.85" />
+                        <circle cx="70" cy="218" r="2.4" fill="#DFC180" opacity="0.65" />
+                      </svg>
+                      <span className="relative z-10 rounded-md bg-[#22180C]/85 px-1.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2DAA0]/90 [writing-mode:vertical-rl]">
                         {t("Sefirah Table", "源堡青铜长桌")}
                       </span>
                     </div>
@@ -277,10 +316,7 @@ export function TarotTable() {
               <div className="relative z-10 mt-6 border-t border-line/12 pt-5 text-center">
                 <button
                   type="button"
-                  onClick={() => {
-                    playChime();
-                    setChantActive((v) => !v);
-                  }}
+                  onClick={() => setChantActive((v) => !v)}
                   className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/12 px-5 py-2 text-xs font-semibold text-gold transition hover:bg-gold/20"
                 >
                   <Sparkles className="h-4 w-4" />

@@ -6,9 +6,8 @@ import { ArrowRight, Check, Copy, RotateCcw, Sparkles } from "lucide-react";
 import { PATHWAYS } from "@/data/lotm";
 import { LOTM_PATHWAYS_ZH } from "@/data/zh-lore";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
-import { dispatchFocus, pulseSectionHighlight } from "@/lib/focusBus";
+import { dispatchFocus, dispatchHashJump, pulseSectionHighlight } from "@/lib/focusBus";
 import { useLanguage } from "@/context/LanguageContext";
-import { useSound } from "@/context/SoundContext";
 
 type QuizPathwayId =
   | "fool"
@@ -171,7 +170,6 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
 
 export function PathwayQuiz() {
   const { lang, t } = useLanguage();
-  const { playTick, playChime } = useSound();
   const [step, setStep] = useState<number>(0);
   const [scores, setScores] = useState<Record<QuizPathwayId, number>>({
     fool: 0,
@@ -215,7 +213,6 @@ export function PathwayQuiz() {
   const resultZh = LOTM_PATHWAYS_ZH[resultPathway.id];
 
   const handleSelectOption = (option: QuizOption) => {
-    playTick();
     setScores((prev) => {
       const next = { ...prev };
       (Object.keys(option.weights) as QuizPathwayId[]).forEach((k) => {
@@ -223,14 +220,10 @@ export function PathwayQuiz() {
       });
       return next;
     });
-    if (step + 1 >= QUIZ_QUESTIONS.length) {
-      playChime();
-    }
     setStep((s) => s + 1);
   };
 
   const handleReset = () => {
-    playTick();
     setCopied(false);
     setStep(0);
     setScores({
@@ -246,7 +239,7 @@ export function PathwayQuiz() {
   };
 
   const handleInspectResultPillar = () => {
-    playChime();
+    dispatchHashJump("pathways");
     dispatchFocus({ section: "pathway", id: resultPathway.id, subId: "9" });
     const el = document.getElementById("pathways");
     if (el) {
@@ -256,7 +249,6 @@ export function PathwayQuiz() {
   };
 
   const handleCopyShare = async () => {
-    playTick();
     const shareUrl =
       typeof window !== "undefined"
         ? `${window.location.origin}/novels/lord-of-the-mysteries#pathway-quiz`

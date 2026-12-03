@@ -4,17 +4,14 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Check, Copy, Mail, MessageSquarePlus, Sparkles, Wrench } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { useSound } from "@/context/SoundContext";
 
 const EMAIL = "368685189@qq.com";
 
 export function ContactContent() {
   const { t } = useLanguage();
-  const { playTick, playChime } = useSound();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    playChime();
     try {
       await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
@@ -49,7 +46,6 @@ export function ContactContent() {
         <div className="mt-3.5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <a
             href={`mailto:${EMAIL}`}
-            onClick={() => playTick()}
             className="break-all font-mono text-xl font-bold text-ink transition hover:text-gold sm:text-2xl"
           >
             {EMAIL}
@@ -58,7 +54,6 @@ export function ContactContent() {
           <div className="flex flex-wrap gap-2.5">
             <a
               href={`mailto:${EMAIL}`}
-              onClick={() => playTick()}
               className="btn-luxury-gold inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
               <Mail className="h-4 w-4" />

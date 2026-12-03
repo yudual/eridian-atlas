@@ -11,12 +11,9 @@ import {
   Moon,
   Search,
   Sun,
-  Volume2,
-  VolumeX,
   X,
 } from "lucide-react";
 import { NOVEL_CATALOG } from "@/data/catalog";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
@@ -39,7 +36,6 @@ export function ExhibitionSwitcher({
 }: ExhibitionSwitcherProps) {
   const { lang, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const { enabled: soundEnabled, toggleSound, playTick } = useSound();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [filterQuery, setFilterQuery] = useState("");
@@ -153,7 +149,6 @@ export function ExhibitionSwitcher({
         aria-haspopup="dialog"
         aria-label={t("Open exhibition bookshelf", "打开展厅书架")}
         onClick={() => {
-          playTick();
           if (!open) onBeforeOpen?.();
           setOpen((prev) => !prev);
         }}
@@ -271,7 +266,6 @@ export function ExhibitionSwitcher({
                             key={chip.id}
                             type="button"
                             onClick={() => {
-                              playTick();
                               setStatusFilter(chip.id);
                             }}
                             className={`relative rounded-lg py-1.5 text-[13px] font-medium transition ${
@@ -299,7 +293,6 @@ export function ExhibitionSwitcher({
                     <Link
                       href="/"
                       onClick={() => {
-                        playTick();
                         setOpen(false);
                       }}
                       className={`flex items-center gap-3.5 rounded-xl border px-4 py-3 transition ${
@@ -378,7 +371,6 @@ export function ExhibitionSwitcher({
                             key={item.id}
                             href={item.href}
                             onClick={() => {
-                              playTick();
                               setOpen(false);
                             }}
                             className={`group flex items-center justify-between gap-3 rounded-xl border p-4 transition ${
@@ -436,10 +428,7 @@ export function ExhibitionSwitcher({
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => {
-                          playTick();
-                          toggleTheme();
-                        }}
+                        onClick={toggleTheme}
                         className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-line/12 bg-stage/70 px-3 py-2 text-[13px] font-medium text-ink transition hover:border-line/25 active:scale-95"
                       >
                         {theme === "dark" ? (
@@ -453,22 +442,6 @@ export function ExhibitionSwitcher({
                             <span>{t("Dark Ink", "夜读深墨")}</span>
                           </>
                         )}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={toggleSound}
-                        aria-label={t("Toggle tactile audio", "切换交互音效")}
-                        className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-line/12 bg-stage/70 px-3 text-[13px] font-medium text-ink-secondary transition hover:border-line/25 hover:text-ink active:scale-95"
-                      >
-                        {soundEnabled ? (
-                          <Volume2 className="h-4 w-4" />
-                        ) : (
-                          <VolumeX className="h-4 w-4" />
-                        )}
-                        <span>
-                          {soundEnabled ? t("SFX On", "音效") : t("Muted", "静音")}
-                        </span>
                       </button>
                     </div>
 

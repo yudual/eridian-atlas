@@ -3,7 +3,6 @@
 import React, { useMemo } from "react";
 import { RELATIONSHIP_EDGES, RELATIONSHIP_NODES } from "@/data/lotm";
 import { SpoilerGate } from "@/components/SpoilerGate";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { LOTM_REL_EDGE_ZH, LOTM_REL_NODES_ZH } from "@/data/zh-lore";
 
@@ -22,7 +21,6 @@ export function RelationshipMap({
   selectedNodeId,
   onSelectNode,
 }: RelationshipMapProps) {
-  const { playChime } = useSound();
   const { lang, t } = useLanguage();
 
   const activeNode = useMemo(
@@ -82,6 +80,13 @@ export function RelationshipMap({
             </filter>
           </defs>
 
+          {/* Subtle Astrolabe Rings & Starfield */}
+          <g fill="none" stroke="#DFC180" strokeOpacity="0.1" pointerEvents="none">
+            <circle cx="320" cy="196" r="95" strokeDasharray="3 5" />
+            <circle cx="320" cy="196" r="165" />
+            <circle cx="320" cy="196" r="235" strokeDasharray="2 6" />
+          </g>
+
           {/* Edges */}
           {RELATIONSHIP_EDGES.map((edge) => {
             const from = RELATIONSHIP_NODES.find((n) => n.id === edge.from);
@@ -114,15 +119,19 @@ export function RelationshipMap({
                 : node.relationToKlein === "complex"
                 ? "#B79AEF"
                 : "#E8C476";
+            const displayLabel = lang === "zh" ? node.zhName : node.name;
+            const labelAbove = !node.isCenter && node.y < 120;
+            const labelY = labelAbove ? -26 : node.isCenter ? 39 : 31;
+            const pillW =
+              lang === "zh"
+                ? Math.max(54, displayLabel.length * 13 + 14)
+                : Math.max(64, displayLabel.length * 6.8 + 16);
 
             return (
               <g
                 key={node.id}
                 transform={`translate(${node.x}, ${node.y})`}
-                onClick={() => {
-                  playChime();
-                  onSelectNode(node.id);
-                }}
+                onClick={() => onSelectNode(node.id)}
                 className="cursor-pointer"
               >
                 <circle r={26} fill="transparent" />
@@ -139,15 +148,26 @@ export function RelationshipMap({
                   fill={ringColor}
                   opacity={related ? 1 : 0.55}
                 />
+                <rect
+                  x={-pillW / 2}
+                  y={labelY - 11.5}
+                  width={pillW}
+                  height={16}
+                  rx="6"
+                  fill="#0E131D"
+                  fillOpacity="0.9"
+                  stroke={active ? ringColor : "rgba(255,255,255,0.08)"}
+                  strokeWidth="0.7"
+                />
                 <text
-                  y={node.isCenter ? 39 : 31}
+                  y={labelY}
                   textAnchor="middle"
                   fill={active ? "#FFF4D1" : related ? "#ECE8DF" : "#9AA3B8"}
-                  fontSize="12"
+                  fontSize="11.5"
                   fontWeight={active ? "700" : "500"}
                   fontFamily="sans-serif"
                 >
-                  {lang === "zh" ? node.zhName : node.name}
+                  {displayLabel}
                 </text>
               </g>
             );
@@ -166,10 +186,7 @@ export function RelationshipMap({
                 <button
                   key={node.id}
                   type="button"
-                  onClick={() => {
-                    playChime();
-                    onSelectNode(node.id);
-                  }}
+                  onClick={() => onSelectNode(node.id)}
                   className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition ${
                     active
                       ? node.relationToKlein === "nemesis"
@@ -250,10 +267,7 @@ export function RelationshipMap({
                       <button
                         key={`${edge.from}-${edge.to}`}
                         type="button"
-                        onClick={() => {
-                          playChime();
-                          onSelectNode(peer.id);
-                        }}
+                        onClick={() => onSelectNode(peer.id)}
                         className="flex w-full items-center justify-between rounded-xl border border-line/12 bg-stage/55 px-3.5 py-2 text-left text-sm transition hover:border-gold/45 hover:bg-stage"
                       >
                         <span className="font-medium text-ink">

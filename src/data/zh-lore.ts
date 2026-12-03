@@ -14,7 +14,7 @@ export const SEFIRAH_GROUP_ZH: Record<string, string> = {
   "eternal-darkness": "永暗之河",
   "city-of-calamity": "灾祸之城",
   "knowledge-moor": "知识荒野",
-  "key-of-light": "光之钥",
+  "key-of-light": "光钥",
   "brood-hive": "母巢",
   "tenebrous-world": "暗影世界",
   "nation-of-disorder": "失序之国",

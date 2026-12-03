@@ -13,7 +13,6 @@ import { PATHWAYS, SEFIROT, SequenceTier } from "@/data/lotm";
 import { AnalogyCard } from "@/components/AnalogyCard";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import {
@@ -47,7 +46,6 @@ const SEFIRAH_GROUPS = [
 ];
 
 export function PathwaySanctuary() {
-  const { playTick, playChime } = useSound();
   const { lang, t } = useLanguage();
   const [selectedId, setSelectedId] = useState<string>("fool");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -111,12 +109,10 @@ export function PathwaySanctuary() {
   const handleSegmentClick = (pathwayId: string, seqNum: number) => {
     if (compareMode) {
       if (pathwayId !== selectedId) {
-        playChime();
         setCompareId(pathwayId);
       }
       return;
     }
-    playTick();
     setSelectedId(pathwayId);
     setActiveSeq(seqNum);
     setTierFilter("all");
@@ -194,78 +190,80 @@ export function PathwaySanctuary() {
       className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Section Header + Analogy Card */}
-        <Reveal className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        {/* Section Header + Dynamic Switch Simulator */}
+        <Reveal className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               {t("02 · The Beyonder System", "02 · 非凡途径体系")}
             </span>
             <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
               {t("The 22 Luminous Pathways", "二十二条神之途径全图谱")}
             </h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-secondary sm:text-base">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
               {t(
-                "Every road toward divinity climbs ten rungs—from mortal Sequence 9 up to Sequence 0 True God. Click any pillar segment or test switching pathways.",
-                "每一条成神之路都要攀登十级阶梯——从凡人序列 9 一路晋升至序列 0 真神。点击任意途径与序列节点，或开启“测试途径互换”查看相邻规则。"
+                "22 Pathways grouped under 9 Sefirot. Click any pillar segment (bottom = Seq 9, top = Seq 0) or test safe pathway switching.",
+                "22 条途径分属 9 大源质（底部序列 9 → 顶部序列 0）。点击任意光柱切片查看详情，或测试高序列相邻互换规则。"
               )}
             </p>
-
-            {/* Interactive Controls */}
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  playTick();
-                  setCompareMode((v) => !v);
-                }}
-                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition ${
-                  compareMode
-                    ? "border-gold bg-gold/15 text-ink"
-                    : "border-line/15 bg-surface text-ink-secondary hover:border-gold/50 hover:text-ink"
-                }`}
-              >
-                <ArrowLeftRight className="h-4 w-4 text-gold" />
-                {compareMode
-                  ? t("Exit Switch Test", "退出转职测试")
-                  : t("Test Pathway Switch", "测试途径互换")}
-              </button>
-
-              {compareMode && (
-                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line/15 bg-surface px-3.5 py-2 text-xs font-medium">
-                  <span className="text-gold">
-                    {lang === "zh" ? selectedPathway.zhName : selectedPathway.name}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-ink-muted" />
-                  <span className="text-ink">
-                    {comparePathway.id === selectedPathway.id
-                      ? t("Pick 2nd pillar", "请选择第 2 条途径")
-                      : lang === "zh"
-                      ? comparePathway.zhName
-                      : comparePathway.name}
-                  </span>
-                  {isCompatibleSwitch && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> {t("Compatible", "相邻可换")}
-                    </span>
-                  )}
-                  {isIncompatibleSwitch && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-cinnabar/15 px-2.5 py-0.5 text-xs font-semibold text-cinnabar">
-                      <AlertTriangle className="h-3.5 w-3.5" /> {t("Madness", "跨组必疯")}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <AnalogyCard
-              label={analogyProps.label}
-              headline={analogyProps.headline}
-              subtext={analogyProps.subtext}
-            />
+          <div className="flex flex-wrap items-center gap-3">
+            {!compareMode && (
+              <span className="rounded-xl border border-line/12 bg-surface px-3.5 py-2 text-xs font-medium text-ink-secondary">
+                {t("22 Majors · 9 Colleges", "22 专业 · 9 所学院")}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setCompareMode((v) => !v)}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition ${
+                compareMode
+                  ? "border-gold bg-gold/15 text-ink"
+                  : "border-line/15 bg-surface text-ink-secondary hover:border-gold/50 hover:text-ink"
+              }`}
+            >
+              <ArrowLeftRight className="h-4 w-4 text-gold" />
+              {compareMode
+                ? t("Exit Switch Test", "退出转职测试")
+                : t("Test Pathway Switch", "测试途径互换")}
+            </button>
           </div>
         </Reveal>
+
+        {compareMode && (
+          <div className="mt-5 grid items-center gap-4 lg:grid-cols-12">
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line/15 bg-surface px-4 py-3 text-xs font-medium lg:col-span-5">
+              <span className="font-semibold text-gold">
+                {lang === "zh" ? selectedPathway.zhName : selectedPathway.name}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-ink-muted" />
+              <span className="text-ink">
+                {comparePathway.id === selectedPathway.id
+                  ? t("Pick 2nd pillar below", "请在下方点击第 2 条途径")
+                  : lang === "zh"
+                  ? comparePathway.zhName
+                  : comparePathway.name}
+              </span>
+              {isCompatibleSwitch && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                  <CheckCircle2 className="h-3.5 w-3.5" /> {t("Compatible", "相邻可换")}
+                </span>
+              )}
+              {isIncompatibleSwitch && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-cinnabar/15 px-2.5 py-0.5 text-xs font-semibold text-cinnabar">
+                  <AlertTriangle className="h-3.5 w-3.5" /> {t("Madness", "跨组必疯")}
+                </span>
+              )}
+            </div>
+            <div className="lg:col-span-7">
+              <AnalogyCard
+                label={analogyProps.label}
+                headline={analogyProps.headline}
+                subtext={analogyProps.subtext}
+              />
+            </div>
+          </div>
+        )}
 
         {/* 22-Pillar Interactive Stage */}
         <div className="surface-stage relative mt-8 overflow-hidden rounded-2xl p-4 sm:mt-10 sm:p-7">
@@ -302,10 +300,7 @@ export function PathwaySanctuary() {
             <div className="inline-flex w-full rounded-xl border border-line/12 bg-surface p-1">
               <button
                 type="button"
-                onClick={() => {
-                  playTick();
-                  setMobileStageView("selector");
-                }}
+                onClick={() => setMobileStageView("selector")}
                 className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                   mobileStageView === "selector"
                     ? "bg-gold/15 text-ink"
@@ -316,10 +311,7 @@ export function PathwaySanctuary() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  playTick();
-                  setMobileStageView("panorama");
-                }}
+                onClick={() => setMobileStageView("panorama")}
                 className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                   mobileStageView === "panorama"
                     ? "bg-gold/15 text-ink"
@@ -347,7 +339,6 @@ export function PathwaySanctuary() {
                         key={grp.id}
                         type="button"
                         onClick={() => {
-                          playChime();
                           if (compareMode) {
                             if (grp.leadId !== selectedId) setCompareId(grp.leadId);
                           } else {
@@ -442,7 +433,6 @@ export function PathwaySanctuary() {
                         key={s.seq}
                         type="button"
                         onClick={() => {
-                          playTick();
                           setActiveSeq(s.seq);
                           setTierFilter("all");
                         }}
@@ -653,7 +643,6 @@ export function PathwaySanctuary() {
                       key={grp.id}
                       type="button"
                       onClick={() => {
-                        playChime();
                         if (compareMode) {
                           if (grp.leadId !== selectedId) setCompareId(grp.leadId);
                         } else {
@@ -662,14 +651,16 @@ export function PathwaySanctuary() {
                         }
                       }}
                       style={{ gridColumn: `span ${grp.span} / span ${grp.span}` }}
-                      className={`truncate rounded-b-lg border-t-2 px-1.5 py-2 text-center text-xs font-medium transition ${
+                      className={`rounded-b-lg border-t-2 px-0.5 py-2 text-center font-medium transition ${
+                        grp.span === 1 ? "text-[11px]" : "truncate px-1.5 text-xs"
+                      } ${
                         isGrpActive
                           ? "border-[#E8C476] bg-[#E8C476]/15 text-[#F6DDA0]"
                           : "border-white/20 bg-white/[0.04] text-[#9EA7BC] hover:border-white/40 hover:text-white"
                       }`}
                       title={
                         lang === "zh"
-                          ? `选择${SEFIRAH_GROUP_ZH[grp.id] ?? grp.label}组`
+                          ? `选择${grp.id === "key-of-light" ? "光之钥" : SEFIRAH_GROUP_ZH[grp.id] ?? grp.label}组`
                           : `Select ${grp.label} College`
                       }
                     >
@@ -763,10 +754,7 @@ export function PathwaySanctuary() {
                   <button
                     key={s.seq}
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setActiveSeq(s.seq);
-                    }}
+                    onClick={() => setActiveSeq(s.seq)}
                     className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-medium transition ${
                       s.seq === activeSeq
                         ? "border-gold bg-gold/18 text-ink font-semibold"
@@ -870,10 +858,7 @@ export function PathwaySanctuary() {
                   <button
                     key={tItem.id}
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setTierFilter(tItem.id);
-                    }}
+                    onClick={() => setTierFilter(tItem.id)}
                     className={`relative rounded-full px-3.5 py-1 text-xs font-medium transition ${
                       tierFilter === tItem.id
                         ? "text-ink font-semibold"
@@ -901,11 +886,8 @@ export function PathwaySanctuary() {
                   <button
                     key={seq.seq}
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setActiveSeq(seq.seq);
-                    }}
-                    className={`flex flex-col justify-between rounded-xl p-4 text-left transition ${
+                    onClick={() => setActiveSeq(seq.seq)}
+                    className={`flex flex-col justify-between rounded-xl px-4 py-3 text-left transition ${
                       active
                         ? "surface-plate-gold"
                         : "surface-plate hover:border-line/25"
@@ -918,14 +900,14 @@ export function PathwaySanctuary() {
                           : `SEQ ${seq.seq} · ${seq.name}`}
                       </span>
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                        className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium ${
                           TIER_STYLES[seq.tier]
                         }`}
                       >
                         {lang === "zh" ? TIER_ZH[seq.tier] : seq.tier}
                       </span>
                     </div>
-                    <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-ink-secondary">
+                    <p className="mt-1.5 line-clamp-1 text-xs text-ink-secondary">
                       {lang === "zh" && zhPower ? zhPower : seq.power}
                     </p>
                   </button>

@@ -42,9 +42,8 @@ import {
   TIER_ZH,
 } from "@/data/zh-lore";
 import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { dispatchFocus, pulseSectionHighlight } from "@/lib/focusBus";
+import { dispatchFocus, dispatchHashJump, pulseSectionHighlight } from "@/lib/focusBus";
 import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 
 interface SearchEntry {
@@ -119,7 +118,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   const pathname = usePathname();
   const { isRevealed } = useSpoiler();
   const { lang, t } = useLanguage();
-  const { playTick, playChime } = useSound();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [query, setQuery] = useState("");
@@ -549,7 +547,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   }, [open, onClose]);
 
   const navigateToEntry = (item: SearchEntry) => {
-    playChime();
     onClose();
     setQuery("");
 
@@ -565,6 +562,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
     if (pathname === item.baseRoute) {
       window.history.replaceState(null, "", fullUrl);
+      dispatchHashJump(item.hash);
       dispatchFocus({
         section: item.focusSection,
         id: item.focusId,
@@ -585,11 +583,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     const list = groupedResults.flat;
     if (e.key === "ArrowDown" && list.length > 0) {
       e.preventDefault();
-      playTick();
       setSelectedIdx((i) => (i + 1) % list.length);
     } else if (e.key === "ArrowUp" && list.length > 0) {
       e.preventDefault();
-      playTick();
       setSelectedIdx((i) => (i - 1 + list.length) % list.length);
     } else if (e.key === "Enter" && activeItem) {
       e.preventDefault();
@@ -717,7 +713,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 key={chip.query}
                 type="button"
                 onClick={() => {
-                  playTick();
                   setQuery(lang === "zh" ? chip.zh : chip.query);
                 }}
                 className="rounded-lg border border-line/12 bg-stage/70 px-3 py-1.5 text-[13px] font-medium text-ink-secondary transition hover:border-line/25 hover:text-ink"

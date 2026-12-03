@@ -12,7 +12,6 @@ import {
   Reveal,
   SPRING_SNAPPY,
 } from "@/components/MotionPrimitives";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { NOVEL_CATALOG, type NovelCatalogItem, type NovelGenre } from "@/data/catalog";
@@ -36,15 +35,30 @@ function BookplateHeader({
   if (item.coverImage) {
     return (
       <div
-        className={`relative w-full overflow-hidden border-b border-line/10 ${
-          compact ? "h-24 sm:h-28" : "h-28 sm:h-32"
+        className={`relative w-full overflow-hidden border-b border-line/10 bg-[#141312] ${
+          compact ? "h-44 sm:h-52" : "h-48 sm:h-56"
         }`}
       >
         <img
           src={item.coverImage}
-          alt={item.title}
+          alt={lang === "zh" ? item.zhTitle : item.title}
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+        />
+        <div className="absolute inset-x-4 bottom-3 flex items-center justify-between gap-2">
+          <span
+            className="rounded-md border border-white/15 bg-black/50 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] backdrop-blur-sm"
+            style={{ color: item.accentHex }}
+          >
+            No. {item.index}
+          </span>
+          <span className="rounded-full border border-white/15 bg-black/45 px-2.5 py-0.5 text-[11px] font-medium text-[#EFECE6] backdrop-blur-sm">
+            {lang === "zh" ? item.zhGenreLabel : item.genreLabel}
+          </span>
+        </div>
       </div>
     );
   }
@@ -130,7 +144,6 @@ function BookplateHeader({
 }
 
 export function GalleryShowcase() {
-  const { playTick, playChime } = useSound();
   const { lang, t } = useLanguage();
   const { theme } = useTheme();
   const [filter, setFilter] = useState<FilterValue>("all");
@@ -163,24 +176,24 @@ export function GalleryShowcase() {
   const pillars = [
     {
       icon: Eye,
-      enTitle: "Interactive Mechanics",
-      zhTitle: "交互式体系图鉴",
-      enBody: "Pathway sequences and rank tiers distilled into clear diagrams instead of dense wiki walls.",
-      zhBody: "把复杂序列与修炼等级转化为直观图表，告别冗长文本堆砌。",
+      enTitle: "Visual-First Diagrams",
+      zhTitle: "一图胜千言",
+      enBody: "Pathways & ranks as interactive charts.",
+      zhBody: "序列与境界全部图表化。",
     },
     {
       icon: ShieldCheck,
-      enTitle: "Spoiler Shield Built In",
-      zhTitle: "内置防剧透保护",
-      enBody: "Mask late-story revelations across every exhibit and quick search until you are ready.",
-      zhBody: "全站与搜索支持按阅读进度遮蔽剧透，安心查阅前期设定。",
+      enTitle: "Built-In Spoiler Shield",
+      zhTitle: "全程防剧透",
+      enBody: "Hide late-story arcs until you’re ready.",
+      zhBody: "一键遮蔽中后期剧透。",
     },
     {
       icon: Layers,
       enTitle: "Archival Bookshelf",
-      zhTitle: "可扩展典籍书架",
-      enBody: "Organized around a clean slide-over bookshelf so new worlds and character art join effortlessly.",
-      zhBody: "以左侧书架目录承载多部作品，后续扩充新书与人物立绘也井然有序。",
+      zhTitle: "极简书架目录",
+      enBody: "Switch worlds effortlessly anytime.",
+      zhBody: "左侧书架随时切换展厅。",
     },
   ];
 
@@ -229,8 +242,8 @@ export function GalleryShowcase() {
                 className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-secondary sm:text-xl"
               >
                 {t(
-                  "Explore magic pathways, cultivation ranks, and faction timelines cleanly—readable, bilingual, and spoiler-safe.",
-                  "以清雅克制的阅读视角拆解经典网文的修炼体系、时代脉络与阵营关系，支持中英双语与全程防剧透。"
+                  "Interactive lore maps, power tiers, and spoiler-safe character dossiers.",
+                  "零剧透交互图谱——一眼看懂经典网文的境界体系、阵营脉络与名场面。"
                 )}
               </m.p>
 
@@ -242,7 +255,6 @@ export function GalleryShowcase() {
               >
                 <Link
                   href="/novels/lord-of-the-mysteries"
-                  onClick={() => playChime()}
                   className="btn-luxury-gold group inline-flex items-center gap-2 rounded-xl px-6 py-3 text-[15px] font-medium active:scale-95"
                 >
                   <span>{t("Explore Lord of the Mysteries", "进入诡秘之主展厅")}</span>
@@ -251,7 +263,6 @@ export function GalleryShowcase() {
 
                 <Link
                   href="/novels/reverend-insanity"
-                  onClick={() => playChime()}
                   className="surface-plate group inline-flex items-center gap-2 rounded-xl px-6 py-3 text-[15px] font-medium text-ink hover:border-cinnabar/45 active:scale-95"
                 >
                   <span>{t("Explore Reverend Insanity", "进入蛊真人展厅")}</span>
@@ -293,44 +304,37 @@ export function GalleryShowcase() {
                         compact
                       />
 
-                      <div className="p-6">
+                      <div className="p-5 sm:p-6">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                            {lang === "zh"
-                              ? activeFolio.zhGenreLabel
-                              : activeFolio.genreLabel}
-                          </span>
+                          <h2 className="font-cinzel text-2xl font-bold text-ink">
+                            {lang === "zh" ? activeFolio.zhTitle : activeFolio.title}
+                          </h2>
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                            className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                               activeFolio.theme === "cinnabar"
                                 ? "bg-cinnabar/12 text-cinnabar"
                                 : "bg-gold/15 text-gold"
                             }`}
                           >
-                            {t("Live Exhibit", "开放展厅")}
+                            {t("Live", "开放")}
                           </span>
                         </div>
 
-                        <h2 className="mt-3 font-cinzel text-2xl font-bold text-ink">
-                          {lang === "zh" ? activeFolio.zhTitle : activeFolio.title}
-                        </h2>
-                        <p className="mt-1 text-sm text-ink-muted">
-                          {lang === "zh"
-                            ? activeFolio.zhAuthor
-                            : activeFolio.author}
-                        </p>
-
-                        <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
-                          {lang === "zh"
-                            ? activeFolio.zhTagline
-                            : activeFolio.tagline}
-                        </p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {activeFolio.highlights.map((hl, hlIdx) => (
+                            <span
+                              key={hlIdx}
+                              className="rounded-lg border border-line/10 bg-stage/75 px-2.5 py-1 text-xs font-medium text-ink-secondary"
+                            >
+                              {lang === "zh" ? hl.zh : hl.en}
+                            </span>
+                          ))}
+                        </div>
 
                         {activeFolio.href && (
                           <Link
                             href={activeFolio.href}
-                            onClick={() => playChime()}
-                            className="mt-5 flex items-center justify-between border-t border-line/10 pt-4 text-sm font-semibold text-ink transition hover:text-gold"
+                            className="mt-4 flex items-center justify-between border-t border-line/10 pt-3.5 text-sm font-semibold text-ink transition hover:text-gold"
                           >
                             <span>{t("Open Exhibit", "点击进入展厅")}</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -349,10 +353,7 @@ export function GalleryShowcase() {
                       <button
                         key={folio.id}
                         type="button"
-                        onClick={() => {
-                          playTick();
-                          setActiveFolioIdx(idx);
-                        }}
+                        onClick={() => setActiveFolioIdx(idx)}
                         className={`relative rounded-lg px-3 py-2 text-xs font-semibold transition ${
                           active ? "text-ink" : "text-ink-muted hover:text-ink"
                         }`}
@@ -402,10 +403,7 @@ export function GalleryShowcase() {
                   <button
                     key={opt.value}
                     type="button"
-                    onClick={() => {
-                      playTick();
-                      setFilter(opt.value);
-                    }}
+                    onClick={() => setFilter(opt.value)}
                     className={`relative shrink-0 rounded-xl px-4 py-2 text-sm font-medium transition ${
                       active
                         ? "text-ink"
@@ -445,38 +443,26 @@ export function GalleryShowcase() {
                   <m.div whileHover={{ y: -4 }} transition={SPRING_SNAPPY}>
                     <Link
                       href={item.href ?? "/"}
-                      onClick={() => playChime()}
                       className="surface-plate group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl hover:border-line/25"
                     >
                       <BookplateHeader item={item} theme={theme} lang={lang} />
 
-                      <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                      <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
                         <div>
-                          <div className="flex items-center justify-between gap-3">
-                            <span className="text-xs font-medium text-ink-muted">
-                              {genre}
-                            </span>
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-line/12 bg-stage/70 px-3 py-0.5 text-xs font-medium text-ink-secondary">
-                              <span
-                                className="h-1.5 w-1.5 rounded-full"
-                                style={{ backgroundColor: accent }}
-                              />
-                              {t("Open", "开放中")}
+                          <div className="flex items-baseline justify-between gap-3">
+                            <h3 className="font-cinzel text-2xl font-semibold text-ink transition-colors group-hover:text-gold sm:text-[26px]">
+                              {title}
+                            </h3>
+                            <span className="shrink-0 text-xs font-medium text-ink-muted">
+                              {author}
                             </span>
                           </div>
 
-                          <h3 className="mt-3.5 font-cinzel text-2xl font-semibold text-ink transition-colors group-hover:text-gold sm:text-[26px]">
-                            {title}
-                          </h3>
-                          <p className="mt-1.5 text-sm text-ink-muted">
-                            {t("By", "作者：")} {author}
-                          </p>
-
-                          <p className="mt-4 text-[15.5px] leading-relaxed text-ink-secondary">
+                          <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
                             {summary}
                           </p>
 
-                          <div className="mt-5 flex flex-wrap gap-2">
+                          <div className="mt-4 flex flex-wrap gap-2">
                             {item.highlights.map((hl, hlIdx) => (
                               <span
                                 key={hlIdx}
@@ -488,7 +474,7 @@ export function GalleryShowcase() {
                           </div>
                         </div>
 
-                        <div className="mt-7 flex items-center justify-between border-t border-line/10 pt-5 text-[15px] font-semibold text-ink">
+                        <div className="mt-6 flex items-center justify-between border-t border-line/10 pt-4 text-[15px] font-semibold text-ink">
                           <span className="transition-colors group-hover:text-gold">
                             {t("Open Exhibit", "进入展厅")}
                           </span>
@@ -547,34 +533,25 @@ export function GalleryShowcase() {
 
         <AdSlot variant="editorial" className="mt-12" />
 
-        {/* Why MERIDIAN 3-Pillar Row */}
-        <div className="mt-16 border-t border-line/10 pt-14">
-          <Reveal>
-            <div className="mb-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
-                {t("Curatorial Principles", "策展理念")}
-              </p>
-              <h2 className="mt-1.5 font-cinzel text-2xl font-semibold text-ink">
-                {t("Built for Comfortable Reading", "清晰、克制、零负担阅读")}
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {/* Compact 3-Pillar Strip */}
+        <div className="mt-12 border-t border-line/10 pt-10">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
-                <Reveal key={idx} delay={idx * 0.08}>
-                  <div className="surface-plate h-full rounded-2xl p-6">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-line/12 bg-stage text-gold">
+                <Reveal key={idx} delay={idx * 0.06}>
+                  <div className="surface-plate flex items-center gap-4 rounded-2xl px-5 py-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line/12 bg-stage text-gold">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold text-ink">
-                      {lang === "zh" ? pillar.zhTitle : pillar.enTitle}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink-secondary">
-                      {lang === "zh" ? pillar.zhBody : pillar.enBody}
-                    </p>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-semibold text-ink">
+                        {lang === "zh" ? pillar.zhTitle : pillar.enTitle}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-ink-secondary">
+                        {lang === "zh" ? pillar.zhBody : pillar.enBody}
+                      </p>
+                    </div>
                   </div>
                 </Reveal>
               );

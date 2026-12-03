@@ -4,118 +4,202 @@ import React, { useCallback, useMemo, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { SEFIROT, PATHWAYS, Sefirah } from "@/data/lotm";
-import { AnalogyCard } from "@/components/AnalogyCard";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 import { SpoilerGate } from "@/components/SpoilerGate";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
-import { dispatchFocus, pulseSectionHighlight, useFocusTarget } from "@/lib/focusBus";
+import { dispatchFocus, dispatchHashJump, pulseSectionHighlight, useFocusTarget } from "@/lib/focusBus";
 import { LOTM_PATHWAYS_ZH, LOTM_SEFIROT_ZH } from "@/data/zh-lore";
 
 function SefirahTotem({
   id,
   color,
   active,
+  large = false,
 }: {
   id: string;
   color: string;
   active: boolean;
+  large?: boolean;
 }) {
+  const uid = `sef-${id}-${large ? "lg" : "sm"}`;
+  const sizeClass = large ? "h-20 w-20" : "h-14 w-14";
   const glowClass = active
-    ? "scale-110 opacity-100"
-    : "opacity-80 group-hover:opacity-100";
+    ? "scale-105 opacity-100"
+    : "opacity-85 group-hover:scale-105 group-hover:opacity-100";
+
+  const frame = (inner: React.ReactNode) => (
+    <svg viewBox="0 0 96 96" className={`${sizeClass} transition-all duration-300 ${glowClass}`}>
+      <defs>
+        <radialGradient id={`${uid}-bg`} cx="50%" cy="48%" r="50%">
+          <stop offset="0%" stopColor={color} stopOpacity="0.28" />
+          <stop offset="68%" stopColor="#171C28" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#0E121B" stopOpacity="1" />
+        </radialGradient>
+      </defs>
+      {/* Unified Celestial Medallion Frame */}
+      <circle cx="48" cy="48" r="44" fill={`url(#${uid}-bg)`} stroke={color} strokeOpacity="0.48" strokeWidth="1.2" />
+      <circle cx="48" cy="48" r="39" fill="none" stroke={color} strokeOpacity="0.32" strokeWidth="0.8" strokeDasharray="2 3" />
+      {/* Cardinal Astrolabe Ticks */}
+      <path d="M48 4 V10 M48 86 V92 M4 48 H10 M86 48 H92" stroke={color} strokeOpacity="0.55" strokeWidth="1.1" />
+      {inner}
+    </svg>
+  );
 
   switch (id) {
     case "sefirah-castle":
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <polygon points="18,46 62,46 40,74" fill="#1C2230" stroke={color} strokeWidth="1.8" />
-          <ellipse cx="40" cy="45" rx="28" ry="6" fill="none" stroke="rgb(var(--rgb-ink-muted))" strokeWidth="1.4" strokeDasharray="4 3" />
-          <rect x="27" y="25" width="26" height="20" fill="#2A3142" stroke={color} strokeWidth="1.5" />
-          <polygon points="25,25 32,14 39,25" fill={color} opacity="0.85" />
-          <polygon points="35,25 40,8 45,25" fill={color} />
-          <polygon points="41,25 48,14 55,25" fill={color} opacity="0.85" />
-        </svg>
+      return frame(
+        <g>
+          {/* Floating Pyramid Base & Grey Fog Ribbons */}
+          <polygon points="26,56 70,56 48,80" fill="#1E2434" stroke={color} strokeWidth="1.3" />
+          <path d="M22 57 Q36 52 48 57 T74 57" fill="none" stroke="#B7C0D6" strokeWidth="1.2" opacity="0.65" />
+          <path d="M18 63 Q34 68 48 63 T78 63" fill="none" stroke={color} strokeWidth="1" opacity="0.55" />
+          {/* Cathedral Keep & Arched Doors */}
+          <rect x="33" y="34" width="30" height="22" fill="#232B3E" stroke={color} strokeWidth="1.3" />
+          <path d="M44 56 V44 A4 4 0 0 1 52 44 V56 Z" fill={color} fillOpacity="0.35" stroke={color} strokeWidth="1" />
+          {/* Gothic Spires */}
+          <polygon points="30,34 37,20 44,34" fill={color} fillOpacity="0.72" />
+          <polygon points="41,34 48,13 55,34" fill={color} />
+          <polygon points="52,34 59,20 66,34" fill={color} fillOpacity="0.72" />
+          <circle cx="48" cy="24" r="2.2" fill="#FFF4D1" />
+        </g>
       );
+
     case "chaos-sea":
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <circle cx="40" cy="36" r="18" fill={color} fillOpacity="0.25" stroke={color} strokeWidth="1.8" />
-          <ellipse cx="40" cy="36" rx="30" ry="8" fill="none" stroke={color} strokeWidth="1.5" transform="rotate(-14 40 36)" />
-          <path d="M16 58 Q28 50 40 58 T64 58" fill="none" stroke="rgb(var(--rgb-ink-secondary))" strokeWidth="1.6" />
-          <path d="M22 65 Q34 59 46 65 T60 65" fill="none" stroke={color} strokeWidth="1.2" opacity="0.7" />
-        </svg>
+      return frame(
+        <g>
+          {/* Primordial Vortex Rings */}
+          <ellipse cx="48" cy="46" rx="31" ry="12" fill="none" stroke={color} strokeWidth="1.2" transform="rotate(-18 48 46)" opacity="0.8" />
+          <ellipse cx="48" cy="46" rx="25" ry="9" fill="none" stroke="#F6DDA0" strokeWidth="0.9" strokeDasharray="4 3" transform="rotate(18 48 46)" opacity="0.65" />
+          {/* Eclipsed Sun-Sea Core */}
+          <circle cx="48" cy="44" r="14" fill={color} fillOpacity="0.24" stroke={color} strokeWidth="1.5" />
+          <path d="M48 30 A14 14 0 0 0 48 58 A10 14 0 0 1 48 30 Z" fill="#FFF4D1" opacity="0.75" />
+          {/* Abyssal Wave Crests */}
+          <path d="M22 65 Q35 58 48 65 T74 65" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M28 72 Q39 67 48 72 T68 72" fill="none" stroke="#B7C0D6" strokeWidth="1.1" opacity="0.65" strokeLinecap="round" />
+        </g>
       );
+
     case "brood-hive":
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <circle cx="40" cy="32" r="18" fill="#5B1B24" stroke={color} strokeWidth="1.8" />
-          <path d="M27 25 Q40 36 53 26 M26 36 Q40 28 54 38" fill="none" stroke={color} strokeWidth="1.2" opacity="0.8" />
-          <path d="M28 48 C26 60, 20 65, 22 72 M36 50 C35 62, 34 68, 36 74 M44 50 C45 62, 46 68, 44 74 M52 48 C54 60, 60 65, 58 72" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
+      return frame(
+        <g>
+          {/* Crimson Moon Halo */}
+          <circle cx="48" cy="44" r="23" fill="#46131C" fillOpacity="0.65" stroke={color} strokeWidth="1.3" />
+          <path d="M36 27 A18 18 0 1 0 64 55 A14 14 0 1 1 36 27 Z" fill={color} fillOpacity="0.42" />
+          {/* Botanical / Life Filigree Veins */}
+          <path d="M48 22 C44 34, 34 38, 30 48 M48 22 C52 34, 62 38, 66 48 M48 22 V66" fill="none" stroke="#F6ACA6" strokeWidth="1.1" opacity="0.75" />
+          <path d="M34 56 Q48 46 62 56 M32 42 Q48 52 64 42" fill="none" stroke={color} strokeWidth="1.2" />
+          {/* Life Seed Core & Hanging Filaments */}
+          <circle cx="48" cy="44" r="5" fill="#F2948D" stroke="#FFF4D1" strokeWidth="1.1" />
+          <path d="M38 66 Q40 74 36 79 M48 67 V81 M58 66 Q56 74 60 79" fill="none" stroke={color} strokeWidth="1.3" strokeLinecap="round" opacity="0.8" />
+        </g>
       );
+
     case "eternal-darkness":
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <path
-            d="M40 12 C58 12, 66 36, 52 54 C38 68, 16 56, 20 36 C24 18, 52 18, 60 38 C64 52, 44 68, 28 58"
-            fill="none"
-            stroke={color}
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-          <circle cx="40" cy="40" r="6" fill={color} fillOpacity="0.45" />
-        </svg>
+      return frame(
+        <g>
+          {/* River Spiral & Pale Crescent */}
+          <circle cx="48" cy="48" r="24" fill="#13101D" stroke={color} strokeOpacity="0.55" strokeWidth="1.2" />
+          <path d="M48 22 C66 22, 74 44, 60 60 C46 74, 24 62, 28 42 C32 25, 58 26, 62 45 C64 56, 46 66, 36 54" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M44 34 A11 11 0 1 0 58 52 A8 8 0 1 1 44 34 Z" fill="#EAE5FA" opacity="0.88" />
+          <circle cx="62" cy="34" r="1.8" fill="#EAE5FA" />
+          <circle cx="34" cy="64" r="1.5" fill={color} />
+        </g>
       );
+
     case "city-of-calamity":
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <polygon points="14,50 66,50 54,66 26,66" fill="#3A2122" stroke={color} strokeWidth="1.6" />
-          <rect x="22" y="30" width="8" height="20" fill={color} fillOpacity="0.7" />
-          <rect x="33" y="20" width="11" height="30" fill={color} />
-          <rect x="47" y="27" width="9" height="23" fill={color} fillOpacity="0.8" />
-          <circle cx="28" cy="14" r="1.5" fill="#DFC180" />
-          <circle cx="49" cy="13" r="1.5" fill={color} />
-        </svg>
+      return frame(
+        <g>
+          {/* Crossed War Spear Arcs */}
+          <line x1="25" y1="68" x2="71" y2="24" stroke="#E8C476" strokeWidth="1.2" opacity="0.55" />
+          <line x1="71" y1="68" x2="25" y2="24" stroke="#E8C476" strokeWidth="1.2" opacity="0.55" />
+          {/* Burning War Citadel */}
+          <polygon points="22,60 74,60 64,74 32,74" fill="#3A1B1D" stroke={color} strokeWidth="1.4" />
+          <rect x="29" y="39" width="9" height="21" fill={color} fillOpacity="0.72" />
+          <rect x="42" y="27" width="12" height="33" fill={color} />
+          <rect x="58" y="36" width="9" height="24" fill={color} fillOpacity="0.78" />
+          <polygon points="42,27 48,17 54,27" fill="#F6DDA0" />
+          {/* Rising Embers */}
+          <circle cx="33" cy="24" r="1.6" fill="#F6DDA0" />
+          <circle cx="62" cy="22" r="1.6" fill={color} />
+          <circle cx="48" cy="12" r="1.4" fill="#FFF4D1" />
+        </g>
       );
+
     case "knowledge-moor":
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <polygon points="40,12 64,40 40,68 16,40" fill="#1E2B40" stroke={color} strokeWidth="1.8" />
-          <ellipse cx="40" cy="40" rx="14" ry="8" fill="none" stroke="#E4E9F5" strokeWidth="1.5" />
-          <circle cx="40" cy="40" r="4" fill={color} />
-        </svg>
+      return frame(
+        <g>
+          {/* Faceted Octagonal Astrolabe */}
+          <polygon points="48,16 70,26 80,48 70,70 48,80 26,70 16,48 26,26" fill="#182336" stroke={color} strokeWidth="1.4" />
+          <polygon points="48,24 68,48 48,72 28,48" fill="none" stroke="#9DB8E8" strokeWidth="1" opacity="0.6" />
+          {/* All-Seeing Eye */}
+          <path d="M26 48 Q48 30 70 48 Q48 66 26 48 Z" fill="#101827" stroke="#E4E9F5" strokeWidth="1.4" />
+          <circle cx="48" cy="48" r="8" fill={color} fillOpacity="0.35" stroke={color} strokeWidth="1.3" />
+          <circle cx="48" cy="48" r="3.2" fill="#FFF4D1" />
+        </g>
       );
+
     case "key-of-light":
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <circle cx="40" cy="40" r="20" fill="none" stroke={color} strokeWidth="1.8" />
-          <circle cx="40" cy="40" r="11" fill={color} fillOpacity="0.2" stroke={color} strokeWidth="1.4" />
-          <path d="M40 12 L40 68 M12 40 L68 40 M20 20 L60 60 M60 20 L20 60" stroke={color} strokeWidth="1.2" opacity="0.75" />
-        </svg>
+      return frame(
+        <g>
+          {/* Wheel of Fortune 8-Spoked Ring */}
+          <circle cx="48" cy="44" r="18" fill="none" stroke={color} strokeWidth="1.6" />
+          <circle cx="48" cy="44" r="11" fill={color} fillOpacity="0.16" stroke={color} strokeWidth="1.1" />
+          {[0, 45, 90, 135].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            return (
+              <line
+                key={deg}
+                x1={48 - Math.cos(rad) * 23}
+                y1={44 - Math.sin(rad) * 23}
+                x2={48 + Math.cos(rad) * 23}
+                y2={44 + Math.sin(rad) * 23}
+                stroke={color}
+                strokeWidth="1"
+                opacity="0.65"
+              />
+            );
+          })}
+          {/* Vertical Gilded Skeleton Key */}
+          <circle cx="48" cy="34" r="6" fill="#171C28" stroke="#FFF4D1" strokeWidth="1.6" />
+          <line x1="48" y1="40" x2="48" y2="75" stroke="#FFF4D1" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M48 65 H56 M48 71 H54" stroke="#FFF4D1" strokeWidth="1.8" strokeLinecap="round" />
+        </g>
       );
+
     case "tenebrous-world":
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <circle cx="40" cy="40" r="22" fill="#1C1924" stroke={color} strokeWidth="2" />
-          <circle cx="40" cy="40" r="14" fill="none" stroke={color} strokeWidth="1" strokeDasharray="3 4" />
-          <circle cx="40" cy="40" r="6" fill={color} fillOpacity="0.5" />
-        </svg>
+      return frame(
+        <g>
+          {/* Chained Eclipse Rings */}
+          <circle cx="48" cy="48" r="24" fill="#15121D" stroke={color} strokeWidth="1.5" />
+          <ellipse cx="48" cy="48" rx="32" ry="11" fill="none" stroke={color} strokeWidth="1.2" strokeDasharray="4 3" transform="rotate(-32 48 48)" />
+          <ellipse cx="48" cy="48" rx="32" ry="11" fill="none" stroke="#B79AEF" strokeWidth="1.1" strokeDasharray="4 3" transform="rotate(32 48 48)" opacity="0.7" />
+          {/* Abyssal Pupil Rift */}
+          <path d="M48 28 Q56 48 48 68 Q40 48 48 28 Z" fill="#0B0910" stroke="#DFC180" strokeWidth="1.1" />
+          <circle cx="48" cy="48" r="3.5" fill={color} />
+        </g>
       );
+
     default:
-      return (
-        <svg viewBox="0 0 80 80" className={`h-14 w-14 transition-all duration-300 ${glowClass}`}>
-          <line x1="40" y1="14" x2="40" y2="66" stroke={color} strokeWidth="2" />
-          <line x1="18" y1="28" x2="62" y2="28" stroke={color} strokeWidth="2" />
-          <polygon points="18,28 11,48 25,48" fill="none" stroke={color} strokeWidth="1.5" />
-          <polygon points="62,28 55,48 69,48" fill="none" stroke={color} strokeWidth="1.5" />
-        </svg>
+      // Nation of Disorder: Crown + Asymmetric Scales
+      return frame(
+        <g>
+          {/* Fractured Crown */}
+          <path d="M36 28 L40 19 L48 25 L56 19 L60 28 Z" fill="none" stroke="#E8C476" strokeWidth="1.4" strokeLinejoin="round" />
+          {/* Pillar & Tilted Beam */}
+          <line x1="48" y1="30" x2="48" y2="75" stroke={color} strokeWidth="1.8" />
+          <line x1="36" y1="75" x2="60" y2="75" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="24" y1="37" x2="72" y2="43" stroke="#E8C476" strokeWidth="1.6" />
+          {/* Left & Right Scales */}
+          <path d="M24 37 L18 55 H30 Z" fill="none" stroke={color} strokeWidth="1.1" />
+          <path d="M17 55 Q24 61 31 55 Z" fill="#E8C476" fillOpacity="0.45" stroke="#E8C476" strokeWidth="1" />
+          <path d="M72 43 L66 61 H78 Z" fill="none" stroke={color} strokeWidth="1.1" />
+          <path d="M65 61 Q72 67 79 61 Z" fill={color} fillOpacity="0.45" stroke={color} strokeWidth="1" />
+        </g>
       );
   }
 }
 
 export function SefirotGallery() {
-  const { playChime, playTick } = useSound();
   const { lang, t } = useLanguage();
   const [selectedSefirahId, setSelectedSefirahId] =
     useState<string>("sefirah-castle");
@@ -146,7 +230,7 @@ export function SefirotGallery() {
     governedPathways[0];
 
   const handleJumpToPathway = (pathwayId: string) => {
-    playChime();
+    dispatchHashJump("pathways");
     dispatchFocus({ section: "pathway", id: pathwayId, subId: "0" });
     const el = document.getElementById("pathways");
     if (el) {
@@ -155,42 +239,44 @@ export function SefirotGallery() {
     }
   };
 
+  const domainChips = (
+    lang === "zh"
+      ? LOTM_SEFIROT_ZH[activeSefirah.id]?.domain ?? activeSefirah.domain
+      : activeSefirah.domain
+  )
+    .split(/[·,、&]/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 4);
+
   return (
     <section
       id="sefirot"
       className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Header + Dynamic Analogy */}
-        <Reveal className="grid items-start gap-6 sm:gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        {/* Compact Header */}
+        <Reveal className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               {t("03 · Above the Sequences", "03 · 序列之上 · 旧日支柱")}
             </span>
             <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
               {t("The 9 Primordial Sefirot", "九大源质殿堂")}
             </h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-secondary sm:text-base">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
               {t(
-                "Even a Sequence 0 True God is not the apex. Above all 22 pathways hover nine remnants of the Oldest One. Click any Uniqueness medallion below to jump straight to its pillar.",
-                "即便登临序列 0 真神也并非终点。在 22 条途径之上，还悬浮着“最初造物主”遗留的九大源质。点击下方唯一性徽章，即可直达对应真神途径。"
+                "Nine primordial remnants above all 22 pathways. Tap any medallion to inspect its Great Old One tier and jump straight to its pillar.",
+                "凌驾于 22 条途径之上的九大源质遗留。点击任意徽章查看旧日位格，或跳转对应真神途径。"
               )}
             </p>
           </div>
-
-          <div className="lg:col-span-5">
-            <AnalogyCard
-              label={t("Above the Sequence", "源质位格类比")}
-              headline={
-                lang === "zh"
-                  ? LOTM_SEFIROT_ZH[activeSefirah.id]?.analogy ?? activeSefirah.analogy
-                  : activeSefirah.analogy
-              }
-              subtext={t(
-                `True God = Department Chair · Great Old One = Dean holding ${activeSefirah.name} + ${governedPathways.length} Uniqueness(es).`,
-                `序列 0 真神 = 系主任 · 旧日支配者 = 手握「${activeSefirah.zhName}」及 ${governedPathways.length} 份唯一性的学院院长。`
-              )}
-            />
+          <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-gold/30 bg-surface px-4 py-2 text-xs font-medium text-ink-secondary">
+            <span className="font-semibold text-gold">{t("Seq 0 True God", "序列 0 真神")}</span>
+            <span>+</span>
+            <span>{t("Sefirah + Uniqueness", "源质 + 唯一性")}</span>
+            <span>→</span>
+            <span className="font-semibold text-ink">{t("Great Old One", "旧日支配者")}</span>
           </div>
         </Reveal>
 
@@ -208,11 +294,10 @@ export function SefirotGallery() {
                   key={sef.id}
                   type="button"
                   onClick={() => {
-                    playChime();
                     setSelectedSefirahId(sef.id);
                     setSelectedPathwayId(sef.pathwayIds[0]);
                   }}
-                  className={`group relative flex min-h-[118px] w-[142px] shrink-0 snap-start flex-col items-center justify-between rounded-xl p-3.5 text-center transition-all duration-200 sm:min-h-[132px] sm:w-auto sm:p-4 ${
+                  className={`group relative flex min-h-[122px] w-[144px] shrink-0 snap-start flex-col items-center justify-between rounded-xl p-3.5 text-center transition-all duration-200 sm:min-h-[138px] sm:w-auto sm:p-4 ${
                     active
                       ? "surface-plate-gold"
                       : "surface-plate hover:border-line/25"
@@ -239,11 +324,12 @@ export function SefirotGallery() {
             <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
               {/* Left: Totem + Clickable Uniqueness Medallions */}
               <div className="flex flex-col items-center text-center lg:col-span-5">
-                <div className="animate-float-slow rounded-full border border-gold/30 bg-[#1B212E] p-5 shadow-md dark:bg-[#101218]">
+                <div className="animate-float-slow rounded-full border border-gold/30 bg-[#141925] p-3 shadow-md dark:bg-[#0E1016]">
                   <SefirahTotem
                     id={activeSefirah.id}
                     color={activeSefirah.color}
                     active
+                    large
                   />
                 </div>
 
@@ -255,10 +341,7 @@ export function SefirotGallery() {
                       <button
                         key={p.id}
                         type="button"
-                        onClick={() => {
-                          playTick();
-                          setSelectedPathwayId(p.id);
-                        }}
+                        onClick={() => setSelectedPathwayId(p.id)}
                         className="group flex flex-col items-center gap-1.5"
                       >
                         <div
@@ -273,21 +356,25 @@ export function SefirotGallery() {
                               : `Inspect ${p.name} Uniqueness`
                           }
                         >
-                          <svg viewBox="0 0 32 32" className="h-6 w-6">
+                          <svg viewBox="0 0 32 32" className="h-7 w-7">
                             <circle
                               cx="16"
                               cy="16"
-                              r="11"
+                              r="12"
                               fill="none"
                               stroke="rgb(var(--rgb-gold))"
-                              strokeWidth="1.5"
-                            />
-                            <polygon
-                              points="16,7 24,16 16,25 8,16"
-                              fill="none"
-                              stroke="rgb(var(--rgb-gold))"
+                              strokeOpacity="0.6"
                               strokeWidth="1.2"
                             />
+                            <path
+                              d="M16 5 L18.5 13.5 L27 16 L18.5 18.5 L16 27 L13.5 18.5 L5 16 L13.5 13.5 Z"
+                              fill="rgb(var(--rgb-gold))"
+                              fillOpacity="0.22"
+                              stroke="rgb(var(--rgb-gold))"
+                              strokeWidth="1.2"
+                              strokeLinejoin="round"
+                            />
+                            <circle cx="16" cy="16" r="2" fill="rgb(var(--rgb-gold))" />
                           </svg>
                         </div>
                         <span
@@ -325,7 +412,7 @@ export function SefirotGallery() {
                         ? `${selectedUniquenessPathway.sequences[9]?.zhName} (${selectedUniquenessPathway.zhName})`
                         : `${selectedUniquenessPathway.sequences[9]?.name} (${selectedUniquenessPathway.name})`}
                     </div>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-secondary">
+                    <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-ink-secondary">
                       {lang === "zh"
                         ? LOTM_PATHWAYS_ZH[selectedUniquenessPathway.id]?.powers[0] ??
                           selectedUniquenessPathway.sequences[9]?.power
@@ -345,18 +432,20 @@ export function SefirotGallery() {
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
                   >
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-md border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-gold">
                         {lang === "zh"
                           ? LOTM_SEFIROT_ZH[activeSefirah.id]?.pillarStatus ?? activeSefirah.pillarStatus
                           : activeSefirah.pillarStatus}
                       </span>
-                      <span className="text-xs font-medium text-ink-muted">
-                        {t("Domain:", "核心领域：")}{" "}
-                        {lang === "zh"
-                          ? LOTM_SEFIROT_ZH[activeSefirah.id]?.domain ?? activeSefirah.domain
-                          : activeSefirah.domain}
-                      </span>
+                      {domainChips.map((chip) => (
+                        <span
+                          key={chip}
+                          className="rounded-full border border-line/12 bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-secondary"
+                        >
+                          {chip}
+                        </span>
+                      ))}
                     </div>
 
                     <h3 className="mt-3 font-cinzel text-2xl font-bold text-ink sm:text-3xl">

@@ -9,10 +9,24 @@ export interface FocusPayload {
 }
 
 const EVENT_NAME = "meridian:focus";
+export const TAB_EVENT_NAME = "meridian:navigate-hash";
+
+let lastFocus: { payload: FocusPayload; ts: number } | null = null;
 
 export function dispatchFocus(payload: FocusPayload) {
+  lastFocus = { payload, ts: Date.now() };
   if (typeof window === "undefined") return;
   window.dispatchEvent(new CustomEvent<FocusPayload>(EVENT_NAME, { detail: payload }));
+}
+
+export function dispatchHashJump(hash: string) {
+  if (typeof window === "undefined") return;
+  const cleanHash = hash.replace(/^#/, "");
+  window.dispatchEvent(
+    new CustomEvent<{ hash: string }>(TAB_EVENT_NAME, {
+      detail: { hash: cleanHash },
+    })
+  );
 }
 
 export function pulseSectionHighlight(elementId: string) {
@@ -33,6 +47,7 @@ export function useFocusTarget(
   handler: (id: string, subId?: string) => void
 ) {
   useEffect(() => {
+    let handled = false;
     // Check URL search parameters on mount
     try {
       const params = new URLSearchParams(window.location.search);
@@ -40,11 +55,22 @@ export function useFocusTarget(
         const id = params.get("focusId");
         const subId = params.get("focusSub") ?? undefined;
         if (id) {
+          handled = true;
           handler(id, subId);
         }
       }
     } catch {
       // Ignore invalid URL search
+    }
+
+    // Apply recent focus event fired right before tab mount
+    if (
+      !handled &&
+      lastFocus &&
+      lastFocus.payload.section === section &&
+      Date.now() - lastFocus.ts < 2500
+    ) {
+      handler(lastFocus.payload.id, lastFocus.payload.subId);
     }
 
     const listener = (ev: Event) => {

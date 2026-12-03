@@ -3,15 +3,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Languages, Moon, Search, Sun, Volume2, VolumeX } from "lucide-react";
+import { Languages, Moon, Search, Sun } from "lucide-react";
 import { m } from "motion/react";
-import { useSound } from "@/context/SoundContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { BrandMark } from "@/components/BrandMark";
 import { ExhibitionSwitcher } from "@/components/ExhibitionSwitcher";
 import { ReadingProgressBar, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { SearchModal } from "@/components/SearchModal";
+import { dispatchHashJump } from "@/lib/focusBus";
 
 interface ChapterNavItem {
   id: string;
@@ -40,7 +40,6 @@ export function Navbar() {
   const pathname = usePathname();
   const { lang, toggleLang, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const { enabled: soundEnabled, toggleSound, playTick } = useSound();
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeId, setActiveId] = useState("overview");
 
@@ -142,7 +141,6 @@ export function Navbar() {
           <div className="relative flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href="/"
-              onClick={() => playTick()}
               aria-label="MERIDIAN Home"
               className={`group flex shrink-0 items-center gap-2 font-cinzel text-[15px] font-semibold tracking-[0.22em] text-ink transition ${
                 isRi ? "hover:text-cinnabar" : "hover:text-gold"
@@ -177,9 +175,10 @@ export function Navbar() {
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    onClick={() => {
-                      playTick();
+                    onClick={(e) => {
+                      e.preventDefault();
                       setActiveId(item.id);
+                      dispatchHashJump(item.id);
                     }}
                     className={`relative pb-1.5 text-[13px] font-medium tracking-wide transition ${
                       active
@@ -205,14 +204,11 @@ export function Navbar() {
             </nav>
           )}
 
-          {/* Right Controls: Theme Toggle, Sound (desktop), Search, Language */}
+          {/* Right Controls: Theme Toggle, Search, Language */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
-              onClick={() => {
-                playTick();
-                toggleTheme();
-              }}
+              onClick={toggleTheme}
               aria-label={
                 theme === "dark"
                   ? t("Switch to light paper theme", "切换为浅色典籍主题")
@@ -234,36 +230,7 @@ export function Navbar() {
 
             <button
               type="button"
-              onClick={toggleSound}
-              aria-label={
-                soundEnabled
-                  ? t("Mute tactile audio", "静音交互音效")
-                  : t("Enable tactile audio", "开启交互音效")
-              }
-              title={
-                soundEnabled
-                  ? t("Tactile Audio: On", "音效：开")
-                  : t("Tactile Audio: Muted", "音效：关")
-              }
-              className={`hidden h-9 w-9 items-center justify-center rounded-xl border border-line/12 bg-surface/80 transition active:scale-95 sm:flex ${
-                soundEnabled
-                  ? "text-ink hover:border-line/25"
-                  : "text-ink-muted hover:border-line/25 hover:text-ink"
-              }`}
-            >
-              {soundEnabled ? (
-                <Volume2 className="h-4 w-4" />
-              ) : (
-                <VolumeX className="h-4 w-4" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                playTick();
-                setSearchOpen(true);
-              }}
+              onClick={() => setSearchOpen(true)}
               aria-label={t("Search archive", "全站搜索")}
               className="flex h-9 w-9 items-center justify-center gap-1.5 rounded-xl border border-line/12 bg-surface/80 text-ink-secondary transition hover:border-line/25 hover:text-ink active:scale-95 sm:w-auto sm:px-3"
             >
@@ -275,10 +242,7 @@ export function Navbar() {
 
             <button
               type="button"
-              onClick={() => {
-                playTick();
-                toggleLang();
-              }}
+              onClick={toggleLang}
               aria-label={t("Switch to Chinese", "切换为英文")}
               title={t("Switch language: EN / ZH", "切换语言：中文 / EN")}
               className="flex h-9 items-center gap-1 rounded-xl border border-line/12 bg-surface/80 px-2.5 text-xs font-semibold text-ink-secondary transition hover:border-line/25 hover:text-ink active:scale-95"
@@ -309,9 +273,10 @@ export function Navbar() {
                     key={item.id}
                     href={`#${item.id}`}
                     data-chapter-id={item.id}
-                    onClick={() => {
-                      playTick();
+                    onClick={(e) => {
+                      e.preventDefault();
                       setActiveId(item.id);
+                      dispatchHashJump(item.id);
                     }}
                     className={`relative shrink-0 rounded-full px-3 py-1 text-[13px] font-medium transition ${
                       active
