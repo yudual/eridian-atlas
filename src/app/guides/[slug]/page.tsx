@@ -24,14 +24,14 @@ export async function generateMetadata({
   }
 
   return {
-    title: guide.enTitle,
+    title: guide.seoTitle,
     description: guide.enDescription,
     keywords: guide.keywords,
     alternates: {
       canonical: `/guides/${guide.slug}`,
     },
     ...buildSocialMeta({
-      title: `${guide.enTitle} | ${SITE_NAME}`,
+      title: `${guide.seoTitle} | ${SITE_NAME}`,
       description: guide.enDescription,
       url: `/guides/${guide.slug}`,
       type: "article",
@@ -60,7 +60,7 @@ export default async function GuideDetailPage({
       headline: guide.enTitle,
       description: guide.enDescription,
       url: pageUrl,
-      inLanguage: ["en", "zh-CN"],
+      inLanguage: "en",
       datePublished: guide.publishedAt,
       dateModified: guide.updatedAt,
       author: {

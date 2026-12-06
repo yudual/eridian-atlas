@@ -9,6 +9,7 @@ import { PageTransition } from "@/components/PageTransition";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const cinzel = localFont({
   src: "./fonts/cinzel-latin.woff2",
@@ -56,15 +57,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://yudual.net"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
-    template: "%s | MERIDIAN Atlas",
+    default: "Lord of the Mysteries & Reverend Insanity Visual Atlas",
+    template: "%s | MERIDIAN",
   },
   description:
-    "Interactive, spoiler-safe visual atlas of Chinese web fiction: explore Lord of the Mysteries' 22 Beyonder Pathways, 9 Sefirot, Tarot Club, and 5 Epochs, plus Reverend Insanity's 9 Gu Ranks, Ten Venerables, Five Regions, and Fang Yuan's 500-year chronicle.",
+    "Interactive, spoiler-safe visual lore atlas for Lord of the Mysteries (22 Pathways, 9 Sefirot, Tarot Club) and Reverend Insanity (Ranks 1–9, Ten Venerables, Five Regions).",
   keywords: [
     "Lord of the Mysteries pathways explained",
     "LOTM 22 pathways chart",
@@ -117,6 +116,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: SITE_NAME,
+        alternateName: "MERIDIAN Web Fiction Visual Atlas",
+        url: SITE_URL,
+        inLanguage: "en",
+      },
+      {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_URL,
+        email: `mailto:${CONTACT_EMAIL}`,
+        logo: `${SITE_URL}/icon.svg`,
+      },
+    ],
+  };
+
   return (
     <html
       lang="en"
@@ -129,6 +148,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `(function(){try{if(localStorage.getItem('meridian_theme')==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </head>
       <body

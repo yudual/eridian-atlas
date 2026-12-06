@@ -379,6 +379,14 @@ export function GalleryShowcase() {
                     <strong className="text-ink">{LORE_GUIDES.length}</strong>{" "}
                     {t("Deep Essays", "篇深度导读")}
                   </span>
+                  <span aria-hidden="true">·</span>
+                  <Link
+                    href="/quiz/lotm-pathway"
+                    className="inline-flex items-center gap-1 font-semibold text-gold hover:underline"
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    <span>{t("Take LOTM Pathway Quiz", "测测诡秘本命途径")}</span>
+                  </Link>
                 </div>
               </m.div>
             </div>
@@ -766,18 +774,32 @@ export function GalleryShowcase() {
                   {t("Featured Lore Guides", "精选世界观深挖文章")}
                 </h2>
               </div>
-              <Link
-                href="/guides"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:underline"
-              >
-                <span>{t("View All Guides", "查看全部导读")}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href="/quiz/lotm-pathway"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold transition hover:bg-gold/15"
+                >
+                  <Sparkles className="h-3 w-3" />
+                  <span>{t("LOTM Pathway Quiz", "诡秘途径测试")}</span>
+                </Link>
+                <Link
+                  href="/guides"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:underline"
+                >
+                  <span>
+                    {t(
+                      `View All ${LORE_GUIDES.length} Guides`,
+                      `查看全部 ${LORE_GUIDES.length} 篇导读`
+                    )}
+                  </span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </Reveal>
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {LORE_GUIDES.map((guide, idx) => {
+            {LORE_GUIDES.slice(0, 4).map((guide, idx) => {
               const isRi = guide.category === "ri";
               const tableCount = guide.sections.filter((s) => Boolean(s.table)).length;
 

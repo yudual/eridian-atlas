@@ -8,6 +8,7 @@ import {
   Clock,
   Search,
   ShieldCheck,
+  Sparkles,
   Table2,
   X,
 } from "lucide-react";
@@ -234,8 +235,33 @@ export function GuidesIndexContent() {
         </div>
       )}
 
+      {/* Interactive Tool Callout */}
+      <Link
+        href="/quiz/lotm-pathway"
+        className="surface-plate-gold mt-10 flex flex-col justify-between gap-4 rounded-2xl p-5 transition hover:border-gold sm:flex-row sm:items-center sm:p-6"
+      >
+        <div className="flex items-start gap-3">
+          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+              {t("Interactive Companion Tool", "互动性格占卜工具")}
+            </div>
+            <div className="mt-1 font-cinzel text-base font-bold text-ink sm:text-lg">
+              {t(
+                "Discover Your Beyonder Pathway Quiz — Which Sequence 9 Potion Fits You?",
+                "《诡秘之主》本命非凡途径测试——测测哪条序列 9 魔药最契合你"
+              )}
+            </div>
+          </div>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-gold sm:text-sm">
+          <span>{t("Take Quiz", "立即测试")}</span>
+          <ArrowRight className="h-4 w-4" />
+        </span>
+      </Link>
+
       {/* Bottom Links */}
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line/10 pt-6 text-sm">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line/10 pt-6 text-sm">
         <Link href="/" className="font-medium text-gold hover:underline">
           ← {t("Back to Exhibition Gallery", "返回主展厅")}
         </Link>

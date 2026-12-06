@@ -4,9 +4,9 @@ import { NOVEL_CATALOG } from "@/data/catalog";
 import { SITE_URL, buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "All Exhibitions Directory — Chinese Web Fiction Visual Atlases",
+  title: "Chinese Web Fiction Lore Atlases Directory",
   description:
-    "Browse MERIDIAN Atlas's complete directory of interactive web fiction exhibitions, filterable by genre, completion status, and power system.",
+    "Browse all live and upcoming interactive web fiction visual atlases on MERIDIAN, filterable by genre, completion status, and power system.",
   keywords: [
     "Chinese web fiction visual atlas",
     "Lord of the Mysteries interactive guide",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     canonical: "/exhibitions",
   },
   ...buildSocialMeta({
-    title: "All Exhibitions Directory | MERIDIAN Atlas",
+    title: "Chinese Web Fiction Lore Atlases Directory | MERIDIAN",
     description:
       "Search and filter all live and upcoming interactive worldbuilding exhibitions on MERIDIAN Atlas.",
     url: "/exhibitions",
@@ -29,9 +29,9 @@ export default function ExhibitionsPage() {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "All Exhibitions Directory — MERIDIAN Atlas",
+      name: "Chinese Web Fiction Lore Atlases Directory",
       url: `${SITE_URL}/exhibitions`,
-      inLanguage: ["en", "zh-CN"],
+      inLanguage: "en",
       description:
         "Complete searchable catalog of live and upcoming Chinese web fiction visual atlases on MERIDIAN.",
       hasPart: NOVEL_CATALOG.filter((n) => n.href).map((novel) => ({

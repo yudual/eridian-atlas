@@ -59,6 +59,14 @@ export function Footer() {
                   {t("Lore Guides & Essays", "深度导读文章")}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/quiz/lotm-pathway"
+                  className="inline-block py-0.5 text-ink-secondary transition hover:text-gold"
+                >
+                  {t("LOTM Pathway Quiz", "诡秘途径测试")}
+                </Link>
+              </li>
               {featured.map((novel) => (
                 <li key={novel.id}>
                   <Link

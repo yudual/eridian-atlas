@@ -21,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${SITE_URL}/quiz/lotm-pathway`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     ...NOVEL_CATALOG.filter((n) => n.status === "live" && n.href).map(
       (novel) => ({
         url: `${SITE_URL}${novel.href}`,

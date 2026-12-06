@@ -4,21 +4,22 @@ import { LORE_GUIDES } from "@/data/guides";
 import { SITE_URL, buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Lore Guides & Companion Essays — Lord of the Mysteries & Reverend Insanity",
+  title: "LOTM & Reverend Insanity Deep Lore Guides",
   description:
-    "Original, spoiler-safe reading guides and power-system breakdowns for Lord of the Mysteries (Acting Method, 22 Pathways, Volume 1 pacing) and Reverend Insanity (Ranks 1–9, Dao Marks, Tribulations).",
+    "Spoiler-safe reading guides, power-system tables, Tarot Club dossiers, and Ten Venerables breakdowns for Lord of the Mysteries and Reverend Insanity.",
   keywords: [
     "Lord of the Mysteries reading guide",
     "Acting Method explained",
     "Reverend Insanity power system explained",
     "Lord of the Mysteries vs Reverend Insanity",
-    "Chinese web fiction guides",
+    "LOTM Tarot Club members guide",
+    "Reverend Insanity Ten Venerables",
   ],
   alternates: {
     canonical: "/guides",
   },
   ...buildSocialMeta({
-    title: "Lore Guides & Companion Essays | MERIDIAN Atlas",
+    title: "LOTM & Reverend Insanity Deep Lore Guides | MERIDIAN",
     description:
       "Spoiler-safe reading companions and system breakdowns for Lord of the Mysteries and Reverend Insanity.",
     url: "/guides",
@@ -32,7 +33,7 @@ export default function GuidesPage() {
       "@type": "CollectionPage",
       name: "MERIDIAN Lore Guides & Companion Essays",
       url: `${SITE_URL}/guides`,
-      inLanguage: ["en", "zh-CN"],
+      inLanguage: "en",
       description:
         "Original bilingual guides explaining the magic systems, pacing, and worldbuilding of Lord of the Mysteries and Reverend Insanity.",
       hasPart: LORE_GUIDES.map((guide) => ({

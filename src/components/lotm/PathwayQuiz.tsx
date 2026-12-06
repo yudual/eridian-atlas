@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
 import { ArrowRight, Check, Copy, RotateCcw, Sparkles } from "lucide-react";
 import { PATHWAYS } from "@/data/lotm";
@@ -168,7 +169,12 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
 ];
 
-export function PathwayQuiz() {
+export function PathwayQuiz({
+  standalone = false,
+}: {
+  standalone?: boolean;
+} = {}) {
+  const router = useRouter();
   const { lang, t } = useLanguage();
   const [step, setStep] = useState<number>(0);
   const [scores, setScores] = useState<Record<QuizPathwayId, number>>({
@@ -239,6 +245,12 @@ export function PathwayQuiz() {
   };
 
   const handleInspectResultPillar = () => {
+    if (standalone) {
+      router.push(
+        `/novels/lord-of-the-mysteries?focusSection=pathway&focusId=${resultPathway.id}&focusSub=9`
+      );
+      return;
+    }
     dispatchHashJump("pathways");
     dispatchFocus({ section: "pathway", id: resultPathway.id, subId: "9" });
     const el = document.getElementById("pathways");
@@ -249,10 +261,13 @@ export function PathwayQuiz() {
   };
 
   const handleCopyShare = async () => {
+    const sharePath = standalone
+      ? "/quiz/lotm-pathway"
+      : "/novels/lord-of-the-mysteries#pathway-quiz";
     const shareUrl =
       typeof window !== "undefined"
-        ? `${window.location.origin}/novels/lord-of-the-mysteries#pathway-quiz`
-        : "https://yudual.net/novels/lord-of-the-mysteries#pathway-quiz";
+        ? `${window.location.origin}${sharePath}`
+        : `https://yudual.net${sharePath}`;
     const text =
       lang === "zh"
         ? `我在 MERIDIAN《诡秘之主》图鉴测出了本命非凡途径：【${resultZh?.name ?? resultPathway.zhName}途径】——序列 9「${resultSeq9.zhName}」（${resultZh?.archetype ?? resultPathway.archetype}）。${shareUrl}`
@@ -273,7 +288,9 @@ export function PathwayQuiz() {
   return (
     <section
       id="pathway-quiz"
-      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-20 sm:pt-16"
+      className={`relative border-b border-line/10 bg-canvas ${
+        standalone ? "pb-12 pt-6 sm:pb-16 sm:pt-8" : "pb-14 pt-12 sm:pb-20 sm:pt-16"
+      }`}
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <Reveal>
@@ -281,9 +298,18 @@ export function PathwayQuiz() {
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               {t("Interactive Divination · Spoiler-Free", "趣味占卜 · 全程无剧透")}
             </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-              {t("Discover Your Beyonder Pathway", "测测你的本命非凡途径")}
-            </h2>
+            {standalone ? (
+              <h1 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-ink sm:text-4xl lg:text-[2.65rem]">
+                {t(
+                  "Lord of the Mysteries Pathway Quiz",
+                  "《诡秘之主》本命非凡途径占卜测试"
+                )}
+              </h1>
+            ) : (
+              <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
+                {t("Discover Your Beyonder Pathway", "测测你的本命非凡途径")}
+              </h2>
+            )}
             <p className="mx-auto mt-2.5 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
               {t(
                 "Four quick scenarios across misty Backlund reveal your innate Sequence 9 potion affinity.",

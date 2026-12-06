@@ -8,16 +8,16 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About MERIDIAN Atlas — Editorial Mission & Curation Standards",
+  title: "About MERIDIAN Web Fiction Visual Atlas",
   description:
-    "Learn about MERIDIAN Atlas: our independent bilingual curation standards, spoiler-safe lore diagrams for Lord of the Mysteries and Reverend Insanity, zero-piracy policy, and contact details.",
+    "Editorial mission, primary-text verification standards, zero-piracy policy, and contact details for MERIDIAN Web Fiction Visual Atlas.",
   alternates: {
     canonical: "/about",
   },
   ...buildSocialMeta({
-    title: "About MERIDIAN Atlas — Editorial Mission & Curation Standards",
+    title: "About MERIDIAN Web Fiction Visual Atlas | MERIDIAN",
     description:
-      "Independent bilingual visual archive for Chinese web fiction. Explore our editorial standards, roadmap, and transparency disclosures.",
+      "Independent visual archive for Chinese web fiction. Explore our editorial standards, roadmap, and transparency disclosures.",
     url: "/about",
   }),
 };
@@ -29,7 +29,7 @@ export default function AboutPage() {
       "@type": "AboutPage",
       name: "About MERIDIAN Atlas",
       url: `${SITE_URL}/about`,
-      inLanguage: ["en", "zh-CN"],
+      inLanguage: "en",
       description:
         "Editorial mission, primary-text curation standards, zero-piracy policy, and contact information for MERIDIAN Atlas.",
       mainEntity: {

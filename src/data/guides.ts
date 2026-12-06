@@ -72,6 +72,7 @@ export interface LoreGuide {
   zhTopicLabel: string;
   enSpoilerBadge: string;
   zhSpoilerBadge: string;
+  seoTitle: string;
   enTitle: string;
   zhTitle: string;
   enSubtitle: string;
@@ -103,6 +104,7 @@ export const LORE_GUIDES: LoreGuide[] = [
     zhTopicLabel: "阅读伴侣 · 考据",
     enSpoilerBadge: "Spoiler-Safe + Optional Deep Dive",
     zhSpoilerBadge: "正文防剧透 + 可选深挖折叠",
+    seoTitle: "Lord of the Mysteries Beginner Guide & Pacing",
     enTitle:
       "How to Read Lord of the Mysteries Without Getting Lost: Volume 1 Pacing, Currency Ledger & Sequence Rules",
     zhTitle:
@@ -317,6 +319,7 @@ export const LORE_GUIDES: LoreGuide[] = [
     zhTopicLabel: "超凡体系深挖",
     enSpoilerBadge: "Mid-Lore + Collapsible High-Seq Analysis",
     zhSpoilerBadge: "体系解析 + 可折叠高序列深挖",
+    seoTitle: "LOTM Acting Method & Neighboring Pathways Chart",
     enTitle:
       "The Acting Method & Neighboring Pathways Explained: Digestion, Conservation & Switching Rules",
     zhTitle:
@@ -532,6 +535,7 @@ export const LORE_GUIDES: LoreGuide[] = [
     zhTopicLabel: "修仙经济与道痕全解",
     enSpoilerBadge: "Spoiler-Safe + Optional Rank 9 Deep Dive",
     zhSpoilerBadge: "体系详表 + 可选九转深挖",
+    seoTitle: "Reverend Insanity Ranks 1–9 & Dao Marks Guide",
     enTitle:
       "Reverend Insanity Power System Explained: Apertures, Ranks 1–9 Essence, Dao Marks & Tribulations",
     zhTitle:
@@ -752,6 +756,7 @@ export const LORE_GUIDES: LoreGuide[] = [
     zhTopicLabel: "双作八维对比",
     enSpoilerBadge: "Spoiler-Safe + Climax Comparison Toggle",
     zhSpoilerBadge: "防剧透对比 + 可选高潮结构深挖",
+    seoTitle: "Lord of the Mysteries vs Reverend Insanity Guide",
     enTitle:
       "Lord of the Mysteries vs. Reverend Insanity: Eight-Dimension Worldbuilding & Philosophy Comparison",
     zhTitle:
@@ -944,8 +949,411 @@ export const LORE_GUIDES: LoreGuide[] = [
       },
     ],
   },
+  {
+    slug: "lotm-tarot-club-members-guide",
+    novelId: "lotm",
+    category: "lotm",
+    topic: "reading-guide",
+    enCategoryLabel: "Lord of the Mysteries",
+    zhCategoryLabel: "诡秘之主",
+    enTopicLabel: "Cast & Faction Dossier",
+    zhTopicLabel: "塔罗会全席指南",
+    enSpoilerBadge: "Spoiler-Safe Overview + Identity Toggle",
+    zhSpoilerBadge: "席位防剧透 + 可选身份深挖",
+    seoTitle: "LOTM Tarot Club Members, Pathways & Seats",
+    enTitle:
+      "Lord of the Mysteries Tarot Club Guide: All 10 Seats, Pathways, Factions & Dramatic Irony",
+    zhTitle:
+      "《诡秘之主》塔罗会全 10 席成员指南：途径分布、阵营情报网与灰雾戏剧反差",
+    enSubtitle:
+      "A complete reference to every Major Arcana seat above the Grey Fog—from Audrey and Alger to Derrick, Fors, Emlyn, Cattleya, Leonard, and Xio—and why the club drives the entire novel.",
+    zhSubtitle:
+      "一文理清灰雾之上十位塔罗牌成员的序列途径、势力背景与入局顺序，拆解克莱恩「假扮古神」背后的信息差博弈与群像魅力。",
+    enDescription:
+      "Complete guide to the Tarot Club in Lord of the Mysteries: all 10 member seats, Beyonder pathways, public personas, factions, and narrative roles.",
+    zhDescription:
+      "《诡秘之主》塔罗会全成员指南：梳理愚者、正义、倒吊人、太阳、魔术师、世界、月亮、隐者、星星、审判十席途径与势力网络。",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingMinutes: 9,
+    keywords: [
+      "Lord of the Mysteries Tarot Club members",
+      "LOTM Tarot Club pathways",
+      "Klein Moretti The Fool Tarot Club",
+      "Audrey Hall Justice LOTM",
+      "Alger Wilson Hanged Man",
+    ],
+    ctaHref: "/novels/lord-of-the-mysteries#tarot-club",
+    enCtaLabel: "Explore Interactive Tarot Table",
+    zhCtaLabel: "进入交互式塔罗会圆桌",
+    enTakeaways: [
+      "The Tarot Club begins with just three seats—The Fool, Justice (Audrey Hall), and The Hanged Man (Alger Wilson)—and expands to ten distinct Major Arcana archetypes across Books 1–6.",
+      "Every new seat opens an entirely new geographic and geopolitical intelligence pipeline: Backlund nobility, the Five Seas, the Forsaken Land of the Gods, Abraham scholars, Sanguine elders, and MI9.",
+      "Dramatic irony is the emotional heart of the Monday gatherings: while members project cosmic omniscience onto Mr. Fool, Klein is secretly lampooning inside his own head to keep his dignity intact.",
+      "The World (Gehrman Sparrow) serves as Klein's crucial operational sockpuppet so Mr. Fool can trade, punish enemies, and execute missions without stepping down from the bronze throne.",
+    ],
+    zhTakeaways: [
+      "塔罗会最初只有愚者、正义（奥黛丽）与倒吊人（阿尔杰）三人，随剧情推进逐步扩展为十席，每一席都为灰雾引入了全新的地理与情报版图。",
+      "塔罗会本质上是一张跨大陆、跨教会的加密情报与材料交易网——涵盖鲁恩贵族、五海海盗、神弃之地、亚伯拉罕家族、血族与军情九处。",
+      "周一聚会最大的看点是「双层戏剧反讽」：台下成员疯狂脑补愚者先生万年前的宏大布局，而高居首座的克莱恩其实正在内心疯狂吐槽怎么圆场。",
+      "「世界（格尔曼·斯帕罗）」是克莱恩亲手捏出的关键小号，让神明人设不必亲自下场就能完成交易、立威与外勤狩猎。",
+    ],
+    sections: [
+      {
+        id: "ten-tarot-seats-table",
+        enHeading: "1. Complete Roster: All 10 Tarot Club Seats & Pathways",
+        zhHeading: "一、灰雾之上十席全览：代号、真实姓名、途径与代表阵营",
+        enParagraphs: [
+          "Every Monday at three o'clock in the afternoon, crimson light pulls a growing circle of Beyonders into the grand palace above the Grey Fog. Because the Tarot Club's members span opposing churches, isolated continents, and wildly different social classes, keeping track of who sits on which side of the long bronze table—and which Sequence Pathway each codename represents—is one of the easiest ways to stay oriented across the middle volumes.",
+          "The ledger below lists all ten canonical Tarot Club seats in order of prominence and seating around the bronze table, keeping major mid-story revelations cleanly framed:",
+        ],
+        zhParagraphs: [
+          "每周一下午三点，深红光芒都会将来自世界各地、彼此互不知晓真实身份的非凡者拉入灰雾之上的宏伟宫殿。随着规模从最初三人扩张到十席，各成员背后牵连的正神教会、贵族圈层、海盗势力与远古遗民越来越庞杂。",
+          "下表按核心席位梳理了塔罗会十位成员的代号、真名、非凡途径与核心势力来源，方便阅读中随时对照：",
+        ],
+        table: {
+          enCaption: "Table 1 · The 10 Major Arcana Seats of the Tarot Club",
+          zhCaption: "表 1 · 塔罗会十席成员、途径与背景总表",
+          enHeaders: ["Tarot Seat", "True Identity", "Pathway", "Strategic Reach & Faction"],
+          zhHeaders: ["塔罗代号", "真实身份", "非凡途径", "情报版图与所属势力"],
+          enRows: [
+            ["0 · The Fool", "Klein Moretti (Zhou Mingrui)", "Fool Pathway", "Presiding founder above the Grey Fog; Nighthawk, Backlund detective & adventurer ties."],
+            ["VIII · Justice", "Audrey Hall", "Visionary (Spectator)", "Backlund high nobility, royal court whispers, and Psychology Alchemists access."],
+            ["XII · The Hanged Man", "Alger Wilson", "Tyrant (Sailor)", "Church of Storms naval insider, sea-route intelligence, and veteran mysticism lore."],
+            ["XIX · The Sun", "Derrick Berg", "Sun (Bard)", "City of Silver inside the Forsaken Land of the Gods—ancient Second/Third Epoch history."],
+            ["I · The Magician", "Fors Wall", "Door (Apprentice)", "Best-selling Backlund novelist connected to the cursed Abraham family's spatial secrets."],
+            ["XXI · The World", "Gehrman Sparrow (Klein's Alt)", "Fool (Marionette)", "Mr. Fool's cold, ruthless Blessed executing trades, bounties, and sea hunts."],
+            ["XVIII · The Moon", "Emlyn White", "Moon (Apothecary)", "Proud Sanguine aristocrat bridging Harvest Church potions and ancient bloodline lore."],
+            ["IX · The Hermit", "Cattleya", "Hermit (Mystery Pryer)", "Pirate Admiral of the Future & Element Dawn, linked to Queen Mystic Bernadette."],
+            ["XVII · The Star", "Leonard Mitchell", "Darkness (Sleepless)", "Red Gloves elite Nighthawk hosting the ancient Angel-level parasite Pallez Zoroast."],
+            ["XX · Judgement", "Xio Derecha", "Justiciar (Arbiter)", "East Borough bounty hunter embedded inside MI9 royal intelligence networks."],
+          ],
+          zhRows: [
+            ["0 · 愚者", "克莱恩·莫雷蒂（周明瑞）", "愚者（占卜家）途径", "灰雾之上发起者；串联廷根值夜者、贝克兰德侦探与五海冒险家。"],
+            ["VIII · 正义", "奥黛丽·霍尔", "空想家（观众）途径", "贝克兰德顶级贵族圈层、皇室动向以及心理炼金会情报入口。"],
+            ["XII · 倒吊人", "阿尔杰·威尔逊", "暴君（水手）途径", "风暴教会舰队核心情报员，精通五海航线、黑市规则与稳健博弈。"],
+            ["XIX · 太阳", "戴里克·伯格", "太阳（歌颂者）途径", "深陷神弃之地的白银城战士，带来第二、三纪元最珍贵的古代秘史。"],
+            ["I · 魔术师", "佛尔思·沃尔", "门（学徒）途径", "贝克兰德畅销小说家，背后牵连遭受满月诅咒的亚伯拉罕家族。"],
+            ["XXI · 世界", "格尔曼·斯帕罗（克莱恩小号）", "愚者途径（秘偶）", "愚者先生的冷酷眷者，负责台前交易、接单刺杀与替本体立威。"],
+            ["XVIII · 月亮", "埃姆林·怀特", "月亮（药师）途径", "自傲却好忽悠的血族少爷，打通大地母神教会与血族古老传承。"],
+            ["IX · 隐者", "嘉德丽雅", "隐者（窥秘人）途径", "五海「未来号」海盗将军与黎明学派，背后直连神秘女王贝尔纳黛。"],
+            ["XVII · 星星", "伦纳德·米切尔", "黑暗（不眠者）途径", "红手套精英，体内寄宿着古代老爷爷帕列斯·索罗亚斯德。"],
+            ["XX · 审判", "休·迪尔查", "审判者（仲裁人）途径", "东区资深赏金猎人，切入鲁恩军情九处（MI9）的底层与高层信息网。"],
+          ],
+        },
+        deepLinks: [
+          {
+            href: "/novels/lord-of-the-mysteries?focusSection=tarot&focusId=tarot-club",
+            enLabel: "Inspect Interactive Tarot Club Seating",
+            zhLabel: "前往展厅翻看塔罗会成员卡牌",
+          },
+        ],
+      },
+      {
+        id: "information-exchange-engine",
+        enHeading: "2. Why the Tarot Club Is a Geopolitical Intelligence Engine",
+        zhHeading: "二、从三人小群到超级情报网：为什么每次周一聚会都像开盲盒？",
+        enParagraphs: [
+          "On the surface, the Tarot Club looks like a cozy fantasy guild. Structurally, it is one of the smartest narrative devices in modern serialized fiction. Normally, a protagonist stuck in a Victorian metropolis cannot possibly investigate pirate wars across the Sonia Sea, royal intelligence conspiracies in East Borough, and buried First Epoch ruins in the Forsaken Land of the Gods at the same time.",
+          "By gathering representatives from radically isolated corners of the globe—while masking everyone in grey fog—Cuttlefish lets every single chapter cross-pollinate. A question Derrick asks about ancient Sun rituals in the City of Silver gets answered by Alger's Church of Storms lore, funded by Audrey's noble allowance, and resolved through a bounty hunted by Klein's Gehrman Sparrow persona.",
+        ],
+        zhParagraphs: [
+          "表面上看，塔罗会像是一个轻松温馨的书友群；但在小说结构学上，它是爱潜水的乌贼设计得最聪明的叙事引擎。按常规写法，一个被困在贝克兰德的序列 7 小人物，绝不可能同时摸到苏尼亚海的海盗战局、军情九处机密以及神弃之地白银城的远古祭坛。",
+          "而借由灰雾隔绝身份的圆桌聚会，作者把互不连通的地域线强行打通成了一张高维交易网：白银城「小太阳」一句随口提问，可能由海上经验老到的「倒吊人」解惑、由贵族「正义」小姐买单、再由「世界」格尔曼在五海顺手完成收割——每条看似独立的故事线都在周一的钟声里彼此咬合。",
+        ],
+        table: {
+          enCaption: "Table 2 · How Each Member Feeds the Club's Knowledge Network",
+          zhCaption: "表 2 · 塔罗会内部信息互补与资源流转分工",
+          enHeaders: ["Member Group", "What They Supply", "What They Seek"],
+          zhHeaders: ["席位群组", "他们为塔罗会提供什么", "他们在聚会中换取什么"],
+          enRows: [
+            ["Audrey & Xio (Backlund)", "High-society politics, MI9 rumors, gold funding.", "Pathway formulas, psychological grounding, family protection."],
+            ["Alger & Cattleya (Five Seas)", "Maritime routes, Pirate Admirals, Roselle clues.", "High-sequence formulas, Sealed Artifacts, Emperor Roselle diary pages."],
+            ["Derrick (City of Silver)", "Unfiltered Second/Third Epoch truths & Sun lore.", "Survival supplies, pathway security, hope to escape the darkness."],
+            ["Fors, Emlyn & Leonard", "Abraham spatial seals, Sanguine heritage, Angel-level warnings.", "Curse relief, pride-saving guidance, revenge and truth."],
+          ],
+          zhRows: [
+            ["正义 & 审判（贝克兰德）", "贵族政局动向、军情九处内幕与充足金镑买单能力。", "序列魔药配方、高阶材料、家族政治庇护与旧案真相。"],
+            ["倒吊人 & 隐者（五海）", "五海海域情报、四大海盗王者势力与隐秘学术典籍。", "罗塞尔日记译文、半神材料以及关键晋升仪式指导。"],
+            ["太阳（神弃之地）", "未遭教会篡改的第二、三纪元原始古史与神明秘辛。", "白银城求生资源、安全魔药途径以及重见天日的希望。"],
+            ["魔术师 & 月亮 & 星星", "亚伯拉罕空间封印秘闻、血族秘宝与老爷爷高位预警。", "摆脱满月呓语诅咒、血族试炼指导与共同复仇线索。"],
+          ],
+        },
+      },
+      {
+        id: "dramatic-irony-and-humor",
+        enHeading: "3. Dramatic Irony Above the Fog: The Secret Glue of the Fandom",
+        zhHeading: "三、高坐云端疯狂吐槽：戏剧反讽如何撑起整本书的幽默感？",
+        enParagraphs: [
+          "Lord of the Mysteries carries heavy cosmic dread—insanity, body horror, and tragic sacrifice—yet readers remember it with warmth largely because of the Tarot Club's comic tension. Whenever Klein improvises a vague nod or casually leans back against his chair, Alger Wilson instantly writes a 10,000-year divine conspiracy inside his own head to explain Mr. Fool's profound silence.",
+          "Meanwhile, Audrey's radiant curiosity ('Good afternoon, Mr. Fool~'), Derrick's earnest devotion, Emlyn's fierce insistence on being called Sanguine rather than a vampire, and Fors's desperate attempts to postpone Monday homework give the cast unforgettable human warmth.",
+        ],
+        zhParagraphs: [
+          "《诡秘之主》全书充斥着克苏鲁式压抑、畸变与悲剧牺牲，但老书友回忆起来却总觉得充满人情味，很大一部分功劳要归功于塔罗会独有的喜剧张力。每当克莱恩端着架子轻轻点头或靠向椅背，底下的「头号迪化大师」阿尔杰都能瞬间脑补出一段横跨数个纪元的惊天棋局。",
+          "再加上「正义」奥黛丽元气满满的“下午好，愚者先生~”、小太阳戴里克的赤诚、血族埃姆林死守「是血族不是吸血鬼」的傲娇尊严，以及「魔术师」佛尔思恨不得把交作业拖延到下周一的社畜气息——这群鲜活的成员共同构成了克莱恩在成神路上最温暖的注脚。",
+        ],
+        quote: {
+          enText: "“Good afternoon, Mr. Fool~”",
+          zhText: "“下午好，愚者先生~”",
+          enSource: "Audrey Hall (Miss Justice) · Recurring Opening of the Monday Gathering",
+          zhSource: "《诡秘之主》·「正义」奥黛丽·霍尔 周一聚会经典开场白",
+          enAnalysis:
+            "Audrey's cheerful greeting became an iconic anchor for both Klein and readers alike. No matter how bloody Backlund's streets or how terrifying the cosmos grows outside, her bright curtsy reminds Klein that ordinary kindness still exists inside the fog.",
+          zhAnalysis:
+            "这句看似简单的问候，是整部《诡秘之主》最温柔的记忆坐标。无论灰雾之外的贝克兰德与五海刚经历过何等惨烈的血战或疯狂低语，只要周一三点这声轻快行礼响起，读者和克莱恩都能短暂回到安全的港湾。",
+        },
+        spoilerDeepDive: {
+          enTrigger: "Member Dynamics Deep Dive: Gehrman Sparrow (The World) & Leonard's Realization",
+          zhTrigger: "成员身份深挖：格尔曼小号如何运营，以及伦纳德何时认出克莱恩？（含中后期剧透）",
+          enWarning:
+            "Spoiler Notice: Discusses Klein's dual persona as The World and Leonard Mitchell's mid-book realization.",
+          zhWarning:
+            "剧透提示：涉及「世界」小号身份揭晓与「星星」伦纳德认出昔日战友的中期情节。",
+          enParagraphs: [
+            "Creating The World (and linking him to the cold bounty hunter Gehrman Sparrow) solved a fatal bottleneck for Klein: a mysterious ancient god cannot plausibly haggle over £500 potion ingredients or personally assassinate pirates without shattering his aura. By puppeteering The World across the table, Klein effectively role-played both the majestic patron and his own terrifying errand-runner.",
+            "Meanwhile, Leonard Mitchell (The Star) joins the club believing he is uncovering ancient secrets alongside his old Tingen comrade's ghost—only to suffer one of the funniest slow-burn realizations in the series when he finally connects The Fool, Gehrman Sparrow, and his supposedly dead friend Klein Moretti.",
+          ],
+          zhParagraphs: [
+            "捏出「世界」这个席位（并套上冷酷疯子冒险家格尔曼·斯帕罗的外壳），彻底解放了克莱恩的行动空间：高居神座的「愚者」不能亲自下场讨价还价或追杀海盗，但「愚者的眷者」却可以冷着脸替本体收账、做委托、顺便在塔罗会上自己给自己捧哏。",
+            "而昔日值夜者搭档伦纳德以「星星」身份入局后，更是贡献了中期最经典的戏剧名场面之一：一直以为自己才是天命主角、背后有老爷爷撑腰的伦纳德，最终一步步拼出格尔曼、愚者与故友克莱恩之间的惊人真相。",
+          ],
+        },
+        deepLinks: [
+          {
+            href: "/quiz/lotm-pathway",
+            enLabel: "Quiz: Which Tarot Club Pathway Matches You?",
+            zhLabel: "去测测你契合哪位成员的途径",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        enQ: "Who were the original founding members of the Tarot Club?",
+        zhQ: "塔罗会最开始成立时一共有哪几个人？",
+        enA: "Only three seats existed at the very first gathering in Volume 1: Klein Moretti (The Fool), Audrey Hall (Justice), and Alger Wilson (The Hanged Man).",
+        zhA: "第一卷首次聚会只有三席：发起者克莱恩（愚者）、奥黛丽·霍尔（正义）与阿尔杰·威尔逊（倒吊人）。",
+      },
+      {
+        enQ: "Why did Klein create The World instead of speaking directly for himself?",
+        zhQ: "克莱恩为什么要在塔罗会里给自己多开一个「世界」小号？",
+        enA: "Playing both The Fool and The World let Klein trade materials, accept risky bounties, and intimidate enemies in the real world as Gehrman Sparrow while preserving Mr. Fool's aloof, godlike mystique.",
+        zhA: "因为「愚者」的人设是高居神座的古老存在，不便亲自下场买材料、接悬赏或刷赏金；多开「世界」作为眷者小号，既能方便交易，还能左右互搏替本体立威。",
+      },
+      {
+        enQ: "Where can I inspect all Tarot Club cards without late-game spoilers?",
+        zhQ: "想对照每一位成员的外号和途径，在哪里看最不容易被剧透？",
+        enA: "Open Tab 04 (Tarot & Culture) inside our Lord of the Mysteries exhibition—each card clearly separates public persona from hidden identity behind a manual flip card.",
+        zhA: "进入本站《诡秘之主》展厅的「04 · 塔罗会与文化」标签，每张成员卡牌都把「公开人设」与「真实身份」做了翻牌隔离，点开前不会直接剧透。",
+      },
+    ],
+  },
+  {
+    slug: "reverend-insanity-ten-venerables-guide",
+    novelId: "ri",
+    category: "ri",
+    topic: "power-system",
+    enCategoryLabel: "Reverend Insanity",
+    zhCategoryLabel: "蛊真人",
+    enTopicLabel: "Venerable Chronology",
+    zhTopicLabel: "十大尊者编年史",
+    enSpoilerBadge: "Chronology Overview + Book 5/6 Deep Dive",
+    zhSpoilerBadge: "三百万年编年 + 可选尊者棋局深挖",
+    seoTitle: "Reverend Insanity Ten Venerables Chronology",
+    enTitle:
+      "Reverend Insanity Ten Venerables Guide: 3 Million Years of Rank 9 Immortals, Demons & Fate Gu",
+    zhTitle:
+      "《蛊真人》十大尊者编年全览：三百万年正魔十尊流派、宿命之战与九转棋局",
+    enSubtitle:
+      "From Primordial Origin founding Heavenly Court to Red Lotus shattering Fate Gu and Paradise Earth's mercy—how ten Rank 9 legends shaped the Five Regions across five historical eras.",
+    zhSubtitle:
+      "从Remote Antiquity 元始仙尊创立天庭，到红莲击伤宿命蛊、乐土止息杀戮——完整梳理五时代十位九转尊者的流派、功绩与跨时代布局。",
+    enDescription:
+      "Complete guide to all ten Rank 9 Venerables in Reverend Insanity: chronological table from Primordial Origin to Paradise Earth, paths, alignments, and Fate Gu.",
+    zhDescription:
+      "《蛊真人》十大九转尊者全览：元始、星宿、无极、狂蛮、红莲、元莲、盗天、巨阳、幽魂、乐土时代顺序、主修流派与宿命之战解析。",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingMinutes: 9,
+    keywords: [
+      "Reverend Insanity Ten Venerables",
+      "Primordial Origin Star Constellation",
+      "Red Lotus Demon Venerable Fate Gu",
+      "Great Love Immortal Venerable",
+      "Rank 9 Venerables order",
+    ],
+    ctaHref: "/novels/reverend-insanity#nine-ranks",
+    enCtaLabel: "Inspect the Ten Venerables Interactive Archive",
+    zhCtaLabel: "进入十大尊者交互档案区",
+    enTakeaways: [
+      "Across three million years of Gu World history, only ten individuals achieved Rank 9 Venerable status before the current era: three Righteous Immortal Venerables aligned with Heavenly Court and seven Demon or neutral-turned-Venerables.",
+      "Every Rank 9 Venerable is a Supreme Grandmaster (Dao Lord) able to refine all natural Dao Marks of their primary path across the Five Regions.",
+      "The grand overarching conflict of Reverend Insanity is not good versus evil—it is Fate Gu (enforced by Heavenly Court since Primordial Origin and Star Constellation) versus free will (championed by Red Lotus, Limitless, Thieving Heaven, and eventually Fang Yuan).",
+      "Even dead Venerables remain active chess players across millions of years through true inheritances, secret arrangements, and Crazed Demon Cave.",
+    ],
+    zhTakeaways: [
+      "在蛊界三百万年信史中，当代以前只诞生过十位九转尊者——包含三位正道天庭仙尊，以及七位出身魔道或各自立场的尊者。",
+      "九转尊者不仅是武力天花板，更是本流派的「道主」（无上大宗师），能够直接炼化并调动五域天地间的本流派自然道痕。",
+      "《蛊真人》最宏大的主线并非正邪二元对立，而是「天庭维护宿命蛊秩序」与「红莲、盗天、无极等历代尊者追寻超脱自由」跨时代弈棋的冲突。",
+      "尊者即便坐化陨落，依然凭借真传、后手、寿蛊布局与疯魔窟博弈，在数百万年后继续左右五域格局。",
+    ],
+    sections: [
+      {
+        id: "chronological-ten-venerables",
+        enHeading: "1. Complete Chronology: All 10 Rank 9 Venerables Across Five Eras",
+        zhHeading: "一、跨越三百万年的十位九转尊者时间线全表",
+        enParagraphs: [
+          "To understand why the Five Regions look the way they do when Fang Yuan rewinds 500 years, you have to step back across three million years of deep time. Unlike ordinary cultivation legends where ancient ancestors fade into forgotten dust, every single Rank 9 Venerable in Reverend Insanity left behind living institutions, continental formations, or lethal contingency traps still operating in the present day.",
+          "Below is the complete canonical sequence of all ten historical Rank 9 Venerables from Remote Antiquity through the Recent Era:",
+        ],
+        zhParagraphs: [
+          "要想真正看懂《蛊真人》中后期的五域大势，必须把视野拉长到三百万年尺度。在这部小说里，上古尊者从不是一笔带过的背景板——他们当年留下的洞天、仙蛊屋、大道阵法与跨时代后手，直到现代依然在直接左右着每一场顶尖对决。",
+          "下表按时间先后顺序，完整列出从太古到近古的十位九转尊者：",
+        ],
+        table: {
+          enCaption: "Table 1 · Chronological Ledger of the Ten Historical Rank 9 Venerables",
+          zhCaption: "表 1 · 蛊界三百万年十大九转尊者编年总表",
+          enHeaders: ["Order & Venerable", "Historical Era", "Primary Path(s)", "Defining Legacy"],
+          zhHeaders: ["序列与尊号", "所处时代", "主修流派", "核心功绩与遗产"],
+          enRows: [
+            ["1 · Primordial Origin", "Remote Antiquity", "Qi & Enslavement", "Overthrew variant humans, lifted humanity, and founded Heavenly Court."],
+            ["2 · Star Constellation", "Remote Antiquity", "Wisdom & Star", "Fused with Heaven's Will to guard human supremacy for three million years."],
+            ["3 · Limitless", "Olden Antiquity", "Rule Path", "Broke Dao Mark norms and constructed Crazed Demon Cave to probe Eternal Life."],
+            ["4 · Reckless Savage", "Olden Antiquity", "Transformation & Strength", "Championed raw power ('Men must be cool!') and left Beastman / Totem inheritances."],
+            ["5 · Red Lotus", "Medieval Antiquity", "Time Path", "Created Spring Autumn Cicada and shattered Fate Gu's perfection across countless loops."],
+            ["6 · Genesis Lotus", "Medieval Antiquity", "Wood & Painting", "Built Divine Emperor City and Heavenly Court's massive Immortal Essence reserves."],
+            ["7 · Thieving Heaven", "Late Antiquity", "Theft & Space", "Otherworldly Demon seeking a mecha-world return; forged Concealed Ghostly & Thief inheritances."],
+            ["8 · Giant Sun", "Late Antiquity", "Luck & Blood", "Founded Longevity Heaven in Northern Plains and erected Eighty-Eight True Yang Building."],
+            ["9 · Spectral Soul", "Recent Era", "Soul & Killing", "Engineered Sovereign Immortal Fetus Gu inside Shadow Sect to defy Heaven."],
+            ["10 · Paradise Earth", "Recent Era", "Earth Path", "Former half-variant giant who calmed slaughter, reformed Southern Border, and sought peace."],
+          ],
+          zhRows: [
+            ["1 · 元始仙尊", "太古时代", "气道 · 奴道", "率人族推翻异人统治，开创中洲天庭，奠定人族霸主基业。"],
+            ["2 · 星宿仙尊", "太古时代", "智道 · 星道", "以身合道干扰天意，以一人算计替天庭保驾护航三百万年。"],
+            ["3 · 无极魔尊", "上古时代", "律道", "道痕底蕴深不可测，开辟疯魔窟推演超越九转的「永生」奥秘。"],
+            ["4 · 狂蛮魔尊", "上古时代", "变化道 · 力道", "名言「男人就是要帅！」，将力量与图腾美学推至顶峰。"],
+            ["5 · 红莲魔尊", "中古时代", "宙道", "开创春秋蝉，经历无数次逆流尝试后亲手重创九转宿命蛊。"],
+            ["6 · 元莲仙尊", "中古时代", "木道 · 画道", "天庭第三代仙尊，留下无穷仙元底蕴与神帝城等镇世之宝。"],
+            ["7 · 盗天魔尊", "近古时代", "偷道 · 宇道", "出身科技机甲世界的天外之魔，一生只为偷一条回家的路。"],
+            ["8 · 巨阳仙尊", "近古时代", "运道 · 血道", "创立北原长生天，建造八十八角真阳楼，将运道推向五域巅峰。"],
+            ["9 · 幽魂魔尊", "近现代", "魂道 · 杀道", "创立影宗逆天十万年，在死后依然硬生生炼出九转至尊仙胎蛊。"],
+            ["10 · 乐土仙尊", "近现代", "土道", "身负异人血脉却慈悲止杀，晚年致力于修补五域创伤与平息战火。"],
+          ],
+        },
+        deepLinks: [
+          {
+            href: "/novels/reverend-insanity?focusSection=ri-venerable&focusId=primordial-origin",
+            enLabel: "Inspect All 10 Venerable Seals",
+            zhLabel: "在展厅查看十大尊者印章档案",
+          },
+        ],
+      },
+      {
+        id: "fate-gu-ideological-war",
+        enHeading: "2. Fate Gu: The Three-Million-Year Tug-of-War",
+        zhHeading: "二、宿命蛊之争：天庭秩序 vs. 天外之魔与自由意志",
+        enParagraphs: [
+          "Why did Heavenly Court's three Immortal Venerables work in seamless succession while Demon Venerables repeatedly assaulted Central Continent? At the center of it all stood Rank 9 Fate Gu. Guided by Heaven's Will—and subtly steered by Star Constellation's assimilation—Fate Gu guaranteed humanity's dominance over variant humans, yet simultaneously stripped every individual of true free will.",
+          "Whenever someone sought to resurrect a lost love, rewrite a predetermined death, or steal back home across worlds, Fate Gu stood squarely in their path. That single contradiction united otherwise incompatible legends like Red Lotus, Limitless, Thieving Heaven, and Spectral Soul into a multi-millennia conspiracy to smash Heaven's monopoly.",
+        ],
+        zhParagraphs: [
+          "为什么天庭三位仙尊能跨越百万年无缝接力，而历代魔尊哪怕互不相识却频频把矛头指向中洲天庭？答案全系于一只九转仙蛊——**宿命蛊**。当年元始仙尊借宿命蛊令人类翻身为主，星宿仙尊更以身合道借宿命锁定人族气运；但宿命蛊存在一天，世间众生的一切悲欢离合便皆由天定，无人能真正逆命。",
+          "有人只想救回挚爱，有人只想偷一条路回故乡，有人只想追寻超越天地的永生——无论动机是善是恶，他们最终都发现挡在面前的正是同一座宿命铁壁。于是从红莲、无极到盗天、幽魂，数百万年间的无数布局悄然汇流，共同指向了打破宿命的终局。",
+        ],
+        table: {
+          enCaption: "Table 2 · Righteous Order vs. Anti-Fate Factions Across Eras",
+          zhCaption: "表 2 · 尊者阵营分化与对「宿命」的根本立场对比",
+          enHeaders: ["Faction Camp", "Key Venerables", "Stance on Fate Gu & World Order"],
+          zhHeaders: ["尊者阵营立场", "代表尊者", "对待宿命蛊与天下大势的核心态度"],
+          enRows: [
+            ["Heavenly Court Orthodox", "Primordial Origin, Star Constellation, Genesis Lotus", "Protect Fate Gu & human hegemony; sacrifice individual desire for collective order."],
+            ["Northern / Human Reformists", "Giant Sun, Paradise Earth", "Operate outside Central Continent's control; Giant Sun favors bloodline luck, Paradise Earth favors harmony."],
+            ["Anti-Fate Challengers", "Red Lotus, Limitless, Thieving Heaven, Spectral Soul", "Break Fate Gu's chains at any cost—whether for love, homecoming, Dao freedom, or Eternal Life."],
+          ],
+          zhRows: [
+            ["天庭正统守护派", "元始 · 星宿 · 元莲", "坚定维护宿命蛊与人族共主秩序，愿为大局牺牲个人私情与寿元。"],
+            ["独立秩序 / 调和派", "巨阳 · 乐土", "游离于天庭体系之外：巨阳偏重北原血脉与运道，乐土则主张异人共生止杀。"],
+            ["毁灭宿命挑战派", "红莲 · 无极 · 盗天 · 幽魂", "无论源于挚爱陨落、归乡执念还是大道求索，目标直指彻底击碎宿命枷锁。"],
+          ],
+        },
+        quote: {
+          enText:
+            "“Wait until Fate Gu is shattered—then every mortal and immortal alike may choose their own road, free from Heaven’s script!”",
+          zhText: "“待宿命彻底摧毁之日，世间人人皆可由自己决定命运！”",
+          enSource: "Red Lotus Demon Venerable · River of Time Legacy",
+          zhSource: "红莲魔尊 · 光阴长河真传意象",
+          enAnalysis:
+            "Red Lotus was originally groomed to become Heavenly Court's next righteous Immortal Venerable. His rebellion—driven by grief and love rather than petty malice—is the emotional hinge connecting three million years of ancient lore directly to Fang Yuan's Spring Autumn Cicada.",
+          zhAnalysis:
+            "红莲魔尊原本是被天庭当作下任正道仙尊培养的天之骄子，他的叛出并非因为残暴嗜杀，而是为了对抗那冰冷不可违逆的「天定悲剧」。正是红莲在光阴长河留下的七座岛屿与春秋蝉传承，把三百万年前的古老恩怨直接交到了方源手中。",
+        },
+      },
+      {
+        id: "why-venerables-never-fade",
+        enHeading: "3. How Dead Venerables Still Wage War Millions of Years Later",
+        zhHeading: "三、人已坐化，棋局未停：尊者真传与复活伏笔逻辑",
+        enParagraphs: [
+          "Even without Lifespan Gu remaining, Rank 9 Venerables never leave the chessboard empty-handed. They hide true inheritances inside locked Blessed Lands, scatter Immortal Gu Houses across the Five Regions, weave investigative formations inside the River of Time, and convert entire super-clans into chess pieces for future eras.",
+          "Whenever Fang Yuan inherits a Stone Lotus Island or uncovers an abandoned Thieving Heaven inheritance, he is not simply looting random treasure—he is stepping directly onto an ancient Rank 9 chess square designed for a decisive final turn.",
+        ],
+        zhParagraphs: [
+          "在《蛊真人》的设定里，哪怕寿命尽头到了无法再找寿蛊的境地，九转尊者也绝不会两手空空地离场。他们有的在光阴长河筑起红莲石岛，有的把宗门遗产化作八十八角真阳楼，有的把自身道痕刻入疯魔窟，更有甚者早在几十万年前就算准了未来某个「完整天外之魔」的诞生窗口。",
+          "所以阅读后期时，你会发现方源拿到手的每份尊者真传，从来都不是天上掉馅饼的免费福利——每一份机缘背后，都连着原主人跨越时代尚未下完的半盘棋。",
+        ],
+        spoilerDeepDive: {
+          enTrigger: "Endgame Deep Dive: Fate War & the Eleventh Venerable (Great Love Immortal Venerable)",
+          zhTrigger: "终局大事件深挖：宿命之战与第十一位尊者「大爱仙尊」的诞生（含后期重大剧透）",
+          enWarning:
+            "Spoiler Notice: Discusses the Fate War climax (Book 5) and Fang Yuan's Rank 9 ascension (Book 6).",
+          zhWarning:
+            "剧透提示：涉及第五卷宿命之战结局与第六卷方源突破九转成为大爱仙尊的剧情。",
+          enParagraphs: [
+            "During the monumental Fate War at Central Continent, Red Lotus's multi-millennia plan—amplified by contributions from Thieving Heaven, Reckless Savage, Giant Sun, and Paradise Earth—converges with Fang Yuan's complete Otherworldly Demon status. When Fate Gu is finally obliterated into fragments distributed among all living beings, Heaven's deterministic lock breaks forever, opening the door for past Venerables to revive simultaneously.",
+            "Soon afterward, inside Limitless's Crazed Demon Cave—surviving a brutal multi-Venerable free-for-all against revived Star Constellation and Giant Sun—Fang Yuan reaches Refinement Path Supreme Grandmaster and ascends as Rank 9, shamelessly declaring himself 'Great Love Immortal Venerable' while dominating the Five Regions through Sovereign Immortal Aperture economics.",
+          ],
+          zhParagraphs: [
+            "在中洲天庭爆发的「宿命之战」中，红莲携手盗天、狂蛮、巨阳与乐土跨越数百万年的布局与方源「完整天外之魔」的身份彻底合流，终于当众彻底摧毁九转宿命蛊，并将其碎片散入众生体内——自此再无不可逆之天命，各大已故尊者也相继迎来复活归来。",
+            "紧接着在疯魔窟多尊混战中，方源凭炼道无上大宗师境界悍然突破九转，并在重塑五域格局后厚颜自封「大爱仙尊」，与复活归来的星宿仙尊、巨阳仙尊展开三尊并立、算尽天地资源的巅峰博弈。",
+          ],
+        },
+        deepLinks: [
+          {
+            href: "/novels/reverend-insanity?focusSection=ri-venerable&focusId=red-lotus",
+            enLabel: "Inspect Red Lotus & Venerable Timeline",
+            zhLabel: "查看红莲魔尊与尊者时间线",
+          },
+          {
+            href: "/guides/reverend-insanity-power-system-explained",
+            enLabel: "Previous Guide: Ranks 1–9 & Dao Marks",
+            zhLabel: "上一篇：一至九转与道痕机制全解",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        enQ: "Who was the very first Rank 9 Venerable in Reverend Insanity?",
+        zhQ: "蛊界历史上第一位九转尊者是谁？",
+        enA: "Primordial Origin Immortal Venerable (Remote Antiquity), who cultivated Qi Path and Enslavement Path, led humanity to overthrow variant humans, and founded Heavenly Court.",
+        zhA: "太古时代的「元始仙尊」（主修气道与奴道），他带领人族推翻异人统治并亲手创立了中洲天庭。",
+      },
+      {
+        enQ: "What is the difference between an Immortal Venerable and a Demon Venerable?",
+        zhQ: "「仙尊」和「魔尊」在实力等级上有区别吗？",
+        enA: "In raw cultivation rank, zero difference—both are Rank 9 Dao Lords. The title reflects political alignment and reputation: 'Immortal Venerable' denotes righteous/order figures (like Heavenly Court founders), while 'Demon Venerable' denotes rebels and solo pursuers outside orthodox order.",
+        zhA: "实力位格上没有任何差别，全都是九转巅峰道主；区别只在于阵营立场与世俗名声——走正道秩序体系的尊称「仙尊」，叛逆现有秩序或行事无所顾忌的则称「魔尊」。",
+      },
+      {
+        enQ: "Which Venerable created the Spring Autumn Cicada that Fang Yuan uses?",
+        zhQ: "方源开局用来重生五百年的「春秋蝉」是谁创造的？",
+        enA: "Red Lotus Demon Venerable (Medieval Antiquity), the supreme Time Path creator who used countless temporal loops to damage Fate Gu.",
+        zhA: "中古时代的宙道「红莲魔尊」。他是春秋蝉的创始人，也曾靠它反复回溯光阴，最终重创了宿命蛊。",
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): LoreGuide | undefined {
   return LORE_GUIDES.find((g) => g.slug === slug);
 }
+

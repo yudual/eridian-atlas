@@ -3,9 +3,11 @@ import { GalleryShowcase } from "@/components/home/GalleryShowcase";
 import { SITE_NAME, SITE_URL, buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
+  title: {
+    absolute: "Lord of the Mysteries & Reverend Insanity Atlas | MERIDIAN",
+  },
   description:
-    "Explore Lord of the Mysteries' 22 Beyonder Pathways, 9 Sefirot, and Tarot Club alongside Reverend Insanity's 9 Gu Ranks, Ten Venerables, Five Regions, and Fang Yuan's 500-year chronicle—interactive and spoiler-safe.",
+    "Spoiler-safe visual lore atlas for Lord of the Mysteries (22 Pathways, 9 Sefirot, Tarot Club) and Reverend Insanity (Ranks 1–9, Ten Venerables, Five Regions).",
   keywords: [
     "Lord of the Mysteries visual guide",
     "LOTM 22 pathways",
@@ -20,8 +22,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   ...buildSocialMeta({
-    title:
-      "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
+    title: "Lord of the Mysteries & Reverend Insanity Atlas | MERIDIAN",
     description:
       "Interactive, spoiler-safe visual lore atlas for Lord of the Mysteries and Reverend Insanity.",
     url: "/",
@@ -32,9 +33,9 @@ export default function GalleryHomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
+    name: "Lord of the Mysteries & Reverend Insanity Visual Atlas",
     url: SITE_URL,
-    inLanguage: ["en", "zh-CN"],
+    inLanguage: "en",
     description:
       "Interactive visual atlas and spoiler-safe lore diagrams for Lord of the Mysteries and Reverend Insanity.",
     publisher: {
@@ -50,22 +51,27 @@ export default function GalleryHomePage() {
       },
       {
         "@type": "WebPage",
-        name: "Lord of the Mysteries — 22 Beyonder Pathways, 9 Sefirot & Tarot Club Atlas",
+        name: "Lord of the Mysteries 22 Pathways & Sefirot Chart",
         url: `${SITE_URL}/novels/lord-of-the-mysteries`,
       },
       {
         "@type": "WebPage",
-        name: "Reverend Insanity — Ranks 1–9 Gu, Ten Venerables & Five Regions Atlas",
+        name: "Reverend Insanity Ranks 1–9, Venerables & Map",
         url: `${SITE_URL}/novels/reverend-insanity`,
       },
       {
+        "@type": "WebApplication",
+        name: "Lord of the Mysteries Pathway Quiz (22 Pathways)",
+        url: `${SITE_URL}/quiz/lotm-pathway`,
+      },
+      {
         "@type": "CollectionPage",
-        name: "MERIDIAN Lore Guides & Companion Essays",
+        name: "LOTM & Reverend Insanity Deep Lore Guides",
         url: `${SITE_URL}/guides`,
       },
       {
         "@type": "AboutPage",
-        name: "About MERIDIAN Atlas",
+        name: "About MERIDIAN Web Fiction Visual Atlas",
         url: `${SITE_URL}/about`,
       },
     ],

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { RiExhibitionShell } from "@/components/ri/RiExhibitionShell";
-import { buildSocialMeta } from "@/lib/seo";
+import { SITE_URL, buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title:
-    "Reverend Insanity Lore Atlas — Ranks 1–9, Ten Venerables, Five Regions & Fang Yuan",
+  title: "Reverend Insanity Ranks 1–9, Venerables & Map",
   description:
-    "Interactive, spoiler-safe Reverend Insanity visual guide: Ranks 1–9 Primeval & Immortal Essence ladder, Tribulation Ledger, Ten Rank 9 Venerables, Iconic Gu & Killer Moves, Five Regions & Two Heavens map, and Fang Yuan's 500-year chronicle.",
+    "Spoiler-safe Reverend Insanity visual guide: Ranks 1–9 essence ladder, Tribulations, Ten Rank 9 Venerables, Iconic Gu, Five Regions map, and Fang Yuan.",
   keywords: [
     "Reverend Insanity cultivation ranks",
     "Gu Yue Fang Yuan",
@@ -23,8 +22,7 @@ export const metadata: Metadata = {
     canonical: "/novels/reverend-insanity",
   },
   ...buildSocialMeta({
-    title:
-      "Reverend Insanity Lore Atlas — Ranks 1–9, Ten Venerables & Fang Yuan",
+    title: "Reverend Insanity Ranks 1–9, Venerables & Map | MERIDIAN",
     description:
       "Explore Ranks 1–9 cultivation tiers, Aperture grades, Tribulations, Ten Venerables, Five Regions, and Fang Yuan's 500-year march.",
     url: "/novels/reverend-insanity",
@@ -32,13 +30,15 @@ export const metadata: Metadata = {
 };
 
 export default function ReverendInsanityPage() {
+  const pageUrl = `${SITE_URL}/novels/reverend-insanity`;
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
       headline:
         "Reverend Insanity — Ranks 1–9 Gu Cultivation, Ten Venerables & Fang Yuan Visual Atlas",
-      inLanguage: ["en", "zh-CN"],
+      url: pageUrl,
+      inLanguage: "en",
       description:
         "Interactive visual diagram of Reverend Insanity's Ranks 1–9 Gu cultivation ladder, Ten Rank 9 Venerables, Five Regions & Two Heavens, and Fang Yuan's 500-year journey.",
       author: { "@type": "Organization", name: "MERIDIAN Atlas" },
@@ -48,6 +48,25 @@ export default function ReverendInsanityPage() {
         alternateName: "Gu Zhen Ren",
         author: { "@type": "Person", name: "Gu Zhen Ren" },
       },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Gallery", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Exhibitions",
+          item: `${SITE_URL}/exhibitions`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Reverend Insanity",
+          item: pageUrl,
+        },
+      ],
     },
     {
       "@context": "https://schema.org",

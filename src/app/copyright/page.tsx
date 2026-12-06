@@ -3,12 +3,12 @@ import { CopyrightContent } from "@/components/LegalContent";
 import { buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Copyright & DMCA Notice",
+  title: "Copyright & DMCA Policy",
   description:
     "Zero-piracy policy, original visual commentary statement, and DMCA contact guidelines for MERIDIAN Atlas.",
   alternates: { canonical: "/copyright" },
   ...buildSocialMeta({
-    title: "Copyright & DMCA Notice | MERIDIAN Atlas",
+    title: "Copyright & DMCA Policy | MERIDIAN",
     description:
       "Zero-piracy policy, original visual commentary statement, and DMCA contact guidelines for MERIDIAN Atlas.",
     url: "/copyright",

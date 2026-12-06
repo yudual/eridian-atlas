@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { LotmExhibitionShell } from "@/components/lotm/LotmExhibitionShell";
-import { buildSocialMeta } from "@/lib/seo";
+import { SITE_URL, buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title:
-    "Lord of the Mysteries Lore Atlas — 22 Pathways, 9 Sefirot, 5 Epochs & Tarot Club",
+  title: "Lord of the Mysteries 22 Pathways & Sefirot Chart",
   description:
-    "Interactive, spoiler-safe Lord of the Mysteries visual guide: all 22 Beyonder Pathways (Sequence 9 to Sequence 0), 9 Sefirot & Great Old Ones, 5 Epochs stratigraphy, Tarot Club dossier cards, and character constellation web.",
+    "Spoiler-safe Lord of the Mysteries visual guide: all 22 Beyonder Pathways (Seq 9–0), 9 Sefirot, 5 Epochs stratigraphy, and Tarot Club dossiers.",
   keywords: [
     "Lord of the Mysteries pathways explained",
     "LOTM 22 pathways chart",
@@ -23,8 +22,7 @@ export const metadata: Metadata = {
     canonical: "/novels/lord-of-the-mysteries",
   },
   ...buildSocialMeta({
-    title:
-      "Lord of the Mysteries Lore Atlas — 22 Pathways, 9 Sefirot & Tarot Club",
+    title: "Lord of the Mysteries 22 Pathways & Sefirot Chart | MERIDIAN",
     description:
       "Explore all 22 Beyonder Pathways, neighboring pathway switching, 9 Sefirot, 5 Epochs, and the Tarot Club.",
     url: "/novels/lord-of-the-mysteries",
@@ -32,13 +30,15 @@ export const metadata: Metadata = {
 };
 
 export default function LordOfTheMysteriesPage() {
+  const pageUrl = `${SITE_URL}/novels/lord-of-the-mysteries`;
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Article",
       headline:
         "Lord of the Mysteries — 22 Beyonder Pathways, 9 Sefirot & Tarot Club Visual Atlas",
-      inLanguage: ["en", "zh-CN"],
+      url: pageUrl,
+      inLanguage: "en",
       description:
         "Interactive visual guide to Lord of the Mysteries' 22 Sequence Pathways, 9 Sefirot, Five Epochs history, and Tarot Club dossiers.",
       author: { "@type": "Organization", name: "MERIDIAN Atlas" },
@@ -48,6 +48,25 @@ export default function LordOfTheMysteriesPage() {
         alternateName: "Guimi Zhi Zhu",
         author: { "@type": "Person", name: "Cuttlefish That Loves Diving" },
       },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Gallery", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Exhibitions",
+          item: `${SITE_URL}/exhibitions`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Lord of the Mysteries",
+          item: pageUrl,
+        },
+      ],
     },
     {
       "@context": "https://schema.org",
