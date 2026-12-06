@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RiExhibitionShell } from "@/components/ri/RiExhibitionShell";
+import { buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title:
@@ -21,17 +22,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/novels/reverend-insanity",
   },
-  openGraph: {
-    title: "Reverend Insanity Lore Atlas — Ranks 1–9, Ten Venerables & Fang Yuan",
+  ...buildSocialMeta({
+    title:
+      "Reverend Insanity Lore Atlas — Ranks 1–9, Ten Venerables & Fang Yuan",
     description:
       "Explore Ranks 1–9 cultivation tiers, Aperture grades, Tribulations, Ten Venerables, Five Regions, and Fang Yuan's 500-year march.",
     url: "/novels/reverend-insanity",
-  },
-  twitter: {
-    title: "Reverend Insanity Lore Atlas — Ranks 1–9, Ten Venerables & Fang Yuan",
-    description:
-      "Explore Ranks 1–9 cultivation tiers, Ten Venerables, Five Regions, and Fang Yuan's 500-year march.",
-  },
+  }),
 };
 
 export default function ReverendInsanityPage() {

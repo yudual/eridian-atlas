@@ -8,30 +8,34 @@ import {
   ArrowUpRight,
   BookOpen,
   ChevronsUpDown,
+  Library,
   Moon,
   Search,
   Sun,
   X,
 } from "lucide-react";
-import { NOVEL_CATALOG } from "@/data/catalog";
+import {
+  GENRE_META,
+  NOVEL_CATALOG,
+  getLiveNovels,
+  getNovelByPathname,
+  type NovelGenre,
+} from "@/data/catalog";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 
 interface ExhibitionSwitcherProps {
   pathname: string | null;
-  isLotm: boolean;
-  isRi: boolean;
   onBeforeOpen?: () => void;
 }
 
 type StatusFilter = "all" | "live" | "upcoming";
+type GenreFilter = "all" | NovelGenre;
 const LAST_EXHIBIT_KEY = "meridian_last_exhibit";
 
 export function ExhibitionSwitcher({
   pathname,
-  isLotm,
-  isRi,
   onBeforeOpen,
 }: ExhibitionSwitcherProps) {
   const { lang, t } = useLanguage();
@@ -40,8 +44,12 @@ export function ExhibitionSwitcher({
   const [mounted, setMounted] = useState(false);
   const [filterQuery, setFilterQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [genreFilter, setGenreFilter] = useState<GenreFilter>("all");
   const [lastVisitedHref, setLastVisitedHref] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const activeNovel = getNovelByPathname(pathname);
+  const isCinnabar = activeNovel?.theme === "cinnabar";
 
   useEffect(() => {
     setMounted(true);
@@ -56,18 +64,15 @@ export function ExhibitionSwitcher({
   useEffect(() => {
     setOpen(false);
     setFilterQuery("");
-    if (isLotm) {
+    if (activeNovel?.href) {
       try {
-        localStorage.setItem(LAST_EXHIBIT_KEY, "/novels/lord-of-the-mysteries");
-        setLastVisitedHref("/novels/lord-of-the-mysteries");
-      } catch {}
-    } else if (isRi) {
-      try {
-        localStorage.setItem(LAST_EXHIBIT_KEY, "/novels/reverend-insanity");
-        setLastVisitedHref("/novels/reverend-insanity");
-      } catch {}
+        localStorage.setItem(LAST_EXHIBIT_KEY, activeNovel.href);
+        setLastVisitedHref(activeNovel.href);
+      } catch {
+        // Ignore storage errors
+      }
     }
-  }, [pathname, isLotm, isRi]);
+  }, [pathname, activeNovel]);
 
   useEffect(() => {
     if (!open) return;
@@ -98,38 +103,38 @@ export function ExhibitionSwitcher({
     };
   }, [open]);
 
-  const currentTitle = isLotm
-    ? t("Lord of the Mysteries", "诡秘之主")
-    : isRi
-    ? t("Reverend Insanity", "蛊真人")
+  const currentTitle = activeNovel
+    ? lang === "zh"
+      ? activeNovel.zhTitle
+      : activeNovel.title
     : t("Bookshelf", "展厅书架");
 
-  const mobileTitle = isLotm
-    ? t("LOTM", "诡秘")
-    : isRi
-    ? t("RI", "蛊真人")
+  const mobileTitle = activeNovel
+    ? lang === "zh"
+      ? activeNovel.zhShortTitle
+      : activeNovel.shortTitle
     : t("Atlas", "书架");
 
-  const dotColor = isRi
-    ? "rgb(var(--rgb-cinnabar))"
-    : isLotm
-    ? "rgb(var(--rgb-gold))"
+  const dotColor = activeNovel
+    ? theme === "dark"
+      ? activeNovel.accentHex
+      : activeNovel.accentLightHex
     : "rgb(var(--rgb-ink-muted))";
 
-  const liveCount = useMemo(
-    () => NOVEL_CATALOG.filter((n) => n.status === "live").length,
-    []
-  );
+  const liveCount = useMemo(() => getLiveNovels().length, []);
   const upcomingCount = NOVEL_CATALOG.length - liveCount;
 
   const filteredNovels = useMemo(() => {
     const q = filterQuery.trim().toLowerCase();
     return NOVEL_CATALOG.filter((item) => {
       if (statusFilter !== "all" && item.status !== statusFilter) return false;
+      if (genreFilter !== "all" && item.genre !== genreFilter) return false;
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
         item.zhTitle.toLowerCase().includes(q) ||
+        item.shortTitle.toLowerCase().includes(q) ||
+        item.zhShortTitle.toLowerCase().includes(q) ||
         item.author.toLowerCase().includes(q) ||
         item.zhAuthor.toLowerCase().includes(q) ||
         item.genreLabel.toLowerCase().includes(q) ||
@@ -138,7 +143,7 @@ export function ExhibitionSwitcher({
         item.zhTagline.toLowerCase().includes(q)
       );
     });
-  }, [filterQuery, statusFilter]);
+  }, [filterQuery, statusFilter, genreFilter]);
 
   return (
     <>
@@ -154,7 +159,7 @@ export function ExhibitionSwitcher({
         }}
         className={`flex h-9 shrink-0 items-center gap-2 rounded-xl border px-2.5 text-xs font-medium transition active:scale-95 sm:px-3 sm:text-[13px] ${
           open
-            ? isRi
+            ? isCinnabar
               ? "border-cinnabar/50 bg-cinnabar/10 text-ink"
               : "border-gold/50 bg-gold/10 text-ink"
             : "border-line/12 bg-surface text-ink-secondary hover:border-line/25 hover:text-ink"
@@ -172,7 +177,7 @@ export function ExhibitionSwitcher({
         <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
       </button>
 
-      {/* Slide-Over Bookshelf Drawer with full AnimatePresence enter/exit */}
+      {/* Slide-Over Bookshelf Drawer */}
       {mounted &&
         createPortal(
           <AnimatePresence>
@@ -225,8 +230,8 @@ export function ExhibitionSwitcher({
                     </button>
                   </div>
 
-                  {/* Search & Sliding Segmented Status Filter */}
-                  <div className="space-y-3 border-b border-line/10 px-5 py-3.5">
+                  {/* Search, Status & Genre Filters */}
+                  <div className="space-y-2.5 border-b border-line/10 px-5 py-3.5">
                     <div className="flex items-center gap-2.5 rounded-xl border border-line/15 bg-stage/70 px-3.5 py-2.5 transition focus-within:border-gold focus-within:bg-surface focus-within:ring-2 focus-within:ring-gold/15">
                       <Search className="h-4 w-4 shrink-0 text-ink-muted" />
                       <input
@@ -265,9 +270,7 @@ export function ExhibitionSwitcher({
                           <button
                             key={chip.id}
                             type="button"
-                            onClick={() => {
-                              setStatusFilter(chip.id);
-                            }}
+                            onClick={() => setStatusFilter(chip.id)}
                             className={`relative rounded-lg py-1.5 text-[13px] font-medium transition ${
                               active ? "text-ink" : "text-ink-muted hover:text-ink"
                             }`}
@@ -286,15 +289,44 @@ export function ExhibitionSwitcher({
                         );
                       })}
                     </div>
+
+                    {/* Scalable Genre Chips */}
+                    <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pt-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setGenreFilter("all")}
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                          genreFilter === "all"
+                            ? "border border-gold/45 bg-gold/12 text-ink"
+                            : "border border-line/10 bg-stage/60 text-ink-muted hover:text-ink"
+                        }`}
+                      >
+                        {t("All Genres", "全题材")}
+                      </button>
+                      {(Object.keys(GENRE_META) as NovelGenre[]).map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => setGenreFilter(g)}
+                          className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                            genreFilter === g
+                              ? "border border-gold/45 bg-gold/12 text-ink"
+                              : "border border-line/10 bg-stage/60 text-ink-muted hover:text-ink"
+                          }`}
+                        >
+                          {lang === "zh"
+                            ? GENRE_META[g].zh
+                            : GENRE_META[g].en}
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   {/* Scrollable Bookshelf List */}
                   <div className="flex-1 space-y-2.5 overflow-y-auto px-5 py-4">
                     <Link
                       href="/"
-                      onClick={() => {
-                        setOpen(false);
-                      }}
+                      onClick={() => setOpen(false)}
                       className={`flex items-center gap-3.5 rounded-xl border px-4 py-3 transition ${
                         pathname === "/"
                           ? "border-gold/40 bg-gold/10 text-ink"
@@ -307,13 +339,36 @@ export function ExhibitionSwitcher({
                           {t("Exhibition Gallery", "总览主展厅")}
                         </div>
                         <div className="text-[13px] text-ink-muted">
-                          {t("All exhibits overview", "全部作品导览")}
+                          {t("Curated front page", "精选首页导览")}
+                        </div>
+                      </div>
+                    </Link>
+
+                    <Link
+                      href="/exhibitions"
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center gap-3.5 rounded-xl border px-4 py-3 transition ${
+                        pathname?.startsWith("/exhibitions")
+                          ? "border-gold/40 bg-gold/10 text-ink"
+                          : "border-transparent bg-stage/55 text-ink-secondary hover:border-line/15 hover:bg-stage"
+                      }`}
+                    >
+                      <Library className="h-4 w-4 shrink-0 text-gold" />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[15px] font-semibold text-ink">
+                          {t("All Exhibitions Directory", "全站展厅目录")}
+                        </div>
+                        <div className="text-[13px] text-ink-muted">
+                          {t(
+                            `Filter all ${NOVEL_CATALOG.length} works`,
+                            `按题材检索全部 ${NOVEL_CATALOG.length} 部书目`
+                          )}
                         </div>
                       </div>
                     </Link>
 
                     <div className="pt-1 text-xs font-medium uppercase tracking-wider text-ink-muted">
-                      {t("Novels", "收录书目")}
+                      {t("Cataloged Works", "收录书目")}
                     </div>
 
                     {filteredNovels.length === 0 ? (
@@ -370,9 +425,7 @@ export function ExhibitionSwitcher({
                           <Link
                             key={item.id}
                             href={item.href}
-                            onClick={() => {
-                              setOpen(false);
-                            }}
+                            onClick={() => setOpen(false)}
                             className={`group flex items-center justify-between gap-3 rounded-xl border p-4 transition ${
                               isCurrent
                                 ? item.theme === "cinnabar"
@@ -445,16 +498,39 @@ export function ExhibitionSwitcher({
                       </button>
                     </div>
 
-                    <Link
-                      href="/contact"
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-1 py-1 text-sm text-ink-muted transition hover:text-ink"
-                    >
-                      <span>
-                        {t("Suggest a novel or correction", "投稿新书 / 勘误反馈")}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
+                    <div className="space-y-1">
+                      <Link
+                        href="/guides"
+                        onClick={() => setOpen(false)}
+                        className="flex items-center justify-between rounded-xl px-1 py-1 text-sm text-ink-muted transition hover:text-ink"
+                      >
+                        <span>
+                          {t("Lore Guides & Essays", "深度导读文章")}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                      <Link
+                        href="/about"
+                        onClick={() => setOpen(false)}
+                        className="flex items-center justify-between rounded-xl px-1 py-1 text-sm text-ink-muted transition hover:text-ink"
+                      >
+                        <span>{t("About MERIDIAN", "关于我们")}</span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                      <Link
+                        href="/contact"
+                        onClick={() => setOpen(false)}
+                        className="flex items-center justify-between rounded-xl px-1 py-1 text-sm text-ink-muted transition hover:text-ink"
+                      >
+                        <span>
+                          {t(
+                            "Suggest a novel or correction",
+                            "投稿新书 / 勘误反馈"
+                          )}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </div>
                   </div>
                 </m.aside>
               </div>

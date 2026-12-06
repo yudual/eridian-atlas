@@ -3,7 +3,6 @@
 import React, { useCallback, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { EPOCHS, ORTHODOX_DEITIES } from "@/data/lotm";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
@@ -394,27 +393,19 @@ export function EpochStratigraphy() {
                   <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-gold">
                     {t("Excavated Historical Truth", "出土的真实历史")}
                   </div>
-                  <SpoilerGate
-                    requiredLevel={activeEpoch.spoilerLevel}
-                    label={t(
-                      `${activeEpoch.name} Truth`,
-                      `${LOTM_EPOCHS_ZH[activeEpoch.id]?.name ?? activeEpoch.name}真相`
-                    )}
-                  >
-                    <div className="rounded-xl border border-gold/25 bg-stage/70 p-4">
-                      <p className="text-[14.5px] leading-relaxed text-ink">
-                        {lang === "zh"
-                          ? LOTM_EPOCHS_ZH[activeEpoch.id]?.buriedTruth ?? activeEpoch.buriedTruth
-                          : activeEpoch.buriedTruth}
-                      </p>
-                      <p className="mt-2 text-xs font-semibold text-gold">
-                        {t("Turning Point:", "历史转折点：")}{" "}
-                        {lang === "zh"
-                          ? LOTM_EPOCHS_ZH[activeEpoch.id]?.keyEvent ?? activeEpoch.keyEvent
-                          : activeEpoch.keyEvent}
-                      </p>
-                    </div>
-                  </SpoilerGate>
+                  <div className="rounded-xl border border-gold/25 bg-stage/70 p-4">
+                    <p className="text-[14.5px] leading-relaxed text-ink">
+                      {lang === "zh"
+                        ? LOTM_EPOCHS_ZH[activeEpoch.id]?.buriedTruth ?? activeEpoch.buriedTruth
+                        : activeEpoch.buriedTruth}
+                    </p>
+                    <p className="mt-2 text-xs font-semibold text-gold">
+                      {t("Turning Point:", "历史转折点：")}{" "}
+                      {lang === "zh"
+                        ? LOTM_EPOCHS_ZH[activeEpoch.id]?.keyEvent ?? activeEpoch.keyEvent
+                        : activeEpoch.keyEvent}
+                    </p>
+                  </div>
                 </div>
               </m.div>
             </AnimatePresence>
@@ -459,16 +450,11 @@ export function EpochStratigraphy() {
                   </span>
                 </div>
                 <div className="mt-2.5">
-                  <SpoilerGate
-                    requiredLevel={activeDeity.betrayedASG ? "full" : "safe"}
-                    label={t("Hidden Deity History", "神灵隐秘历史")}
-                  >
-                    <p className="text-sm leading-relaxed text-ink-secondary">
-                      {lang === "zh"
-                        ? LOTM_DEITIES_ZH[activeDeity.name]?.note ?? activeDeity.note
-                        : activeDeity.note}
-                    </p>
-                  </SpoilerGate>
+                  <p className="text-sm leading-relaxed text-ink-secondary">
+                    {lang === "zh"
+                      ? LOTM_DEITIES_ZH[activeDeity.name]?.note ?? activeDeity.note
+                      : activeDeity.note}
+                  </p>
                 </div>
               </div>
             </div>

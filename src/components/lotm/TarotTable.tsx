@@ -5,7 +5,6 @@ import { AnimatePresence, m } from "motion/react";
 import { Network, RotateCw, Sparkles, Table2 } from "lucide-react";
 import { RELATIONSHIP_NODES, TAROT_CLUB, TarotSeat } from "@/data/lotm";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import { RelationshipMap } from "@/components/lotm/RelationshipMap";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
@@ -426,20 +425,12 @@ export function TarotTable() {
                               : `${activeSeat.codename} — Unmasked`}
                           </h3>
 
-                          <div
-                            className="mt-4"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <SpoilerGate
-                              requiredLevel={activeSeat.identitySpoiler}
-                              label={t("Identity Spoiler", "真实身份剧透")}
-                            >
-                              <div className="rounded-xl border border-gold/25 bg-stage/70 p-4 text-[15px] leading-relaxed text-ink">
-                                {lang === "zh" && seatZh
-                                  ? seatZh.hiddenIdentity
-                                  : activeSeat.hiddenIdentity}
-                              </div>
-                            </SpoilerGate>
+                          <div className="mt-4">
+                            <div className="rounded-xl border border-gold/25 bg-stage/70 p-4 text-[15px] leading-relaxed text-ink">
+                              {lang === "zh" && seatZh
+                                ? seatZh.hiddenIdentity
+                                : activeSeat.hiddenIdentity}
+                            </div>
                           </div>
 
                           <div className="mt-4 rounded-xl border border-line/10 bg-stage/60 p-4">

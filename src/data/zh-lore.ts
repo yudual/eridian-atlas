@@ -821,7 +821,7 @@ export const LOTM_ROADMAP_ZH: Record<
   1: { title: "第一卷：小丑", chapters: "第 1 – 213 章", vibe: "廷根市维多利亚悬疑与值夜者日常", spoilerTip: "切勿搜索廷根剧透，第 210 章所有日常细节都会连环引爆。", pacingLabel: "慢热铺垫" },
   2: { title: "第二卷：无面人", chapters: "第 214 – 482 章", vibe: "贝克兰德迷雾、阶级暗流与夏洛克·莫里亚蒂", spoilerTip: "留意工业化时代底层的真实悲歌如何推动主线阴谋。", pacingLabel: "暗流涌动" },
   3: { title: "第三卷：旅行家", chapters: "第 483 – 732 章", vibe: "狂暴大海冒险与冷酷猎人“格尔曼·斯帕罗”", spoilerTip: "爽点与节奏飙升，看克莱恩最经典的疯批猎人马甲大杀四方。", pacingLabel: "高燃海上" },
-  4: { title: "第四卷：不死者", chapters: "第 733 – 946 章", vibe: "晋升半神与王室教会深层阴谋", spoilerTip: "读到 700 章左右可逐步放开中后期防剧透限制。", pacingLabel: "高能博弈" },
+  4: { title: "第四卷：不死者", chapters: "第 733 – 946 章", vibe: "晋升半神与王室教会深层阴谋", spoilerTip: "700 章起半神级势力与王室教会阴谋全面交锋。", pacingLabel: "高能博弈" },
   5: { title: "第五卷：红祭司", chapters: "第 947 – 1150 章", vibe: "大陆战争爆发与天使级幕后棋局", spoilerTip: "多方势力角力汇成席卷大陆的惨烈战火。", pacingLabel: "战争高潮" },
   6: { title: "第六卷：逐光者", chapters: "第 1151 – 1266 章", vibe: "神弃之地探索与切尔诺贝利世界真相", spoilerTip: "全书最震撼的世界观底层真相在此揭晓，强烈建议盲读。", pacingLabel: "真相震撼" },
   7: { title: "第七卷：倒吊人", chapters: "第 1267 – 1353 章", vibe: "序列 1 晋升仪式与外神压迫感", spoilerTip: "星界屏障即将破碎，所有势力开启最后冲刺。", pacingLabel: "极速冲刺" },

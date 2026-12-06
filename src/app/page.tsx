@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GalleryShowcase } from "@/components/home/GalleryShowcase";
+import { SITE_NAME, SITE_URL, buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
@@ -18,39 +19,54 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  openGraph: {
-    title: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
+  ...buildSocialMeta({
+    title:
+      "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
     description:
       "Interactive, spoiler-safe visual lore atlas for Lord of the Mysteries and Reverend Insanity.",
     url: "/",
-  },
-  twitter: {
-    title: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
-    description:
-      "Interactive, spoiler-safe visual lore atlas for Lord of the Mysteries and Reverend Insanity.",
-  },
+  }),
 };
 
 export default function GalleryHomePage() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yudual.net";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "MERIDIAN — Lord of the Mysteries & Reverend Insanity Visual Atlas",
-    url: siteUrl,
+    url: SITE_URL,
     inLanguage: ["en", "zh-CN"],
     description:
       "Interactive visual atlas and spoiler-safe lore diagrams for Lord of the Mysteries and Reverend Insanity.",
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
     hasPart: [
+      {
+        "@type": "CollectionPage",
+        name: "All Exhibitions Directory — MERIDIAN Atlas",
+        url: `${SITE_URL}/exhibitions`,
+      },
       {
         "@type": "WebPage",
         name: "Lord of the Mysteries — 22 Beyonder Pathways, 9 Sefirot & Tarot Club Atlas",
-        url: `${siteUrl}/novels/lord-of-the-mysteries`,
+        url: `${SITE_URL}/novels/lord-of-the-mysteries`,
       },
       {
         "@type": "WebPage",
         name: "Reverend Insanity — Ranks 1–9 Gu, Ten Venerables & Five Regions Atlas",
-        url: `${siteUrl}/novels/reverend-insanity`,
+        url: `${SITE_URL}/novels/reverend-insanity`,
+      },
+      {
+        "@type": "CollectionPage",
+        name: "MERIDIAN Lore Guides & Companion Essays",
+        url: `${SITE_URL}/guides`,
+      },
+      {
+        "@type": "AboutPage",
+        name: "About MERIDIAN Atlas",
+        url: `${SITE_URL}/about`,
       },
     ],
   };

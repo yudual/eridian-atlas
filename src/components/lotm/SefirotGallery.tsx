@@ -5,7 +5,6 @@ import { AnimatePresence, m } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { SEFIROT, PATHWAYS, Sefirah } from "@/data/lotm";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import { useLanguage } from "@/context/LanguageContext";
 import { dispatchFocus, dispatchHashJump, pulseSectionHighlight, useFocusTarget } from "@/lib/focusBus";
 import { LOTM_PATHWAYS_ZH, LOTM_SEFIROT_ZH } from "@/data/zh-lore";
@@ -459,27 +458,22 @@ export function SefirotGallery() {
                     </p>
 
                     <div className="mt-5">
-                      <SpoilerGate
-                        requiredLevel={activeSefirah.spoilerLevel}
-                        label={t("Great Old One Title", "旧日支配者尊名剧透")}
-                      >
-                        <div className="rounded-xl border border-gold/30 bg-surface p-4">
-                          <div className="text-xs font-semibold uppercase tracking-wider text-gold">
-                            {t("Above the Sequence Title", "旧日支配者位格")}
-                          </div>
-                          <div className="mt-1 font-cinzel text-xl font-bold text-ink">
-                            {lang === "zh"
-                              ? LOTM_SEFIROT_ZH[activeSefirah.id]?.greatOldOne ?? activeSefirah.greatOldOne
-                              : activeSefirah.greatOldOne}
-                          </div>
-                          <p className="mt-1.5 text-sm text-ink-secondary">
-                            {t("Governs:", "统御途径：")}{" "}
-                            {governedPathways
-                              .map((p) => (lang === "zh" ? p.zhName : p.name))
-                              .join(" · ")}
-                          </p>
+                      <div className="rounded-xl border border-gold/30 bg-surface p-4">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-gold">
+                          {t("Above the Sequence Title", "旧日支配者位格")}
                         </div>
-                      </SpoilerGate>
+                        <div className="mt-1 font-cinzel text-xl font-bold text-ink">
+                          {lang === "zh"
+                            ? LOTM_SEFIROT_ZH[activeSefirah.id]?.greatOldOne ?? activeSefirah.greatOldOne
+                            : activeSefirah.greatOldOne}
+                        </div>
+                        <p className="mt-1.5 text-sm text-ink-secondary">
+                          {t("Governs:", "统御途径：")}{" "}
+                          {governedPathways
+                            .map((p) => (lang === "zh" ? p.zhName : p.name))
+                            .join(" · ")}
+                        </p>
+                      </div>
                     </div>
                   </m.div>
                 </AnimatePresence>

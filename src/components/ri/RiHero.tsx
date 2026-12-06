@@ -7,8 +7,6 @@ import {
   CountUpNumber,
   Reveal,
 } from "@/components/MotionPrimitives";
-import { SpoilerBanner } from "@/components/SpoilerBanner";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import { RiCorePrinciples } from "@/components/ri/RiCorePrinciples";
 import { CinnabarSealStamp } from "@/components/ri/RiArtwork";
 import { useLanguage } from "@/context/LanguageContext";
@@ -156,7 +154,6 @@ export function RiHeroBanner() {
               <div className="inline-flex items-center gap-2 rounded-full border border-cinnabar/45 bg-cinnabar/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-cinnabar">
                 {t("Exhibit 02 · Gu Zhen Ren", "02 号展厅 · 蛊真人 著")}
               </div>
-              <SpoilerBanner theme="ri" />
             </div>
 
             <h1 className="mt-5 font-cinzel text-3xl font-bold leading-[1.15] tracking-wide text-ink sm:text-5xl lg:text-6xl">
@@ -233,8 +230,12 @@ export function RiHeroBanner() {
 
               <div className="relative h-56 w-full overflow-hidden sm:h-64">
                 <img
-                  src="/images/art/ri-hero.png"
+                  src="/images/art/ri-hero.webp"
                   alt={t("The Gu World and River of Time", "蛊界山川与光阴长河水墨画卷")}
+                  width={1376}
+                  height={768}
+                  decoding="async"
+                  fetchPriority="high"
                   className="h-full w-full object-cover"
                 />
                 <div
@@ -321,7 +322,7 @@ export function RiOverviewContent() {
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             <span>{t("Story at a Glance · Six Books", "全书六卷核心脉络总览")}</span>
             <span className="text-cinnabar">
-              {t("Mid/Late Arcs Shielded", "中后期转折已设防剧透")}
+              {t("Ch. 1 → Ch. 2,334", "第 1 章 → 第 2334 章")}
             </span>
           </div>
           <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
@@ -338,15 +339,9 @@ export function RiOverviewContent() {
                   {t(item.title, item.zhTitle)}
                 </div>
                 <div className="mt-2.5">
-                  <SpoilerGate
-                    requiredLevel={item.spoiler}
-                    theme="ri"
-                    label={`${t(item.vol, item.zhVol)} ${t("Plot", "剧情")}`}
-                  >
-                    <p className="text-sm leading-relaxed text-ink-secondary">
-                      {t(item.desc, item.zhDesc)}
-                    </p>
-                  </SpoilerGate>
+                  <p className="text-sm leading-relaxed text-ink-secondary">
+                    {t(item.desc, item.zhDesc)}
+                  </p>
                 </div>
               </div>
             ))}

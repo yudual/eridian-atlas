@@ -64,12 +64,12 @@ html.dark {
   }
 
   section[id] {
-    scroll-margin-top: 112px;
+    scroll-margin-top: 172px;
   }
 
   @media (min-width: 1280px) {
     section[id] {
-      scroll-margin-top: 84px;
+      scroll-margin-top: 132px;
     }
   }
 }

@@ -1,4 +1,4 @@
-import type { SpoilerLevel } from "@/context/SpoilerContext";
+import type { SpoilerLevel } from "@/data/lotm";
 
 export interface GuRank {
   rank: number;

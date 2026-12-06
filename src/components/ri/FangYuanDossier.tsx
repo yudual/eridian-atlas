@@ -18,7 +18,6 @@ import {
   REN_ZU_PARABLES,
   RI_CULTURE_MEMES,
 } from "@/data/ri";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import {
   CinnabarSealStamp,
   FiveRegionsMapSvg,
@@ -69,7 +68,7 @@ const FANG_YUAN_PLATES = [
   {
     id: "cicada-svg",
     momentId: "perseverance",
-    imageSrc: "/images/art/gu-cicada.png",
+    imageSrc: "/images/art/gu-cicada.webp",
     seal: "宙",
     label: "Specimen",
     zhLabel: "仙蛊标本",
@@ -172,6 +171,8 @@ export function FangYuanDossier() {
                   <img
                     src={activePlate.imageSrc}
                     alt={lang === "zh" ? activePlate.zhLabel : activePlate.label}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top"
                   />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 text-left">
@@ -273,21 +274,9 @@ export function FangYuanDossier() {
                         </span>
                       </div>
                       <div className="mt-3">
-                        {needsSpoiler ? (
-                          <SpoilerGate
-                            requiredLevel="mid"
-                            theme="ri"
-                            label={t("Mid-Story Moment", "中期高光剧透")}
-                          >
-                            <p className="text-[15px] leading-relaxed text-ink-secondary">
-                              {lang === "zh" && mZh ? mZh.summary : activeMoment.summary}
-                            </p>
-                          </SpoilerGate>
-                        ) : (
-                          <p className="text-[15px] leading-relaxed text-ink-secondary">
-                            {lang === "zh" && mZh ? mZh.summary : activeMoment.summary}
-                          </p>
-                        )}
+                        <p className="text-[15px] leading-relaxed text-ink-secondary">
+                          {lang === "zh" && mZh ? mZh.summary : activeMoment.summary}
+                        </p>
                       </div>
                       <blockquote className="mt-4 border-l-2 border-cinnabar pl-4 font-cormorant text-xl italic text-cinnabar">
                         {lang === "zh" && mZh ? mZh.quote : `“${activeMoment.quote}”`}
@@ -382,44 +371,35 @@ export function FangYuanDossier() {
                 </div>
 
                 <div className="mt-4">
-                  <SpoilerGate
-                    requiredLevel={activePoem.spoilerLevel}
-                    theme="ri"
-                    label={t(
-                      `${activePoem.title} (Late Arc)`,
-                      `${activePoem.zhTitle} 剧情关联`
-                    )}
-                  >
-                    <div className="grid gap-6 md:grid-cols-12">
-                      <div className="space-y-2 border-l-2 border-cinnabar/60 pl-4 md:col-span-7">
-                        {(lang === "zh" ? activePoem.zhLines : activePoem.lines).map(
-                          (line, i) => (
-                            <p
-                              key={i}
-                              className="font-cormorant text-lg font-semibold leading-relaxed text-ink sm:text-xl"
-                            >
-                              {line}
-                            </p>
-                          )
-                        )}
-                      </div>
-                      <div className="flex flex-col justify-between rounded-xl border border-line/10 bg-canvas/70 p-4 md:col-span-5">
-                        <div>
-                          <div className="text-[11px] font-semibold uppercase tracking-wider text-cinnabar">
-                            {t("Context & Significance", "典故与背景")}
-                          </div>
-                          <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                            {lang === "zh" ? activePoem.zhContext : activePoem.context}
+                  <div className="grid gap-6 md:grid-cols-12">
+                    <div className="space-y-2 border-l-2 border-cinnabar/60 pl-4 md:col-span-7">
+                      {(lang === "zh" ? activePoem.zhLines : activePoem.lines).map(
+                        (line, i) => (
+                          <p
+                            key={i}
+                            className="font-cormorant text-lg font-semibold leading-relaxed text-ink sm:text-xl"
+                          >
+                            {line}
                           </p>
-                        </div>
-                        {lang === "en" && (
-                          <div className="mt-3 border-t border-line/10 pt-2.5 text-xs text-ink-muted">
-                            {activePoem.chapterRef}
-                          </div>
-                        )}
-                      </div>
+                        )
+                      )}
                     </div>
-                  </SpoilerGate>
+                    <div className="flex flex-col justify-between rounded-xl border border-line/10 bg-canvas/70 p-4 md:col-span-5">
+                      <div>
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-cinnabar">
+                          {t("Context & Significance", "典故与背景")}
+                        </div>
+                        <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                          {lang === "zh" ? activePoem.zhContext : activePoem.context}
+                        </p>
+                      </div>
+                      {lang === "en" && (
+                        <div className="mt-3 border-t border-line/10 pt-2.5 text-xs text-ink-muted">
+                          {activePoem.chapterRef}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </m.div>
             </AnimatePresence>
@@ -437,7 +417,7 @@ export function FangYuanDossier() {
                 </h3>
               </div>
               <span className="text-xs font-medium text-ink-muted">
-                {t("Protected by Spoiler Shield", "中后期节点已设防剧透遮罩")}
+                {t("500-Year Chronicle · 6 Milestones", "五百年逆流 · 六大节点")}
               </span>
             </div>
 
@@ -546,18 +526,9 @@ export function FangYuanDossier() {
                       {lang === "zh" && tZh ? tZh.title : activeTimeline.title}
                     </h4>
                     <div className="mt-3">
-                      <SpoilerGate
-                        requiredLevel={activeTimeline.spoilerLevel}
-                        theme="ri"
-                        label={t(
-                          `${activeTimeline.rank} Milestone`,
-                          `${tZh?.rank ?? activeTimeline.rank}节点剧透`
-                        )}
-                      >
-                        <p className="text-[15px] leading-relaxed text-ink-secondary">
-                          {lang === "zh" && tZh ? tZh.summary : activeTimeline.summary}
-                        </p>
-                      </SpoilerGate>
+                      <p className="text-[15px] leading-relaxed text-ink-secondary">
+                        {lang === "zh" && tZh ? tZh.summary : activeTimeline.summary}
+                      </p>
                     </div>
                   </m.div>
                 </AnimatePresence>
@@ -668,20 +639,11 @@ export function FangYuanDossier() {
                           <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-cinnabar">
                             {t("Fang Yuan’s Defining Footprint", "方源在此域的关键足迹")}
                           </div>
-                          <SpoilerGate
-                            requiredLevel={activeRegion.spoilerLevel}
-                            theme="ri"
-                            label={t(
-                              `${activeRegion.name} Arc`,
-                              `${activeRegion.zhName}篇剧透`
-                            )}
-                          >
-                            <div className="rounded-xl border border-cinnabar/25 bg-stage/65 p-4 text-[15px] leading-relaxed text-ink-secondary">
-                              {lang === "zh" && regZh
-                                ? regZh.fangYuanArc
-                                : activeRegion.fangYuanArc}
-                            </div>
-                          </SpoilerGate>
+                          <div className="rounded-xl border border-cinnabar/25 bg-stage/65 p-4 text-[15px] leading-relaxed text-ink-secondary">
+                            {lang === "zh" && regZh
+                              ? regZh.fangYuanArc
+                              : activeRegion.fangYuanArc}
+                          </div>
                         </div>
                       </m.div>
                     </AnimatePresence>

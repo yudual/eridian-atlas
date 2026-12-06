@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
-import { SpoilerProvider } from "@/context/SpoilerContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { MotionProvider } from "@/components/MotionPrimitives";
@@ -78,9 +77,6 @@ export const metadata: Metadata = {
     "Chinese webnovel cultivation guide",
     "MERIDIAN Visual Atlas",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -148,14 +144,12 @@ export default function RootLayout({
         <MotionProvider>
           <ThemeProvider>
             <LanguageProvider>
-              <SpoilerProvider>
-                <Navbar />
-                <main className="min-h-[calc(100dvh-4rem)]">
-                  <PageTransition>{children}</PageTransition>
-                </main>
-                <Footer />
-                <BackToTop />
-              </SpoilerProvider>
+              <Navbar />
+              <main className="min-h-[calc(100dvh-4rem)]">
+                <PageTransition>{children}</PageTransition>
+              </main>
+              <Footer />
+              <BackToTop />
             </LanguageProvider>
           </ThemeProvider>
         </MotionProvider>

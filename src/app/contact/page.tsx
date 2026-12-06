@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactContent } from "@/components/ContactContent";
+import { buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contribute & Contact",
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/contact",
   },
-  openGraph: {
+  ...buildSocialMeta({
     title: "Contribute & Contact | MERIDIAN Atlas",
     description:
       "Submit lore corrections, fan memes, or exhibition requests to MERIDIAN Atlas.",
     url: "/contact",
-  },
+  }),
 };
 
 export default function ContactPage() {

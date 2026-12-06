@@ -80,6 +80,13 @@ export function ContactContent() {
             </button>
           </div>
         </div>
+
+        <p className="mt-4 border-t border-line/10 pt-3.5 text-xs leading-relaxed text-ink-muted">
+          {t(
+            "Messages are typically reviewed within 48 hours. This inbox also handles copyright/DMCA notices, privacy questions, and editorial collaboration inquiries.",
+            "站长通常会在 48 小时内查收并回复邮件。本邮箱同时受理版权/DMCA 沟通、隐私咨询与内容合作事宜。"
+          )}
+        </p>
       </div>
 
       {/* What to Send */}
@@ -122,14 +129,27 @@ export function ContactContent() {
             )}
           </p>
         </div>
+
+        <p className="mt-4 border-t border-line/10 pt-3.5 text-xs leading-relaxed text-ink-muted">
+          {t(
+            "Messages are typically reviewed within 48 hours. This inbox also handles copyright/DMCA notices, privacy questions, and editorial collaboration inquiries.",
+            "站长通常会在 48 小时内查收并回复邮件。本邮箱同时受理版权/DMCA 沟通、隐私咨询与内容合作事宜。"
+          )}
+        </p>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line/10 pt-6 text-sm">
         <Link
           href="/"
-          className="text-sm font-medium text-gold hover:underline"
+          className="font-medium text-gold hover:underline"
         >
           ← {t("Back to Exhibition Gallery", "返回主展厅")}
+        </Link>
+        <Link
+          href="/about"
+          className="font-medium text-ink-secondary hover:text-gold"
+        >
+          {t("Learn about our editorial standards →", "了解本站编辑准则与关于我们 →")}
         </Link>
       </div>
     </div>

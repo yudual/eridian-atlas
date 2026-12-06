@@ -39,16 +39,20 @@ export function IconicGuArt({
   lang?: "en" | "zh";
 }) {
   const srcMap: Record<string, string> = {
-    cicada: "/images/art/gu-cicada.png",
-    "fixed-immortal-travel": "/images/art/gu-fixed-travel.png",
-    perseverance: "/images/art/gu-perseverance.png",
-    "sovereign-fetus": "/images/art/gu-sovereign.png",
-    "fate-gu": "/images/art/gu-fate.png",
+    cicada: "/images/art/gu-cicada.webp",
+    "fixed-immortal-travel": "/images/art/gu-fixed-travel.webp",
+    perseverance: "/images/art/gu-perseverance.webp",
+    "sovereign-fetus": "/images/art/gu-sovereign.webp",
+    "fate-gu": "/images/art/gu-fate.webp",
   };
   return (
     <img
       src={srcMap[id] ?? srcMap.cicada}
       alt={lang === "zh" ? "传世仙蛊" : id}
+      width={768}
+      height={768}
+      loading="lazy"
+      decoding="async"
       className={`${className} rounded-2xl object-cover`}
     />
   );

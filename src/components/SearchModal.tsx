@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, m } from "motion/react";
-import { ArrowUpRight, Lock, Search, X } from "lucide-react";
+import { ArrowUpRight, Search, X } from "lucide-react";
 import {
   CULTURE_ENTRIES,
   EPOCHS,
@@ -41,7 +41,7 @@ import {
   RI_VENERABLES_ZH,
   TIER_ZH,
 } from "@/data/zh-lore";
-import { SpoilerLevel, useSpoiler } from "@/context/SpoilerContext";
+import type { SpoilerLevel } from "@/data/lotm";
 import { useLanguage } from "@/context/LanguageContext";
 import { dispatchFocus, dispatchHashJump, pulseSectionHighlight } from "@/lib/focusBus";
 import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
@@ -116,7 +116,6 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
 export function SearchModal({ open, onClose }: SearchModalProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { isRevealed } = useSpoiler();
   const { lang, t } = useLanguage();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -595,7 +594,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
   const renderRow = (item: SearchEntry, flatIndex: number) => {
     const active = flatIndex === selectedIdx;
-    const locked = !isRevealed(item.spoilerLevel);
     const primaryTitle =
       lang === "zh" && item.zhTitle ? item.zhTitle : item.title;
     const primarySubtitle =
@@ -626,14 +624,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               </span>
             </div>
             <p className="mt-0.5 flex items-center gap-1.5 truncate text-[13px] text-ink-secondary">
-              {locked ? (
-                <>
-                  <Lock className="h-3 w-3 shrink-0 text-gold" />
-                  <span>{t("Spoiler shielded", "防剧透已遮罩")}</span>
-                </>
-              ) : (
-                <HighlightMatch text={primarySubtitle} query={query} />
-              )}
+              <HighlightMatch text={primarySubtitle} query={query} />
             </p>
           </div>
         </div>

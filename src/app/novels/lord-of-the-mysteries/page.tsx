@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LotmExhibitionShell } from "@/components/lotm/LotmExhibitionShell";
+import { buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title:
@@ -21,17 +22,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/novels/lord-of-the-mysteries",
   },
-  openGraph: {
-    title: "Lord of the Mysteries Lore Atlas — 22 Pathways, 9 Sefirot & Tarot Club",
+  ...buildSocialMeta({
+    title:
+      "Lord of the Mysteries Lore Atlas — 22 Pathways, 9 Sefirot & Tarot Club",
     description:
-      "Explore all 22 Beyonder Pathways, neighboring pathway switching, 9 Sefirot, 5 Epochs, and the Tarot Club with built-in Spoiler Shield.",
+      "Explore all 22 Beyonder Pathways, neighboring pathway switching, 9 Sefirot, 5 Epochs, and the Tarot Club.",
     url: "/novels/lord-of-the-mysteries",
-  },
-  twitter: {
-    title: "Lord of the Mysteries Lore Atlas — 22 Pathways, 9 Sefirot & Tarot Club",
-    description:
-      "Explore all 22 Beyonder Pathways, 9 Sefirot, 5 Epochs, and the Tarot Club with built-in Spoiler Shield.",
-  },
+  }),
 };
 
 export default function LordOfTheMysteriesPage() {

@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { NOVEL_CATALOG } from "@/data/catalog";
+import { LORE_GUIDES } from "@/data/guides";
+import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yudual.net";
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-02T00:00:00Z");
+  const lastModified = new Date("2026-12-06T00:00:00Z");
 
   return [
     {
@@ -15,16 +16,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${SITE_URL}/novels/lord-of-the-mysteries`,
+      url: `${SITE_URL}/exhibitions`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...NOVEL_CATALOG.filter((n) => n.status === "live" && n.href).map(
+      (novel) => ({
+        url: `${SITE_URL}${novel.href}`,
+        lastModified,
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+      })
+    ),
     {
-      url: `${SITE_URL}/novels/reverend-insanity`,
+      url: `${SITE_URL}/guides`,
       lastModified,
       changeFrequency: "weekly",
-      priority: 0.9,
+      priority: 0.85,
+    },
+    ...LORE_GUIDES.map((guide) => ({
+      url: `${SITE_URL}/guides/${guide.slug}`,
+      lastModified: new Date(`${guide.updatedAt}T00:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+    {
+      url: `${SITE_URL}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${SITE_URL}/contact`,

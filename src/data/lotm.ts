@@ -1,4 +1,4 @@
-import type { SpoilerLevel } from "@/context/SpoilerContext";
+export type SpoilerLevel = "safe" | "mid" | "full";
 
 export type SequenceTier = "Low" | "Mid" | "Demigod" | "Angel" | "True God";
 
@@ -1052,7 +1052,7 @@ export const READING_ROADMAP: RoadmapVolume[] = [
   { vol: 1, title: "Vol. 1: Clown", chapters: "Ch. 1 – 213", vibe: "Victorian mystery & Nighthawk slice-of-life", spoilerTip: "Don't look up Tingen spoilers. Every mundane detail matters at Ch. 210.", pacingLevel: 2, pacingLabel: "Slow-Burn Setup" },
   { vol: 2, title: "Vol. 2: Faceless", chapters: "Ch. 214 – 482", vibe: "Backlund smog, class divide & Sherlock Moriarty", spoilerTip: "Watch how industrial inequality drives the plot.", pacingLevel: 3, pacingLabel: "Rising Intrigue" },
   { vol: 3, title: "Vol. 3: Traveler", chapters: "Ch. 483 – 732", vibe: "High-seas piracy & Gehrman Sparrow", spoilerTip: "Peak action pacing; Klein's cold bounty-hunter persona shines.", pacingLevel: 5, pacingLabel: "Peak Action" },
-  { vol: 4, title: "Vol. 4: Undying", chapters: "Ch. 733 – 946", vibe: "Demigod ascension & hidden conspiracies", spoilerTip: "Raise your Spoiler Shield to Mid-Story once you reach Ch. 700.", pacingLevel: 4, pacingLabel: "High Stakes" },
+  { vol: 4, title: "Vol. 4: Undying", chapters: "Ch. 733 – 946", vibe: "Demigod ascension & hidden conspiracies", spoilerTip: "Watch royal and orthodox church schemes collide around Ch. 700.", pacingLevel: 4, pacingLabel: "High Stakes" },
   { vol: 5, title: "Vol. 5: Red Priest", chapters: "Ch. 947 – 1150", vibe: "Continental war & Angel-level chess", spoilerTip: "Royal conspiracies converge into brutal warfare.", pacingLevel: 5, pacingLabel: "War Climax" },
   { vol: 6, title: "Vol. 6: Lightseeker", chapters: "Ch. 1151 – 1266", vibe: "Forsaken Land of the Gods & Chernobyl truth", spoilerTip: "Huge Epoch truths drop here—best experienced blind.", pacingLevel: 4, pacingLabel: "Lore Bombshell" },
   { vol: 7, title: "Vol. 7: The Hanged Man", chapters: "Ch. 1267 – 1353", vibe: "Sequence 1 rituals & Outer Cosmos dread", spoilerTip: "Every faction races before the Astral Barrier fails.", pacingLevel: 5, pacingLabel: "Breakneck Race" },

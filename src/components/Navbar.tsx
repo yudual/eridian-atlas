@@ -9,31 +9,24 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { BrandMark } from "@/components/BrandMark";
 import { ExhibitionSwitcher } from "@/components/ExhibitionSwitcher";
-import { ReadingProgressBar, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import {
+  ReadingProgressBar,
+  SPRING_SNAPPY,
+} from "@/components/MotionPrimitives";
 import { SearchModal } from "@/components/SearchModal";
-import { dispatchHashJump } from "@/lib/focusBus";
+import { getNovelByPathname } from "@/data/catalog";
+import {
+  OPEN_SEARCH_EVENT,
+  TAB_SYNC_EVENT_NAME,
+  dispatchHashJump,
+} from "@/lib/focusBus";
 
-interface ChapterNavItem {
-  id: string;
-  label: string;
-  zhLabel: string;
-}
-
-const LOTM_CHAPTERS: ChapterNavItem[] = [
-  { id: "overview", label: "Overview", zhLabel: "概览" },
-  { id: "pathways", label: "Pathways", zhLabel: "22途径" },
-  { id: "sefirot", label: "Sefirot", zhLabel: "九大源质" },
-  { id: "epochs", label: "Epochs", zhLabel: "五纪元" },
-  { id: "tarot-club", label: "Tarot Club", zhLabel: "塔罗会" },
-  { id: "culture", label: "Culture", zhLabel: "圈内文化" },
-];
-
-const RI_CHAPTERS: ChapterNavItem[] = [
-  { id: "overview", label: "Overview", zhLabel: "概览" },
-  { id: "nine-ranks", label: "Nine Ranks", zhLabel: "一至九转" },
-  { id: "gu-system", label: "Gu & Paths", zhLabel: "名蛊杀招" },
-  { id: "fang-yuan", label: "Fang Yuan", zhLabel: "方源与诗词" },
-  { id: "culture", label: "Culture", zhLabel: "读者文化" },
+const PRIMARY_NAV_ITEMS: { href: string; en: string; zh: string }[] = [
+  { href: "/", en: "Gallery", zh: "主展厅" },
+  { href: "/exhibitions", en: "Exhibitions", zh: "全部展厅" },
+  { href: "/guides", en: "Lore Guides", zh: "深度导读" },
+  { href: "/about", en: "About", zh: "关于我们" },
+  { href: "/contact", en: "Contact", zh: "投稿交流" },
 ];
 
 export function Navbar() {
@@ -45,10 +38,9 @@ export function Navbar() {
 
   const mobileNavRef = useRef<HTMLDivElement>(null);
 
-  const isLotm = pathname?.startsWith("/novels/lord-of-the-mysteries");
-  const isRi = pathname?.startsWith("/novels/reverend-insanity");
-
-  const chapters = isLotm ? LOTM_CHAPTERS : isRi ? RI_CHAPTERS : [];
+  const activeNovel = getNovelByPathname(pathname);
+  const isCinnabar = activeNovel?.theme === "cinnabar";
+  const chapters = activeNovel?.chapters ?? [];
 
   useEffect(() => {
     const navEl = mobileNavRef.current;
@@ -81,16 +73,21 @@ export function Navbar() {
         e.key === "/" &&
         !searchOpen &&
         document.activeElement?.tagName !== "INPUT" &&
-        document.activeElement?.tagName !== "TEXTAREA"
+        document.activeElement?.tagName !== "TEXTAREA" &&
+        document.activeElement?.tagName !== "SELECT"
       ) {
         e.preventDefault();
         setSearchOpen(true);
       }
     };
 
+    const handleOpenSearch = () => setSearchOpen(true);
+
     document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener(OPEN_SEARCH_EVENT, handleOpenSearch);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener(OPEN_SEARCH_EVENT, handleOpenSearch);
     };
   }, [searchOpen]);
 
@@ -98,23 +95,39 @@ export function Navbar() {
     if (chapters.length === 0) return;
 
     let ticking = false;
+    let syncTimer: number | null = null;
 
     const updateActiveSection = () => {
       ticking = false;
+      const mounted = chapters.filter((ch) => {
+        const el = document.getElementById(ch.id);
+        return Boolean(el && el.offsetParent !== null);
+      });
+      if (mounted.length === 0) return;
+
       const nearBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 40;
       if (nearBottom) {
-        setActiveId(chapters[chapters.length - 1].id);
+        setActiveId(mounted[mounted.length - 1].id);
         return;
       }
 
-      let current = chapters[0].id;
-      for (const ch of chapters) {
+      const headerH =
+        document.querySelector("header")?.getBoundingClientRect().height ?? 64;
+      const barH =
+        (
+          document.getElementById("lotm-workspace-bar") ??
+          document.getElementById("ri-workspace-bar")
+        )?.getBoundingClientRect().height ?? 0;
+      const threshold = headerH + barH + 40;
+
+      let current = mounted[0].id;
+      for (const ch of mounted) {
         const el = document.getElementById(ch.id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= 140) {
+        if (rect.top <= threshold) {
           current = ch.id;
         }
       }
@@ -128,9 +141,28 @@ export function Navbar() {
       }
     };
 
+    const onTabChanged = (ev: Event) => {
+      const custom = ev as CustomEvent<{ chapterId?: string }>;
+      const chapterId = custom.detail?.chapterId;
+      if (chapterId && chapters.some((ch) => ch.id === chapterId)) {
+        setActiveId(chapterId);
+      }
+      if (syncTimer !== null) {
+        window.clearTimeout(syncTimer);
+      }
+      syncTimer = window.setTimeout(updateActiveSection, 260);
+    };
+
     updateActiveSection();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener(TAB_SYNC_EVENT_NAME, onTabChanged);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(TAB_SYNC_EVENT_NAME, onTabChanged);
+      if (syncTimer !== null) {
+        window.clearTimeout(syncTimer);
+      }
+    };
   }, [pathname, chapters]);
 
   return (
@@ -143,11 +175,11 @@ export function Navbar() {
               href="/"
               aria-label="MERIDIAN Home"
               className={`group flex shrink-0 items-center gap-2 font-cinzel text-[15px] font-semibold tracking-[0.22em] text-ink transition ${
-                isRi ? "hover:text-cinnabar" : "hover:text-gold"
+                isCinnabar ? "hover:text-cinnabar" : "hover:text-gold"
               }`}
             >
               <BrandMark
-                theme={isRi ? "cinnabar" : "gold"}
+                theme={isCinnabar ? "cinnabar" : "gold"}
                 size="sm"
                 className="transition-transform duration-300 group-hover:rotate-12"
               />
@@ -156,15 +188,11 @@ export function Navbar() {
 
             <span className="hidden h-4 w-px bg-line/15 sm:inline-block" />
 
-            <ExhibitionSwitcher
-              pathname={pathname}
-              isLotm={Boolean(isLotm)}
-              isRi={Boolean(isRi)}
-            />
+            <ExhibitionSwitcher pathname={pathname} />
           </div>
 
-          {/* Control 2: Chapter Index (Desktop) with sliding underline */}
-          {chapters.length > 0 && (
+          {/* Control 2: Chapter Index (Exhibition routes) or Fixed 5-Link Primary Nav */}
+          {chapters.length > 0 ? (
             <nav
               aria-label="Exhibition Sections"
               className="hidden items-center gap-4 xl:flex"
@@ -182,7 +210,7 @@ export function Navbar() {
                     }}
                     className={`relative pb-1.5 text-[13px] font-medium tracking-wide transition ${
                       active
-                        ? isRi
+                        ? isCinnabar
                           ? "text-cinnabar"
                           : "text-gold"
                         : "text-ink-muted hover:text-ink"
@@ -194,11 +222,41 @@ export function Navbar() {
                         layoutId="desktop-chapter-underline"
                         transition={SPRING_SNAPPY}
                         className={`absolute inset-x-0 bottom-0 h-[2px] rounded-full ${
-                          isRi ? "bg-cinnabar" : "bg-gold"
+                          isCinnabar ? "bg-cinnabar" : "bg-gold"
                         }`}
                       />
                     )}
                   </a>
+                );
+              })}
+            </nav>
+          ) : (
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden items-center gap-5 lg:flex"
+            >
+              {PRIMARY_NAV_ITEMS.map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : Boolean(pathname?.startsWith(item.href));
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`relative pb-1 text-[13px] font-medium tracking-wide transition ${
+                      active ? "text-gold" : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {t(item.en, item.zh)}
+                    {active && (
+                      <m.span
+                        layoutId="desktop-primary-underline"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-gold"
+                      />
+                    )}
+                  </Link>
                 );
               })}
             </nav>
@@ -280,7 +338,7 @@ export function Navbar() {
                     }}
                     className={`relative shrink-0 rounded-full px-3 py-1 text-[13px] font-medium transition ${
                       active
-                        ? isRi
+                        ? isCinnabar
                           ? "text-cinnabar"
                           : "text-gold"
                         : "text-ink-muted hover:text-ink"
@@ -291,7 +349,7 @@ export function Navbar() {
                         layoutId="mobile-chapter-pill"
                         transition={SPRING_SNAPPY}
                         className={`absolute inset-0 rounded-full border ${
-                          isRi
+                          isCinnabar
                             ? "border-cinnabar/45 bg-cinnabar/12"
                             : "border-gold/45 bg-gold/12"
                         }`}
@@ -312,14 +370,14 @@ export function Navbar() {
         )}
 
         {chapters.length > 0 && (
-          <ReadingProgressBar theme={isRi ? "cinnabar" : "gold"} />
+          <ReadingProgressBar theme={isCinnabar ? "cinnabar" : "gold"} />
         )}
       </header>
 
       <SearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
-        theme={isRi ? "cinnabar" : "gold"}
+        theme={isCinnabar ? "cinnabar" : "gold"}
       />
     </>
   );

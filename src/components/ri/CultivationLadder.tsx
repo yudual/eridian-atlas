@@ -5,7 +5,6 @@ import { AnimatePresence, m } from "motion/react";
 import { Crown, Flame, ShieldAlert, Sparkles } from "lucide-react";
 import { APERTURE_GRADES, GU_RANKS, VENERABLES } from "@/data/ri";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import { CinnabarSealStamp, VenerableSealSvg } from "@/components/ri/RiArtwork";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
@@ -441,17 +440,11 @@ export function CultivationLadder() {
                         </div>
                       </div>
                       <div className="mt-3">
-                        <SpoilerGate
-                          requiredLevel="mid"
-                          theme="ri"
-                          label={t("Venerable Lore", "尊者平生剧透")}
-                        >
-                          <p className="text-sm leading-relaxed text-ink-secondary">
-                            {lang === "zh" && vZh
-                              ? vZh.signature
-                              : activeVenerable.signature}
-                          </p>
-                        </SpoilerGate>
+                        <p className="text-sm leading-relaxed text-ink-secondary">
+                          {lang === "zh" && vZh
+                            ? vZh.signature
+                            : activeVenerable.signature}
+                        </p>
                       </div>
                     </m.div>
                   </AnimatePresence>

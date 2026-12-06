@@ -5,9 +5,13 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { useLanguage } from "@/context/LanguageContext";
+import { getFeaturedNovels, getLiveNovels } from "@/data/catalog";
+import { CONTACT_EMAIL } from "@/lib/seo";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const featured = getFeaturedNovels(3);
+  const totalLive = getLiveNovels().length;
 
   return (
     <footer className="border-t border-line/10 bg-stage/60 text-sm text-ink-secondary">
@@ -21,14 +25,14 @@ export function Footer() {
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-secondary">
               {t(
                 "An interactive visual atlas of Chinese web fiction—translating complex cultivation systems and pathways into spoiler-safe diagrams.",
-                "中国网文交互式设定图鉴——用零剧透的可视化图表与书友视角，呈现《诡秘之主》《蛊真人》等作品的庞大世界观。"
+                "中国网文交互式设定图鉴——用零剧透的可视化图表与深度导读，呈现经典东方长篇的庞大世界观。"
               )}
             </p>
           </div>
 
           <div>
             <div className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-              {t("Exhibitions", "交互展厅")}
+              {t("Explore", "展厅与导读")}
             </div>
             <ul className="mt-3.5 space-y-2 text-sm">
               <li>
@@ -41,28 +45,63 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/novels/lord-of-the-mysteries"
+                  href="/exhibitions"
                   className="inline-block py-0.5 text-ink-secondary transition hover:text-gold"
                 >
-                  {t("Lord of the Mysteries", "诡秘之主 · 22途径与源质")}
+                  {t("All Exhibitions", "全部作品展厅")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/novels/reverend-insanity"
-                  className="inline-block py-0.5 text-ink-secondary transition hover:text-cinnabar"
+                  href="/guides"
+                  className="inline-block py-0.5 text-ink-secondary transition hover:text-gold"
                 >
-                  {t("Reverend Insanity", "蛊真人 · 九转与五域")}
+                  {t("Lore Guides & Essays", "深度导读文章")}
                 </Link>
               </li>
+              {featured.map((novel) => (
+                <li key={novel.id}>
+                  <Link
+                    href={novel.href ?? "/exhibitions"}
+                    className={`inline-block py-0.5 text-ink-secondary transition ${
+                      novel.theme === "cinnabar"
+                        ? "hover:text-cinnabar"
+                        : "hover:text-gold"
+                    }`}
+                  >
+                    {lang === "zh" ? novel.zhTitle : novel.title}
+                  </Link>
+                </li>
+              ))}
+              {totalLive > featured.length && (
+                <li>
+                  <Link
+                    href="/exhibitions"
+                    className="inline-block py-0.5 text-xs font-semibold text-gold hover:underline"
+                  >
+                    {t(
+                      `View all ${totalLive} exhibits →`,
+                      `查看全部 ${totalLive} 座展厅 →`
+                    )}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
           <div>
             <div className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-              {t("Exchange & Legal", "交流与声明")}
+              {t("About & Legal", "关于与声明")}
             </div>
             <ul className="mt-3.5 space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/about"
+                  className="inline-block py-0.5 text-ink-secondary transition hover:text-gold"
+                >
+                  {t("About MERIDIAN", "关于我们")}
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/contact"
@@ -100,11 +139,11 @@ export function Footer() {
             )}
           </p>
           <a
-            href="mailto:368685189@qq.com"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line/15 bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink-secondary transition hover:border-gold/50 hover:text-ink"
           >
             <Mail className="h-3.5 w-3.5 text-gold" />
-            <span>368685189@qq.com</span>
+            <span>{CONTACT_EMAIL}</span>
           </a>
         </div>
       </div>

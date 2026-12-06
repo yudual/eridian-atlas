@@ -10,8 +10,15 @@ export interface FocusPayload {
 
 const EVENT_NAME = "meridian:focus";
 export const TAB_EVENT_NAME = "meridian:navigate-hash";
+export const TAB_SYNC_EVENT_NAME = "meridian:tab-changed";
+export const OPEN_SEARCH_EVENT = "meridian:open-search";
 
 let lastFocus: { payload: FocusPayload; ts: number } | null = null;
+
+export function dispatchOpenSearch() {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(OPEN_SEARCH_EVENT));
+}
 
 export function dispatchFocus(payload: FocusPayload) {
   lastFocus = { payload, ts: Date.now() };
@@ -27,6 +34,32 @@ export function dispatchHashJump(hash: string) {
       detail: { hash: cleanHash },
     })
   );
+}
+
+export function dispatchTabChanged(chapterId?: string) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent<{ chapterId?: string }>(TAB_SYNC_EVENT_NAME, {
+      detail: { chapterId },
+    })
+  );
+}
+
+export function scrollToExhibitionTarget(
+  targetId: string,
+  barId: string,
+  isWorkspaceTop: boolean
+): boolean {
+  if (typeof window === "undefined" || typeof document === "undefined") return false;
+  const el = document.getElementById(targetId);
+  if (!el) return false;
+
+  const headerH = document.querySelector("header")?.getBoundingClientRect().height ?? 64;
+  const barH = document.getElementById(barId)?.getBoundingClientRect().height ?? 54;
+  const offset = isWorkspaceTop ? headerH : headerH + barH + 8;
+  const targetTop = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - offset));
+  window.scrollTo({ top: targetTop, behavior: "smooth" });
+  return true;
 }
 
 export function pulseSectionHighlight(elementId: string) {

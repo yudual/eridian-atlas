@@ -11,8 +11,6 @@ import {
   EASE_EDITORIAL,
   Reveal,
 } from "@/components/MotionPrimitives";
-import { SpoilerGate } from "@/components/SpoilerGate";
-import { SpoilerBanner } from "@/components/SpoilerBanner";
 import { useLanguage } from "@/context/LanguageContext";
 import { dispatchHashJump } from "@/lib/focusBus";
 import { LOTM_CORE_RULES_ZH } from "@/data/zh-lore";
@@ -336,7 +334,6 @@ export function LotmHeroBanner() {
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-gold">
                 {t("Exhibit 01 · Cuttlefish", "01 号展厅 · 爱潜水的乌贼")}
               </div>
-              <SpoilerBanner theme="lotm" />
             </div>
 
             <h1 className="mt-5 font-cinzel text-3xl font-bold leading-[1.15] tracking-wide text-ink sm:text-5xl lg:text-6xl">
@@ -414,8 +411,12 @@ export function LotmHeroBanner() {
 
               <div className="relative h-56 w-full overflow-hidden sm:h-64">
                 <img
-                  src="/images/art/lotm-hero.png"
+                  src="/images/art/lotm-hero.webp"
                   alt={t("Sefirah Castle above the Grey Fog", "灰雾之上的源堡与绯红之月")}
+                  width={1376}
+                  height={768}
+                  decoding="async"
+                  fetchPriority="high"
                   className="h-full w-full object-cover"
                 />
                 <div
@@ -525,7 +526,7 @@ export function LotmOverviewContent() {
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
             <span>{t("Story at a Glance · 4 Acts", "全书四幕剧情总览")}</span>
             <span className="text-gold">
-              {t("Acts III–IV Shielded", "第 3–4 幕默认防剧透")}
+              {t("Vol. 1 → Vol. 8", "第一卷 → 第八卷")}
             </span>
           </div>
           <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
@@ -542,14 +543,9 @@ export function LotmOverviewContent() {
                   {t(item.title, item.zhTitle)}
                 </div>
                 <div className="mt-2.5">
-                  <SpoilerGate
-                    requiredLevel={item.spoiler}
-                    label={`${t(item.act, item.zhAct)} ${t("Plot", "剧情")}`}
-                  >
-                    <p className="text-sm leading-relaxed text-ink-secondary">
-                      {t(item.desc, item.zhDesc)}
-                    </p>
-                  </SpoilerGate>
+                  <p className="text-sm leading-relaxed text-ink-secondary">
+                    {t(item.desc, item.zhDesc)}
+                  </p>
                 </div>
               </div>
             ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, m } from "motion/react";
+import { m } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { RiHeroBanner, RiOverviewContent } from "@/components/ri/RiHero";
 import { CultivationLadder } from "@/components/ri/CultivationLadder";
@@ -9,9 +9,15 @@ import { GuCombatSystem } from "@/components/ri/GuCombatSystem";
 import { FangYuanDossier } from "@/components/ri/FangYuanDossier";
 import { NextExhibitionBanner } from "@/components/NextExhibitionBanner";
 import { AdSlot } from "@/components/AdSlot";
-import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import { SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
-import { FocusPayload, TAB_EVENT_NAME, pulseSectionHighlight } from "@/lib/focusBus";
+import {
+  FocusPayload,
+  TAB_EVENT_NAME,
+  dispatchTabChanged,
+  pulseSectionHighlight,
+  scrollToExhibitionTarget,
+} from "@/lib/focusBus";
 
 type RiTabId = "overview" | "ranks" | "combat" | "world";
 
@@ -21,6 +27,13 @@ const RI_TABS: { id: RiTabId; en: string; zh: string }[] = [
   { id: "combat", en: "03 · Gu & Combat Lab", zh: "03 · 名蛊与战力" },
   { id: "world", en: "04 · Fang Yuan & World", zh: "04 · 方源与五域" },
 ];
+
+const TAB_DEFAULT_CHAPTER: Record<RiTabId, string> = {
+  overview: "overview",
+  ranks: "nine-ranks",
+  combat: "gu-system",
+  world: "fang-yuan",
+};
 
 const HASH_TO_TAB: Record<string, RiTabId> = {
   overview: "overview",
@@ -45,20 +58,46 @@ const FOCUS_TO_TAB: Record<string, { tab: RiTabId; elementId: string }> = {
 export function RiExhibitionShell() {
   const { lang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<RiTabId>("overview");
+  const [scrollReq, setScrollReq] = useState<{
+    targetId: string;
+    isWorkspaceTop: boolean;
+    highlightId?: string;
+    nonce: number;
+  } | null>(null);
 
   const jumpToTabAndElement = useCallback((tab: RiTabId, elementId?: string) => {
     setActiveTab(tab);
-    window.setTimeout(() => {
-      const targetId = elementId && elementId !== "overview" ? elementId : "ri-workspace-bar";
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        if (elementId && elementId !== "overview") {
-          pulseSectionHighlight(elementId);
-        }
-      }
-    }, 85);
+    const isTop = !elementId || elementId === "overview";
+    setScrollReq({
+      targetId: isTop ? "ri-workspace-top" : elementId,
+      isWorkspaceTop: isTop,
+      highlightId: isTop ? undefined : elementId,
+      nonce: Date.now() + Math.random(),
+    });
+    dispatchTabChanged(elementId || TAB_DEFAULT_CHAPTER[tab]);
   }, []);
+
+  useEffect(() => {
+    if (!scrollReq) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        const scrolled = scrollToExhibitionTarget(
+          scrollReq.targetId,
+          "ri-workspace-bar",
+          scrollReq.isWorkspaceTop
+        );
+        if (scrolled && scrollReq.highlightId) {
+          pulseSectionHighlight(scrollReq.highlightId);
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [activeTab, scrollReq]);
 
   useEffect(() => {
     try {
@@ -112,25 +151,28 @@ export function RiExhibitionShell() {
       <RiHeroBanner />
 
       {/* Sticky 4-Tab Exhibition Workspace Bar */}
+      <div id="ri-workspace-top" aria-hidden="true" className="h-0" />
       <div
         id="ri-workspace-bar"
-        className="sticky top-16 z-30 border-b border-line/12 bg-canvas/95 backdrop-blur-md"
+        className="sticky top-[109px] z-30 border-b border-line/12 bg-canvas/95 backdrop-blur-md xl:top-16"
       >
         <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-6">
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+          <div
+            role="tablist"
+            aria-label={t("Reverend Insanity Exhibit Sections", "蛊真人展区切换")}
+            className="no-scrollbar flex items-center gap-1.5 overflow-x-auto"
+          >
             {RI_TABS.map((tab) => {
               const active = tab.id === activeTab;
               return (
                 <button
                   key={tab.id}
+                  id={`ri-tab-${tab.id}`}
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls={`ri-panel-${tab.id}`}
                   type="button"
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    const bar = document.getElementById("ri-workspace-bar");
-                    if (bar && bar.getBoundingClientRect().top < 64) {
-                      bar.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }
-                  }}
+                  onClick={() => jumpToTabAndElement(tab.id)}
                   className={`relative shrink-0 rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition sm:text-[13px] ${
                     active ? "text-ink" : "text-ink-muted hover:text-ink"
                   }`}
@@ -150,39 +192,55 @@ export function RiExhibitionShell() {
         </div>
       </div>
 
-      {/* Tab Content */}
-      <AnimatePresence mode="wait">
-        <m.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+      {/* Persistent Tab Panels (all 4 mounted in static HTML for SEO & AdSense crawlability) */}
+      <div>
+        <div
+          role="tabpanel"
+          id="ri-panel-overview"
+          aria-labelledby="ri-tab-overview"
+          hidden={activeTab !== "overview"}
+          className={activeTab === "overview" ? "block" : "hidden"}
         >
-          {activeTab === "overview" && <RiOverviewContent />}
+          <RiOverviewContent />
+        </div>
 
+        <div
+          role="tabpanel"
+          id="ri-panel-ranks"
+          aria-labelledby="ri-tab-ranks"
+          hidden={activeTab !== "ranks"}
+          className={activeTab === "ranks" ? "block" : "hidden"}
+        >
+          <CultivationLadder />
           {activeTab === "ranks" && (
-            <>
-              <CultivationLadder />
-              <AdSlot slotLabel="In-Content Exhibition Ad Slot — Reverend Insanity Cultivation Guide" />
-            </>
+            <AdSlot slotLabel="In-Content Exhibition Ad Slot — Reverend Insanity Cultivation Guide" />
           )}
+        </div>
 
+        <div
+          role="tabpanel"
+          id="ri-panel-combat"
+          aria-labelledby="ri-tab-combat"
+          hidden={activeTab !== "combat"}
+          className={activeTab === "combat" ? "block" : "hidden"}
+        >
+          <GuCombatSystem />
           {activeTab === "combat" && (
-            <>
-              <GuCombatSystem />
-              <AdSlot slotLabel="In-Content Exhibition Ad Slot — Gu Worms & Killer Moves" />
-            </>
+            <AdSlot slotLabel="In-Content Exhibition Ad Slot — Gu Worms & Killer Moves" />
           )}
+        </div>
 
-          {activeTab === "world" && (
-            <>
-              <FangYuanDossier />
-              <NextExhibitionBanner target="lotm" />
-            </>
-          )}
-        </m.div>
-      </AnimatePresence>
+        <div
+          role="tabpanel"
+          id="ri-panel-world"
+          aria-labelledby="ri-tab-world"
+          hidden={activeTab !== "world"}
+          className={activeTab === "world" ? "block" : "hidden"}
+        >
+          <FangYuanDossier />
+          <NextExhibitionBanner target="lotm" />
+        </div>
+      </div>
 
       {/* Bottom Next-Tab Bar for Tabs 1–3 */}
       {nextTab && (

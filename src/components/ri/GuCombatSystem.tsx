@@ -9,17 +9,16 @@ import {
   ICONIC_GU_WORMS,
 } from "@/data/ri";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import { CinnabarSealStamp } from "@/components/ri/RiArtwork";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 
 const GU_ART_IMAGES: Record<string, string> = {
-  cicada: "/images/art/gu-cicada.png",
-  "fixed-immortal-travel": "/images/art/gu-fixed-travel.png",
-  perseverance: "/images/art/gu-perseverance.png",
-  "sovereign-fetus": "/images/art/gu-sovereign.png",
-  "fate-gu": "/images/art/gu-fate.png",
+  cicada: "/images/art/gu-cicada.webp",
+  "fixed-immortal-travel": "/images/art/gu-fixed-travel.webp",
+  perseverance: "/images/art/gu-perseverance.webp",
+  "sovereign-fetus": "/images/art/gu-sovereign.webp",
+  "fate-gu": "/images/art/gu-fate.webp",
 };
 
 const ATTAINMENT_SHORT_EN: Record<number, string> = {
@@ -153,6 +152,10 @@ export function GuCombatSystem() {
                 <img
                   src={GU_ART_IMAGES[activeGu.id] ?? GU_ART_IMAGES.cicada}
                   alt={lang === "zh" ? activeGu.zhName : activeGu.name}
+                  width={768}
+                  height={768}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
                 <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-3 w-3 border-l border-t border-gold/55" />
@@ -235,23 +238,14 @@ export function GuCombatSystem() {
                 </p>
 
                 <div className="mt-4">
-                  <SpoilerGate
-                    requiredLevel={activeGu.spoilerLevel}
-                    theme="ri"
-                    label={t(
-                      `${activeGu.name} Moment`,
-                      `${activeGu.zhName}高光名场面`
-                    )}
-                  >
-                    <div className="rounded-xl border border-line/12 bg-stage/70 p-4">
-                      <div className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
-                        {t("Defining Moment", "名场面档案")}
-                      </div>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-                        {lang === "zh" ? activeGu.zhIconicScene : activeGu.iconicScene}
-                      </p>
+                  <div className="rounded-xl border border-line/12 bg-stage/70 p-4">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-cinnabar">
+                      {t("Defining Moment", "名场面档案")}
                     </div>
-                  </SpoilerGate>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+                      {lang === "zh" ? activeGu.zhIconicScene : activeGu.iconicScene}
+                    </p>
+                  </div>
                 </div>
               </m.div>
             </AnimatePresence>

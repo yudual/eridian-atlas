@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, m } from "motion/react";
+import { m } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { LotmHeroBanner, LotmOverviewContent } from "@/components/lotm/LotmHero";
 import { PathwaySanctuary } from "@/components/lotm/PathwaySanctuary";
@@ -12,9 +12,15 @@ import { TarotTable } from "@/components/lotm/TarotTable";
 import { CultureSection } from "@/components/lotm/CultureSection";
 import { NextExhibitionBanner } from "@/components/NextExhibitionBanner";
 import { AdSlot } from "@/components/AdSlot";
-import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import { SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
-import { FocusPayload, TAB_EVENT_NAME, pulseSectionHighlight } from "@/lib/focusBus";
+import {
+  FocusPayload,
+  TAB_EVENT_NAME,
+  dispatchTabChanged,
+  pulseSectionHighlight,
+  scrollToExhibitionTarget,
+} from "@/lib/focusBus";
 
 type LotmTabId = "overview" | "pathways" | "cosmos" | "cast";
 
@@ -24,6 +30,13 @@ const LOTM_TABS: { id: LotmTabId; en: string; zh: string }[] = [
   { id: "cosmos", en: "03 · Sefirot & Epochs", zh: "03 · 源质与五纪元" },
   { id: "cast", en: "04 · Tarot & Culture", zh: "04 · 塔罗会与文化" },
 ];
+
+const TAB_DEFAULT_CHAPTER: Record<LotmTabId, string> = {
+  overview: "overview",
+  pathways: "pathways",
+  cosmos: "sefirot",
+  cast: "tarot-club",
+};
 
 const HASH_TO_TAB: Record<string, LotmTabId> = {
   overview: "overview",
@@ -48,20 +61,48 @@ const FOCUS_TO_TAB: Record<string, { tab: LotmTabId; elementId: string }> = {
 export function LotmExhibitionShell() {
   const { lang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<LotmTabId>("overview");
+  const [scrollReq, setScrollReq] = useState<{
+    targetId: string;
+    isWorkspaceTop: boolean;
+    highlightId?: string;
+    nonce: number;
+  } | null>(null);
 
   const jumpToTabAndElement = useCallback((tab: LotmTabId, elementId?: string) => {
     setActiveTab(tab);
-    window.setTimeout(() => {
-      const targetId = elementId && elementId !== "overview" ? elementId : "lotm-workspace-bar";
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        if (elementId && elementId !== "overview") {
-          pulseSectionHighlight(elementId);
-        }
-      }
-    }, 85);
+    const isTop = !elementId || elementId === "overview";
+    setScrollReq({
+      targetId: isTop ? "lotm-workspace-top" : elementId,
+      isWorkspaceTop: isTop,
+      highlightId: isTop ? undefined : elementId,
+      nonce: Date.now() + Math.random(),
+    });
+    dispatchTabChanged(
+      elementId && elementId !== "pathway-quiz" ? elementId : TAB_DEFAULT_CHAPTER[tab]
+    );
   }, []);
+
+  useEffect(() => {
+    if (!scrollReq) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        const scrolled = scrollToExhibitionTarget(
+          scrollReq.targetId,
+          "lotm-workspace-bar",
+          scrollReq.isWorkspaceTop
+        );
+        if (scrolled && scrollReq.highlightId) {
+          pulseSectionHighlight(scrollReq.highlightId);
+        }
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
+  }, [activeTab, scrollReq]);
 
   useEffect(() => {
     // Sync initial URL hash or focusSection query parameter
@@ -116,25 +157,28 @@ export function LotmExhibitionShell() {
       <LotmHeroBanner />
 
       {/* Sticky 4-Tab Exhibition Workspace Bar */}
+      <div id="lotm-workspace-top" aria-hidden="true" className="h-0" />
       <div
         id="lotm-workspace-bar"
-        className="sticky top-16 z-30 border-b border-line/12 bg-canvas/95 backdrop-blur-md"
+        className="sticky top-[109px] z-30 border-b border-line/12 bg-canvas/95 backdrop-blur-md xl:top-16"
       >
         <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-6">
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+          <div
+            role="tablist"
+            aria-label={t("Lord of the Mysteries Exhibit Sections", "诡秘之主展区切换")}
+            className="no-scrollbar flex items-center gap-1.5 overflow-x-auto"
+          >
             {LOTM_TABS.map((tab) => {
               const active = tab.id === activeTab;
               return (
                 <button
                   key={tab.id}
+                  id={`lotm-tab-${tab.id}`}
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls={`lotm-panel-${tab.id}`}
                   type="button"
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    const bar = document.getElementById("lotm-workspace-bar");
-                    if (bar && bar.getBoundingClientRect().top < 64) {
-                      bar.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }
-                  }}
+                  onClick={() => jumpToTabAndElement(tab.id)}
                   className={`relative shrink-0 rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition sm:text-[13px] ${
                     active ? "text-ink" : "text-ink-muted hover:text-ink"
                   }`}
@@ -154,42 +198,58 @@ export function LotmExhibitionShell() {
         </div>
       </div>
 
-      {/* Tab Content */}
-      <AnimatePresence mode="wait">
-        <m.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+      {/* Persistent Tab Panels (all 4 mounted in static HTML for SEO & AdSense crawlability) */}
+      <div>
+        <div
+          role="tabpanel"
+          id="lotm-panel-overview"
+          aria-labelledby="lotm-tab-overview"
+          hidden={activeTab !== "overview"}
+          className={activeTab === "overview" ? "block" : "hidden"}
         >
-          {activeTab === "overview" && <LotmOverviewContent />}
+          <LotmOverviewContent />
+        </div>
 
+        <div
+          role="tabpanel"
+          id="lotm-panel-pathways"
+          aria-labelledby="lotm-tab-pathways"
+          hidden={activeTab !== "pathways"}
+          className={activeTab === "pathways" ? "block" : "hidden"}
+        >
+          <PathwaySanctuary />
+          <PathwayQuiz />
           {activeTab === "pathways" && (
-            <>
-              <PathwaySanctuary />
-              <PathwayQuiz />
-              <AdSlot slotLabel="In-Content Exhibition Ad Slot — Lord of the Mysteries Lore Guide" />
-            </>
+            <AdSlot slotLabel="In-Content Exhibition Ad Slot — Lord of the Mysteries Lore Guide" />
           )}
+        </div>
 
+        <div
+          role="tabpanel"
+          id="lotm-panel-cosmos"
+          aria-labelledby="lotm-tab-cosmos"
+          hidden={activeTab !== "cosmos"}
+          className={activeTab === "cosmos" ? "block" : "hidden"}
+        >
+          <SefirotGallery />
+          <EpochStratigraphy />
           {activeTab === "cosmos" && (
-            <>
-              <SefirotGallery />
-              <EpochStratigraphy />
-              <AdSlot slotLabel="In-Content Exhibition Ad Slot — Sefirot & Epochs Atlas" />
-            </>
+            <AdSlot slotLabel="In-Content Exhibition Ad Slot — Sefirot & Epochs Atlas" />
           )}
+        </div>
 
-          {activeTab === "cast" && (
-            <>
-              <TarotTable />
-              <CultureSection />
-              <NextExhibitionBanner target="ri" />
-            </>
-          )}
-        </m.div>
-      </AnimatePresence>
+        <div
+          role="tabpanel"
+          id="lotm-panel-cast"
+          aria-labelledby="lotm-tab-cast"
+          hidden={activeTab !== "cast"}
+          className={activeTab === "cast" ? "block" : "hidden"}
+        >
+          <TarotTable />
+          <CultureSection />
+          <NextExhibitionBanner target="ri" />
+        </div>
+      </div>
 
       {/* Bottom Next-Tab Bar for Tabs 1–3 */}
       {nextTab && (

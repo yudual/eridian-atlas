@@ -12,7 +12,6 @@ import {
 import { PATHWAYS, SEFIROT, SequenceTier } from "@/data/lotm";
 import { AnalogyCard } from "@/components/AnalogyCard";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import {
@@ -815,22 +814,12 @@ export function PathwaySanctuary() {
                         )}
                         <div className="mt-3.5 border-t border-line/12 pt-3 text-sm text-ink-muted">
                           {t("Representative:", "代表人物：")}{" "}
-                          <SpoilerGate
-                            requiredLevel={seqObj.characterSpoiler}
-                            inline
-                            label={
-                              seqObj.characterSpoiler === "mid"
-                                ? t("Mid Lore", "中期剧透")
-                                : t("Late Lore", "后期剧透")
-                            }
-                          >
-                            <span className="font-semibold text-ink">
-                              {lang === "zh"
-                                ? LOTM_CHARACTERS_ZH[seqObj.notableCharacter] ??
-                                  seqObj.notableCharacter
-                                : seqObj.notableCharacter}
-                            </span>
-                          </SpoilerGate>
+                          <span className="font-semibold text-ink">
+                            {lang === "zh"
+                              ? LOTM_CHARACTERS_ZH[seqObj.notableCharacter] ??
+                                seqObj.notableCharacter
+                              : seqObj.notableCharacter}
+                          </span>
                         </div>
                       </m.div>
                     </AnimatePresence>

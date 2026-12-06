@@ -2,7 +2,6 @@
 
 import React, { useMemo } from "react";
 import { RELATIONSHIP_EDGES, RELATIONSHIP_NODES } from "@/data/lotm";
-import { SpoilerGate } from "@/components/SpoilerGate";
 import { useLanguage } from "@/context/LanguageContext";
 import { LOTM_REL_EDGE_ZH, LOTM_REL_NODES_ZH } from "@/data/zh-lore";
 
@@ -239,14 +238,9 @@ export function RelationshipMap({
                 </div>
 
                 <div className="mt-4">
-                  <SpoilerGate
-                    requiredLevel={activeNode.spoilerLevel}
-                    label={t(`${activeNode.name} Bond`, `${activeNode.zhName}关系剧透`)}
-                  >
-                    <div className="rounded-xl border border-line/10 bg-stage/65 p-4 text-[15px] leading-relaxed text-ink-secondary">
-                      {lang === "zh" && nodeZh ? nodeZh.summary : activeNode.summary}
-                    </div>
-                  </SpoilerGate>
+                  <div className="rounded-xl border border-line/10 bg-stage/65 p-4 text-[15px] leading-relaxed text-ink-secondary">
+                    {lang === "zh" && nodeZh ? nodeZh.summary : activeNode.summary}
+                  </div>
                 </div>
               </div>
 
