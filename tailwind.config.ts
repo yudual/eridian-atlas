@@ -6,6 +6,7 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -37,6 +38,13 @@ const config: Config = {
         jade: {
           DEFAULT: "rgb(var(--rgb-jade) / <alpha-value>)",
           bright: "rgb(var(--rgb-jade) / <alpha-value>)",
+        },
+        talisman: {
+          DEFAULT: "rgb(var(--rgb-talisman) / <alpha-value>)",
+          dim: "rgb(var(--rgb-talisman-dim) / <alpha-value>)",
+        },
+        ether: {
+          DEFAULT: "rgb(var(--rgb-ether) / <alpha-value>)",
         },
       },
       fontFamily: {

@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, m } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SEFIROT, PATHWAYS, Sefirah } from "@/data/lotm";
-import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
+import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
+import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
 import { dispatchFocus, dispatchHashJump, pulseSectionHighlight, useFocusTarget } from "@/lib/focusBus";
 import { LOTM_PATHWAYS_ZH, LOTM_SEFIROT_ZH } from "@/data/zh-lore";
@@ -251,33 +253,33 @@ export function SefirotGallery() {
   return (
     <section
       id="sefirot"
-      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+      className="relative border-b border-line/10 bg-canvas pb-10 pt-9 sm:pb-20 sm:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Compact Header */}
-        <Reveal className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              {t("03 · Above the Sequences", "03 · 序列之上 · 旧日支柱")}
-            </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-              {t("The 9 Primordial Sefirot", "九大源质殿堂")}
-            </h2>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
-              {t(
-                "Nine primordial remnants above all 22 pathways. Tap any medallion to inspect its Great Old One tier and jump straight to its pillar.",
-                "凌驾于 22 条途径之上的九大源质遗留。点击任意徽章查看旧日位格，或跳转对应真神途径。"
-              )}
-            </p>
-          </div>
-          <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-gold/30 bg-surface px-4 py-2 text-xs font-medium text-ink-secondary">
-            <span className="font-semibold text-gold">{t("Seq 0 True God", "序列 0 真神")}</span>
-            <span>+</span>
-            <span>{t("Sefirah + Uniqueness", "源质 + 唯一性")}</span>
-            <span>→</span>
-            <span className="font-semibold text-ink">{t("Great Old One", "旧日支配者")}</span>
-          </div>
-        </Reveal>
+        <ExhibitionSectionHeader
+          theme="gold"
+          eyebrow={{
+            en: "03A · Above the Sequences",
+            zh: "03A · 序列之上 · 旧日支柱",
+          }}
+          title={{
+            en: "The 9 Primordial Sefirot",
+            zh: "九大源质殿堂",
+          }}
+          description={{
+            en: "Nine primordial remnants above all 22 pathways. Tap any medallion to inspect its Great Old One tier and jump straight to its pillar.",
+            zh: "凌驾于 22 条途径之上的九大源质遗留。点击任意徽章查看旧日位格，或跳转对应真神途径。",
+          }}
+          rightSlot={
+            <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-gold/30 bg-surface px-4 py-2 text-xs font-medium text-ink-secondary">
+              <span className="font-semibold text-gold">{t("Seq 0 True God", "序列 0 真神")}</span>
+              <span>+</span>
+              <span>{t("Sefirah + Uniqueness", "源质 + 唯一性")}</span>
+              <span>→</span>
+              <span className="font-semibold text-ink">{t("Great Old One", "旧日支配者")}</span>
+            </div>
+          }
+        />
 
         {/* Equal-Height Sefirot Plaque Grid */}
         <div className="surface-plate mt-8 rounded-2xl p-4 sm:mt-10 sm:p-8">
@@ -473,11 +475,44 @@ export function SefirotGallery() {
                             .map((p) => (lang === "zh" ? p.zhName : p.name))
                             .join(" · ")}
                         </p>
+                        <div className="mt-4 border-t border-line/10 pt-3.5">
+                          <Link
+                            href={`/novels/lord-of-the-mysteries/sefirot/${activeSefirah.id}`}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold hover:underline"
+                          >
+                            <span>
+                              {t(
+                                "Open Full Sefirah & Sequence 9–0 Dossier",
+                                "阅读该源质与下辖途径序列 9–0 完整档案"
+                              )}
+                            </span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </m.div>
                 </AnimatePresence>
               </div>
+            </div>
+          </div>
+
+          {/* Static Crawl-Friendly Directory Strip for All 9 Sefirot Dossiers */}
+          <div className="mt-6 border-t border-line/10 pt-5">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+              {t("Standalone Sefirot & Sequence Dossiers", "九大源质与途径独立档案直达")}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {SEFIROT.map((sef) => (
+                <Link
+                  key={sef.id}
+                  href={`/novels/lord-of-the-mysteries/sefirot/${sef.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line/12 bg-surface px-3 py-1.5 text-xs font-medium text-ink-secondary transition hover:border-gold/50 hover:text-gold"
+                >
+                  <span>{lang === "zh" ? sef.zhName : sef.name}</span>
+                  <ArrowUpRight className="h-3 w-3 text-gold" />
+                </Link>
+              ))}
             </div>
           </div>
         </div>

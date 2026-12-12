@@ -1,16 +1,20 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { m } from "motion/react";
 import {
   BookOpen,
-  ChevronDown,
   ExternalLink,
   MessageSquareQuote,
   Tv,
 } from "lucide-react";
+import {
+  type CultureCardItem,
+  ExhibitionCultureGrid,
+} from "@/components/exhibition/ExhibitionCultureGrid";
+import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
+import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 import { CULTURE_ENTRIES, READING_ROADMAP } from "@/data/lotm";
-import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
 import { LOTM_CULTURE_ZH, LOTM_ROADMAP_ZH } from "@/data/zh-lore";
@@ -27,95 +31,59 @@ export function CultureSection() {
 
   useFocusTarget("lotm-culture", handleFocus);
 
+  const cultureItems = useMemo<CultureCardItem[]>(
+    () =>
+      CULTURE_ENTRIES.map((entry) => {
+        const zh = LOTM_CULTURE_ZH[entry.id];
+        return {
+          id: entry.id,
+          tag: { en: entry.tag, zh: zh?.tag ?? entry.tag },
+          meta: { en: entry.sourceVol, zh: zh?.sourceVol ?? entry.sourceVol },
+          title: { en: entry.title, zh: zh?.title ?? entry.zhTerm },
+          summary: { en: entry.summary, zh: zh?.summary ?? entry.summary },
+          detail: { en: entry.insight, zh: zh?.insight ?? entry.insight },
+          quote: {
+            en: entry.classicLine,
+            zh: zh?.classicLine ?? entry.classicLine,
+          },
+        };
+      }),
+    []
+  );
+
   return (
     <section
       id="culture"
-      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+      className="relative border-b border-line/10 bg-canvas pb-10 pt-9 sm:pb-20 sm:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal className="max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-            {t("06 · Fandom & Reading Guide", "06 · 书友热梗与分卷导读")}
-          </span>
-          <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-            {t("Inside China’s Fandom & Where to Read", "诡秘书友圈名梗 & 无剧透阅读路线")}
-          </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary sm:text-base">
-            {t(
-              "Why Chinese readers burst out laughing at a right-eye monocle, how to pace yourself through Volume 1, and official places to start.",
-              "为什么看到右眼单片眼镜就会脊背一凉？第一卷《小丑》到底怎么慢热反转？以及全八卷节奏指南。"
-            )}
-          </p>
-        </Reveal>
+        <ExhibitionSectionHeader
+          theme="gold"
+          eyebrow={{
+            en: "05A · Fandom & Reading Guide",
+            zh: "05A · 书友热梗与分卷导读",
+          }}
+          title={{
+            en: "Inside China’s Fandom & Where to Read",
+            zh: "诡秘书友圈名梗 & 无剧透阅读路线",
+          }}
+          description={{
+            en: "Why Chinese readers burst out laughing at a right-eye monocle, how to pace yourself through Volume 1, and official places to start.",
+            zh: "为什么看到右眼单片眼镜就会脊背一凉？第一卷《小丑》到底怎么慢热反转？以及全八卷节奏指南。",
+          }}
+        />
 
-        {/* Expandable Chinese Fandom Culture Cards */}
-        <div className="mt-8 grid items-start gap-4 sm:mt-10 md:grid-cols-2 lg:grid-cols-3">
-          {CULTURE_ENTRIES.map((entry) => {
-            const expanded = expandedId === entry.id;
-            const zh = LOTM_CULTURE_ZH[entry.id];
-            return (
-              <button
-                key={entry.id}
-                type="button"
-                aria-expanded={expanded}
-                onClick={() => setExpandedId(expanded ? null : entry.id)}
-                className={`flex flex-col justify-between rounded-2xl p-5 text-left transition-all ${
-                  expanded
-                    ? "surface-plate-gold"
-                    : "surface-plate hover:border-line/25"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-gold">
-                      {lang === "zh" && zh ? zh.tag : entry.tag}
-                    </span>
-                    <span className="text-xs font-medium text-ink-muted">
-                      {lang === "zh" && zh ? zh.sourceVol : entry.sourceVol}
-                    </span>
-                  </div>
-                  <h3 className="mt-2 font-cinzel text-lg font-bold text-ink">
-                    {lang === "zh" && zh ? zh.title : entry.title}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-ink-secondary">
-                    {lang === "zh" && zh ? zh.summary : entry.summary}
-                  </p>
-                  {!expanded && (
-                    <div className="mt-3 rounded-lg border border-line/10 bg-stage/60 px-3 py-1.5 font-cormorant text-[15px] italic text-ink line-clamp-1">
-                      {lang === "zh" && zh ? zh.classicLine : entry.classicLine}
-                    </div>
-                  )}
-                </div>
-
-                {expanded ? (
-                  <div className="mt-4 space-y-3 border-t border-line/12 pt-4">
-                    <div className="flex items-start gap-2.5 text-[14px] leading-relaxed text-ink">
-                      <MessageSquareQuote className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                      <span>{lang === "zh" && zh ? zh.insight : entry.insight}</span>
-                    </div>
-                    <div className="rounded-xl border border-line/10 bg-stage/70 px-3.5 py-2.5 font-cormorant text-base italic text-ink">
-                      {lang === "zh" && zh ? zh.classicLine : entry.classicLine}
-                    </div>
-                    <div className="flex items-center justify-between text-xs text-ink-muted">
-                      <span>
-                        {t("Origin:", "出处：")}{" "}
-                        {lang === "zh" && zh ? zh.sourceVol : entry.sourceVol}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-medium text-gold">
-                        {t("Collapse", "收起")} <ChevronDown className="h-3.5 w-3.5 rotate-180" />
-                      </span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mt-4 flex items-center justify-between border-t border-line/10 pt-3.5 text-xs font-semibold text-gold">
-                    <span>{t("Read Fandom Context", "展开名梗深度解读")}</span>
-                    <ChevronDown className="h-4 w-4" />
-                  </div>
-                )}
-              </button>
-            );
-          })}
-        </div>
+        <ExhibitionCultureGrid
+          theme="gold"
+          columns={3}
+          items={cultureItems}
+          expandedId={expandedId}
+          onToggle={(id) => setExpandedId(expandedId === id ? null : id)}
+          expandLabel={{
+            en: "Read Fandom Context",
+            zh: "展开名梗深度解读",
+          }}
+        />
 
         {/* 8-Volume Spoiler-Free Reading Roadmap */}
         <div className="surface-plate mt-10 rounded-2xl p-5 sm:mt-14 sm:p-8">

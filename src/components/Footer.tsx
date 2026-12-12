@@ -6,6 +6,7 @@ import { Mail } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { useLanguage } from "@/context/LanguageContext";
 import { getFeaturedNovels, getLiveNovels } from "@/data/catalog";
+import { getNovelThemeTokens } from "@/lib/exhibition";
 import { CONTACT_EMAIL } from "@/lib/seo";
 
 export function Footer() {
@@ -67,20 +68,27 @@ export function Footer() {
                   {t("LOTM Pathway Quiz", "诡秘途径测试")}
                 </Link>
               </li>
-              {featured.map((novel) => (
-                <li key={novel.id}>
-                  <Link
-                    href={novel.href ?? "/exhibitions"}
-                    className={`inline-block py-0.5 text-ink-secondary transition ${
-                      novel.theme === "cinnabar"
-                        ? "hover:text-cinnabar"
-                        : "hover:text-gold"
-                    }`}
-                  >
-                    {lang === "zh" ? novel.zhTitle : novel.title}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link
+                  href="/quiz/dao-bizarre"
+                  className="inline-block py-0.5 text-ink-secondary transition hover:text-talisman"
+                >
+                  {t("Da Nuo Fate Quiz", "道诡大傩命格测试")}
+                </Link>
+              </li>
+              {featured.map((novel) => {
+                const novelTokens = getNovelThemeTokens(novel.theme);
+                return (
+                  <li key={novel.id}>
+                    <Link
+                      href={novel.href ?? "/exhibitions"}
+                      className={`inline-block py-0.5 text-ink-secondary transition ${novelTokens.hoverText}`}
+                    >
+                      {lang === "zh" ? novel.zhTitle : novel.title}
+                    </Link>
+                  </li>
+                );
+              })}
               {totalLive > featured.length && (
                 <li>
                   <Link
@@ -124,6 +132,14 @@ export function Footer() {
                   className="inline-block py-0.5 text-ink-secondary transition hover:text-ink"
                 >
                   {t("Privacy Policy", "隐私政策")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="inline-block py-0.5 text-ink-secondary transition hover:text-ink"
+                >
+                  {t("Terms of Use", "使用条款")}
                 </Link>
               </li>
               <li>

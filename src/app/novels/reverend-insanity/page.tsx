@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     description:
       "Explore Ranks 1–9 cultivation tiers, Aperture grades, Tribulations, Ten Venerables, Five Regions, and Fang Yuan's 500-year march.",
     url: "/novels/reverend-insanity",
+    image: "/images/art/ri-hero.webp",
   }),
 };
 

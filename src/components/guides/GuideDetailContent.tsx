@@ -16,19 +16,28 @@ import {
   Table2,
 } from "lucide-react";
 import { LORE_GUIDES, type LoreGuide } from "@/data/guides";
+import { getNovelTheme } from "@/data/catalog";
+import { getNovelThemeTokens } from "@/lib/exhibition";
+import { EDITORIAL_AUTHOR } from "@/lib/seo";
 import { useLanguage } from "@/context/LanguageContext";
 import { ReadingProgressBar } from "@/components/MotionPrimitives";
 
 export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
   const { lang, t } = useLanguage();
-  const isCinnabar = guide.category === "ri";
-  const otherGuides = LORE_GUIDES.filter((g) => g.slug !== guide.slug);
+  const guideTheme = getNovelTheme(guide.novelId);
+  const tokens = getNovelThemeTokens(guideTheme);
+  const sameWork = LORE_GUIDES.filter(
+    (g) => g.slug !== guide.slug && g.novelId === guide.novelId
+  );
+  const differentWork = LORE_GUIDES.filter(
+    (g) => g.slug !== guide.slug && g.novelId !== guide.novelId
+  );
+  const otherGuides = [...sameWork, ...differentWork];
 
   const [activeSectionId, setActiveSectionId] = useState<string>(
     guide.sections[0]?.id ?? ""
   );
   const [openSpoilers, setOpenSpoilers] = useState<Record<string, boolean>>({});
-  const [openFaqs, setOpenFaqs] = useState<Record<number, boolean>>({ 0: true });
 
   useEffect(() => {
     const ids = guide.sections.map((s) => s.id);
@@ -61,14 +70,10 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
     setOpenSpoilers((prev) => ({ ...prev, [sectionId]: !prev[sectionId] }));
   };
 
-  const toggleFaq = (idx: number) => {
-    setOpenFaqs((prev) => ({ ...prev, [idx]: !prev[idx] }));
-  };
-
   return (
     <>
       <div className="pointer-events-none fixed inset-x-0 top-16 z-40 h-[2.5px]">
-        <ReadingProgressBar theme={isCinnabar ? "cinnabar" : "gold"} />
+        <ReadingProgressBar theme={guideTheme} />
       </div>
 
       <article className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
@@ -94,11 +99,7 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
         <header className="mt-6 border-b border-line/10 pb-8">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
-                isCinnabar
-                  ? "bg-cinnabar/12 text-cinnabar"
-                  : "bg-gold/15 text-gold"
-              }`}
+              className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${tokens.badge}`}
             >
               {lang === "zh" ? guide.zhCategoryLabel : guide.enCategoryLabel}
             </span>
@@ -122,7 +123,7 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-medium text-ink-muted">
             <span className="inline-flex items-center gap-1.5">
               <BookOpen className="h-3.5 w-3.5 text-gold" />
-              {t("MERIDIAN Editorial", "MERIDIAN 编辑部考据整理")}
+              {t(EDITORIAL_AUTHOR, "Yu Dual · MERIDIAN 编校台")}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5" />
@@ -151,6 +152,20 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Main Column */}
           <div className="min-w-0 lg:col-span-8">
+            {/* Cover Artwork */}
+            <figure className="surface-plate mb-6 overflow-hidden rounded-2xl">
+              <div className="aspect-[16/9] w-full overflow-hidden bg-stage">
+                <img
+                  src={guide.coverImage}
+                  alt={lang === "zh" ? guide.zhCoverAlt : guide.enCoverAlt}
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <figcaption className="border-t border-line/10 px-4 py-2.5 text-xs text-ink-muted sm:px-5">
+                {lang === "zh" ? guide.zhCoverCaption : guide.enCoverCaption}
+              </figcaption>
+            </figure>
+
             {/* Key Takeaways */}
             <div className="surface-plate-gold rounded-2xl p-5 sm:p-6">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
@@ -280,9 +295,7 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
                         {bullets.map((b, bIdx) => (
                           <li key={bIdx} className="flex items-start gap-2.5">
                             <span
-                              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                                isCinnabar ? "bg-cinnabar" : "bg-gold"
-                              }`}
+                              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${tokens.bgDot}`}
                             />
                             <span>{b}</span>
                           </li>
@@ -293,17 +306,11 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
                     {/* Literary Close-Reading Quote */}
                     {section.quote && (
                       <figure
-                        className={`mt-6 rounded-2xl border-l-4 p-5 sm:p-6 ${
-                          isCinnabar
-                            ? "border-cinnabar bg-stage/70"
-                            : "border-gold bg-stage/70"
-                        }`}
+                        className={`mt-6 rounded-2xl border-l-4 bg-stage/70 p-5 sm:p-6 ${tokens.quoteBorder}`}
                       >
                         <div className="flex items-start gap-3">
                           <Quote
-                            className={`mt-0.5 h-5 w-5 shrink-0 ${
-                              isCinnabar ? "text-cinnabar" : "text-gold"
-                            }`}
+                            className={`mt-0.5 h-5 w-5 shrink-0 ${tokens.text}`}
                           />
                           <div>
                             <blockquote className="font-cormorant text-xl italic leading-relaxed text-ink sm:text-[1.32rem]">
@@ -329,16 +336,10 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
                     {/* Standard Callout */}
                     {section.callout && (
                       <div
-                        className={`mt-5 rounded-2xl border p-5 ${
-                          isCinnabar
-                            ? "border-cinnabar/30 bg-cinnabar/5"
-                            : "border-gold/30 bg-gold/5"
-                        }`}
+                        className={`mt-5 rounded-2xl border p-5 ${tokens.callout}`}
                       >
                         <div
-                          className={`text-xs font-semibold uppercase tracking-[0.16em] ${
-                            isCinnabar ? "text-cinnabar" : "text-gold"
-                          }`}
+                          className={`text-xs font-semibold uppercase tracking-[0.16em] ${tokens.text}`}
                         >
                           {lang === "zh"
                             ? section.callout.zhTitle
@@ -417,7 +418,7 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
               })}
             </div>
 
-            {/* FAQ Accordion */}
+            {/* FAQ Accordion (Semantic <details> so all answers render in static HTML) */}
             {guide.faqs.length > 0 && (
               <section
                 id="guide-faq"
@@ -427,52 +428,62 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
                   {t("Frequently Asked Questions", "常见疑问精答")}
                 </h2>
                 <div className="mt-5 space-y-3">
-                  {guide.faqs.map((faq, idx) => {
-                    const isOpen = Boolean(openFaqs[idx]);
-                    return (
-                      <div
-                        key={idx}
-                        className="surface-plate overflow-hidden rounded-2xl"
-                      >
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          onClick={() => toggleFaq(idx)}
-                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-stage/45"
-                        >
-                          <span className="text-sm font-semibold text-ink sm:text-[15px]">
-                            {lang === "zh" ? faq.zhQ : faq.enQ}
-                          </span>
-                          <ChevronDown
-                            className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
-                              isOpen ? "rotate-180 text-gold" : ""
-                            }`}
-                          />
-                        </button>
-                        {isOpen && (
-                          <div className="border-t border-line/10 px-5 py-4 text-sm leading-relaxed text-ink-secondary">
-                            {lang === "zh" ? faq.zhA : faq.enA}
-                          </div>
-                        )}
+                  {guide.faqs.map((faq, idx) => (
+                    <details
+                      key={idx}
+                      open={idx === 0}
+                      className="surface-plate group overflow-hidden rounded-2xl"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-ink transition hover:bg-stage/45 sm:text-[15px] [&::-webkit-details-marker]:hidden">
+                        <span>{lang === "zh" ? faq.zhQ : faq.enQ}</span>
+                        <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-180 group-open:text-gold" />
+                      </summary>
+                      <div className="border-t border-line/10 px-5 py-4 text-sm leading-relaxed text-ink-secondary">
+                        {lang === "zh" ? faq.zhA : faq.enA}
                       </div>
-                    );
-                  })}
+                    </details>
+                  ))}
                 </div>
               </section>
             )}
 
+            {/* Editorial Verification & Source Note */}
+            <aside className="surface-plate mt-10 rounded-2xl p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+                <ShieldCheck className="h-4 w-4" />
+                <span>
+                  {t("Editorial Verification & Source Note", "考据校对与作者说明")}
+                </span>
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                {t(
+                  `Prepared and canon-verified by ${EDITORIAL_AUTHOR} against original Chinese web serial editions and licensed English terminology. Spot a chapter discrepancy or translation nuance?`,
+                  "本文由 Yu Dual（MERIDIAN 编校台）对照起点中文网原著文本与官方英文译名逐条校对整理。如发现细节偏差或译名补充建议，欢迎随时联系勘误。"
+                )}{" "}
+                <Link
+                  href="/about#editorial-standards"
+                  className="font-medium text-gold hover:underline"
+                >
+                  {t("Read editorial standards", "查看编校规范")}
+                </Link>
+                {" · "}
+                <Link
+                  href="/contact"
+                  className="font-medium text-gold hover:underline"
+                >
+                  {t("Submit a correction", "提交勘误反馈")}
+                </Link>
+              </p>
+            </aside>
+
             {/* Interactive Exhibition CTA */}
             <div
-              className={`mt-12 rounded-2xl p-6 sm:p-8 ${
-                isCinnabar ? "surface-plate-cinnabar" : "surface-plate-gold"
-              }`}
+              className={`mt-12 rounded-2xl p-6 sm:p-8 ${tokens.plate}`}
             >
               <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                 <div>
                   <div
-                    className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-                      isCinnabar ? "text-cinnabar" : "text-gold"
-                    }`}
+                    className={`text-xs font-semibold uppercase tracking-[0.18em] ${tokens.text}`}
                   >
                     {t("Interactive Visual Companion", "搭配交互式图鉴阅读")}
                   </div>
@@ -482,9 +493,7 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
                 </div>
                 <Link
                   href={guide.ctaHref}
-                  className={`${
-                    isCinnabar ? "btn-luxury-cinnabar" : "btn-luxury-gold"
-                  } inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold`}
+                  className={`${tokens.btn} inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold`}
                 >
                   <span>{t("Open Interactive Atlas", "进入交互展厅")}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -507,7 +516,7 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
               </div>
 
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {otherGuides.slice(0, 2).map((other) => (
+                {otherGuides.slice(0, 4).map((other) => (
                   <Link
                     key={other.slug}
                     href={`/guides/${other.slug}`}
@@ -546,9 +555,7 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
                           href={`#${sec.id}`}
                           className={`block border-l-2 py-1 pl-3 text-[13px] leading-snug transition ${
                             active
-                              ? isCinnabar
-                                ? "border-cinnabar font-semibold text-ink"
-                                : "border-gold font-semibold text-ink"
+                              ? `${tokens.quoteBorder} font-semibold text-ink`
                               : "border-line/15 text-ink-muted hover:border-line/40 hover:text-ink"
                           }`}
                         >
@@ -582,9 +589,7 @@ export function GuideDetailContent({ guide }: { guide: LoreGuide }) {
                 </p>
                 <Link
                   href={guide.ctaHref}
-                  className={`${
-                    isCinnabar ? "btn-luxury-cinnabar" : "btn-luxury-gold"
-                  } mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold`}
+                  className={`${tokens.btn} mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold`}
                 >
                   <span>{lang === "zh" ? guide.zhCtaLabel : guide.enCtaLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" />

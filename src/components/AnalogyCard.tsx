@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import { useLanguage } from "@/context/LanguageContext";
+import { type NovelThemeKey, getNovelThemeTokens } from "@/lib/exhibition";
 
 interface AnalogyCardProps {
   label?: string;
   headline: string;
   subtext?: string;
-  theme?: "lotm" | "ri";
+  theme?: "lotm" | "ri" | NovelThemeKey;
+  stamp?: string;
   className?: string;
 }
 
@@ -16,35 +17,31 @@ export function AnalogyCard({
   headline,
   subtext,
   theme = "lotm",
+  stamp,
   className = "",
 }: AnalogyCardProps) {
-  const { t } = useLanguage();
-  const isRi = theme === "ri";
+  const resolvedTheme: NovelThemeKey =
+    theme === "lotm" ? "gold" : theme === "ri" ? "cinnabar" : theme;
+  const tokens = getNovelThemeTokens(resolvedTheme);
 
   return (
     <aside
-      className={`relative overflow-hidden rounded-2xl border bg-surface px-5 py-5 shadow-sm sm:px-6 sm:py-6 ${
-        isRi ? "border-cinnabar/25" : "border-line/12"
-      } ${className}`}
+      className={`relative overflow-hidden rounded-2xl border bg-surface px-5 py-5 shadow-sm sm:px-6 sm:py-6 ${tokens.borderSoft} ${className}`}
     >
       <span
         aria-hidden="true"
-        className={`absolute inset-y-5 left-0 w-[3px] rounded-r-full ${
-          isRi ? "bg-cinnabar" : "bg-gold"
-        }`}
+        className={`absolute inset-y-5 left-0 w-[3px] rounded-r-full ${tokens.bgDot}`}
       />
 
       <div className="flex items-center justify-between gap-3">
         <span
-          className={`text-xs font-semibold uppercase tracking-[0.16em] ${
-            isRi ? "text-cinnabar" : "text-gold"
-          }`}
+          className={`text-xs font-semibold uppercase tracking-[0.16em] ${tokens.text}`}
         >
           {label}
         </span>
-        {isRi && (
-          <span className="text-xs font-semibold text-cinnabar/80">
-            {t("GU", "蛊")}
+        {stamp && (
+          <span className={`text-xs font-semibold ${tokens.text}`}>
+            {stamp}
           </span>
         )}
       </div>

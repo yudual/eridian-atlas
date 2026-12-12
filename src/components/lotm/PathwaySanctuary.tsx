@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, m } from "motion/react";
 import {
   AlertTriangle,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 import { PATHWAYS, SEFIROT, SequenceTier } from "@/data/lotm";
 import { AnalogyCard } from "@/components/AnalogyCard";
+import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
@@ -186,48 +188,47 @@ export function PathwaySanctuary() {
   return (
     <section
       id="pathways"
-      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+      className="relative border-b border-line/10 bg-canvas pb-10 pt-9 sm:pb-20 sm:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Section Header + Dynamic Switch Simulator */}
-        <Reveal className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              {t("02 · The Beyonder System", "02 · 非凡途径体系")}
-            </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-              {t("The 22 Luminous Pathways", "二十二条神之途径全图谱")}
-            </h2>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
-              {t(
-                "22 Pathways grouped under 9 Sefirot. Click any pillar segment (bottom = Seq 9, top = Seq 0) or test safe pathway switching.",
-                "22 条途径分属 9 大源质（底部序列 9 → 顶部序列 0）。点击任意光柱切片查看详情，或测试高序列相邻互换规则。"
+        <ExhibitionSectionHeader
+          theme="gold"
+          eyebrow={{
+            en: "02A · The Beyonder System",
+            zh: "02A · 非凡途径体系",
+          }}
+          title={{
+            en: "The 22 Luminous Pathways",
+            zh: "二十二条神之途径全图谱",
+          }}
+          description={{
+            en: "22 Pathways grouped under 9 Sefirot. Click any pillar segment (bottom = Seq 9, top = Seq 0) or test safe pathway switching.",
+            zh: "22 条途径分属 9 大源质（底部序列 9 → 顶部序列 0）。点击任意光柱切片查看详情，或测试高序列相邻互换规则。",
+          }}
+          rightSlot={
+            <div className="flex flex-wrap items-center gap-3">
+              {!compareMode && (
+                <span className="rounded-xl border border-line/12 bg-surface px-3.5 py-2 text-xs font-medium text-ink-secondary">
+                  {t("22 Majors · 9 Colleges", "22 专业 · 9 所学院")}
+                </span>
               )}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {!compareMode && (
-              <span className="rounded-xl border border-line/12 bg-surface px-3.5 py-2 text-xs font-medium text-ink-secondary">
-                {t("22 Majors · 9 Colleges", "22 专业 · 9 所学院")}
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => setCompareMode((v) => !v)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition ${
-                compareMode
-                  ? "border-gold bg-gold/15 text-ink"
-                  : "border-line/15 bg-surface text-ink-secondary hover:border-gold/50 hover:text-ink"
-              }`}
-            >
-              <ArrowLeftRight className="h-4 w-4 text-gold" />
-              {compareMode
-                ? t("Exit Switch Test", "退出转职测试")
-                : t("Test Pathway Switch", "测试途径互换")}
-            </button>
-          </div>
-        </Reveal>
+              <button
+                type="button"
+                onClick={() => setCompareMode((v) => !v)}
+                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition ${
+                  compareMode
+                    ? "border-gold bg-gold/15 text-ink"
+                    : "border-line/15 bg-surface text-ink-secondary hover:border-gold/50 hover:text-ink"
+                }`}
+              >
+                <ArrowLeftRight className="h-4 w-4 text-gold" />
+                {compareMode
+                  ? t("Exit Switch Test", "退出转职测试")
+                  : t("Test Pathway Switch", "测试途径互换")}
+              </button>
+            </div>
+          }
+        />
 
         {compareMode && (
           <div className="mt-5 grid items-center gap-4 lg:grid-cols-12">
@@ -903,6 +904,106 @@ export function PathwaySanctuary() {
                 );
               })}
             </div>
+          </div>
+        </div>
+
+        {/* Crawl-Friendly Complete 22 Pathways Quick Directory */}
+        <div className="surface-plate mt-8 overflow-hidden rounded-2xl">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/10 bg-stage/60 px-5 py-3.5">
+            <div>
+              <h3 className="font-cinzel text-base font-bold text-ink sm:text-lg">
+                {t(
+                  "Complete 22 Beyonder Pathways Directory (Grouped by 9 Sefirot)",
+                  "22 条非凡途径速查总表（按九大源质分组）"
+                )}
+              </h3>
+              <p className="mt-0.5 text-xs text-ink-muted">
+                {t(
+                  "Click any row to inspect its 10-sequence ladder above, or open its Sefirah dossier for full Sequence 9–0 tables.",
+                  "点击任意行可在上方实验台联动查看，或点击右侧源质进入该组完整序列 9–0 独立档案。"
+                )}
+              </p>
+            </div>
+            <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 font-mono text-xs font-semibold text-gold">
+              22 Pathways · 220 Sequences
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[720px] border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-line/12 bg-stage/35 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  <th className="px-4 py-2.5 sm:px-5">{t("Pathway", "途径")}</th>
+                  <th className="px-4 py-2.5 sm:px-5">{t("Seq 9 Start", "序列 9 起点")}</th>
+                  <th className="px-4 py-2.5 sm:px-5">{t("Seq 0 Pinnacle", "序列 0 真神")}</th>
+                  <th className="px-4 py-2.5 sm:px-5">{t("Archetype & Role", "定位与核心特色")}</th>
+                  <th className="px-4 py-2.5 sm:px-5">{t("Sefirah Dossier", "所属源质档案")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line/10">
+                {PATHWAYS.map((pw) => {
+                  const seq9 = pw.sequences.find((s) => s.seq === 9);
+                  const seq0 = pw.sequences.find((s) => s.seq === 0);
+                  const sef = SEFIROT.find((s) => s.id === pw.sefirahId);
+                  const pwZh = LOTM_PATHWAYS_ZH[pw.id];
+                  const isActive = pw.id === selectedId;
+                  return (
+                    <tr
+                      key={pw.id}
+                      className={`transition hover:bg-stage/35 ${
+                        isActive ? "bg-gold/5" : ""
+                      }`}
+                    >
+                      <td className="px-4 py-2.5 sm:px-5 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => handleSegmentClick(pw.id, 9)}
+                          className="inline-flex items-center gap-2 font-semibold text-ink hover:text-gold"
+                        >
+                          <span
+                            className="h-2.5 w-2.5 rounded-full"
+                            style={{ backgroundColor: pw.color }}
+                          />
+                          <span>
+                            {lang === "zh"
+                              ? `${pwZh?.name ?? pw.zhName}`
+                              : pw.name}
+                          </span>
+                        </button>
+                      </td>
+                      <td className="px-4 py-2.5 text-ink-secondary sm:px-5 whitespace-nowrap">
+                        {seq9
+                          ? lang === "zh"
+                            ? seq9.zhName
+                            : seq9.name
+                          : "—"}
+                      </td>
+                      <td className="px-4 py-2.5 font-medium text-gold sm:px-5 whitespace-nowrap">
+                        {seq0
+                          ? lang === "zh"
+                            ? seq0.zhName
+                            : seq0.name
+                          : "—"}
+                      </td>
+                      <td className="px-4 py-2.5 text-ink-secondary sm:px-5">
+                        {lang === "zh"
+                          ? pwZh?.shortRole ?? pw.shortRole
+                          : pw.shortRole}
+                      </td>
+                      <td className="px-4 py-2.5 sm:px-5 whitespace-nowrap">
+                        {sef ? (
+                          <Link
+                            href={`/novels/lord-of-the-mysteries/sefirot/${sef.id}`}
+                            className="font-medium text-gold hover:underline"
+                          >
+                            {lang === "zh" ? sef.zhName : sef.name} →
+                          </Link>
+                        ) : null}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

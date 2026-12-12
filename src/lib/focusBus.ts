@@ -10,7 +10,6 @@ export interface FocusPayload {
 
 const EVENT_NAME = "meridian:focus";
 export const TAB_EVENT_NAME = "meridian:navigate-hash";
-export const TAB_SYNC_EVENT_NAME = "meridian:tab-changed";
 export const OPEN_SEARCH_EVENT = "meridian:open-search";
 
 let lastFocus: { payload: FocusPayload; ts: number } | null = null;
@@ -32,15 +31,6 @@ export function dispatchHashJump(hash: string) {
   window.dispatchEvent(
     new CustomEvent<{ hash: string }>(TAB_EVENT_NAME, {
       detail: { hash: cleanHash },
-    })
-  );
-}
-
-export function dispatchTabChanged(chapterId?: string) {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(
-    new CustomEvent<{ chapterId?: string }>(TAB_SYNC_EVENT_NAME, {
-      detail: { chapterId },
     })
   );
 }

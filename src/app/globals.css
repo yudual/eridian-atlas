@@ -18,6 +18,9 @@
   --rgb-cinnabar: 174 47 41;
   --rgb-crimson: 152 36 36;
   --rgb-jade: 31 106 84;
+  --rgb-talisman: 143 45 66;
+  --rgb-talisman-dim: 176 82 100;
+  --rgb-ether: 53 118 114;
 }
 
 /* Warm Midnight Ink (Dark Mode) */
@@ -36,6 +39,9 @@ html.dark {
   --rgb-cinnabar: 217 88 80;
   --rgb-crimson: 214 78 78;
   --rgb-jade: 104 187 162;
+  --rgb-talisman: 212 122 136;
+  --rgb-talisman-dim: 162 76 92;
+  --rgb-ether: 112 184 176;
 }
 
 @layer base {
@@ -64,13 +70,7 @@ html.dark {
   }
 
   section[id] {
-    scroll-margin-top: 172px;
-  }
-
-  @media (min-width: 1280px) {
-    section[id] {
-      scroll-margin-top: 132px;
-    }
+    scroll-margin-top: 132px;
   }
 }
 
@@ -168,6 +168,32 @@ body {
     box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.75);
   }
 
+  .surface-plate-jade {
+    background: #F6FBF8;
+    border: 1px solid rgba(31, 106, 84, 0.28);
+    box-shadow: 0 2px 10px -4px rgba(31, 106, 84, 0.1), 0 12px 28px -16px rgba(26, 23, 20, 0.1);
+    transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  html.dark .surface-plate-jade {
+    background: #171F1C;
+    border: 1px solid rgba(104, 187, 162, 0.28);
+    box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.72);
+  }
+
+  .surface-plate-talisman {
+    background: #FCF7F8;
+    border: 1px solid rgba(143, 45, 66, 0.28);
+    box-shadow: 0 2px 10px -4px rgba(143, 45, 66, 0.11), 0 12px 28px -16px rgba(26, 23, 20, 0.1);
+    transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  html.dark .surface-plate-talisman {
+    background: #1F181B;
+    border: 1px solid rgba(212, 122, 136, 0.3);
+    box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.75);
+  }
+
   .surface-stage {
     background: rgb(var(--rgb-stage));
     border: 1px solid rgb(var(--rgb-line) / 0.1);
@@ -183,6 +209,16 @@ body {
     border: 1px solid rgba(217, 88, 80, 0.22);
   }
 
+  .surface-stage-dao {
+    background: #EFE7E8;
+    border: 1px solid rgba(143, 45, 66, 0.2);
+  }
+
+  html.dark .surface-stage-dao {
+    background: #171215;
+    border: 1px solid rgba(212, 122, 136, 0.22);
+  }
+
   .hairline-divider {
     height: 1px;
     width: 100%;
@@ -193,6 +229,12 @@ body {
     height: 1px;
     width: 100%;
     background: rgb(var(--rgb-cinnabar) / 0.18);
+  }
+
+  .hairline-divider-talisman {
+    height: 1px;
+    width: 100%;
+    background: rgb(var(--rgb-talisman) / 0.2);
   }
 
   .text-metallic-gold,
@@ -220,6 +262,17 @@ body {
 
   html.dark .text-gradient-cinnabar {
     background-image: linear-gradient(125deg, #F6ACA6 0%, #D95850 55%, #B8423B 100%);
+  }
+
+  .text-gradient-talisman {
+    background-image: linear-gradient(125deg, #742032 0%, #8F2D42 52%, #357672 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  html.dark .text-gradient-talisman {
+    background-image: linear-gradient(125deg, #F0B6BF 0%, #D47A88 55%, #70B8B0 100%);
   }
 
   .btn-luxury-gold {
@@ -266,6 +319,52 @@ body {
   html.dark .btn-luxury-cinnabar:hover {
     background: #D4554E;
     border-color: #D4554E;
+  }
+
+  .btn-luxury-jade {
+    background: #1F6A54;
+    border: 1px solid #1F6A54;
+    color: #FDFBF7;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+
+  .btn-luxury-jade:hover {
+    background: #185744;
+    border-color: #185744;
+  }
+
+  html.dark .btn-luxury-jade {
+    background: #68BBA2;
+    border: 1px solid #68BBA2;
+    color: #131210;
+  }
+
+  html.dark .btn-luxury-jade:hover {
+    background: #7BC8B1;
+    border-color: #7BC8B1;
+  }
+
+  .btn-luxury-talisman {
+    background: #8F2D42;
+    border: 1px solid #8F2D42;
+    color: #FDFBF7;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+
+  .btn-luxury-talisman:hover {
+    background: #752235;
+    border-color: #752235;
+  }
+
+  html.dark .btn-luxury-talisman {
+    background: #B85266;
+    border: 1px solid #B85266;
+    color: #FDFBF7;
+  }
+
+  html.dark .btn-luxury-talisman:hover {
+    background: #C96478;
+    border-color: #C96478;
   }
 }
 

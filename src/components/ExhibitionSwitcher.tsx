@@ -24,6 +24,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import { getNovelThemeTokens } from "@/lib/exhibition";
 
 interface ExhibitionSwitcherProps {
   pathname: string | null;
@@ -49,7 +50,7 @@ export function ExhibitionSwitcher({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const activeNovel = getNovelByPathname(pathname);
-  const isCinnabar = activeNovel?.theme === "cinnabar";
+  const activeTokens = getNovelThemeTokens(activeNovel?.theme);
 
   useEffect(() => {
     setMounted(true);
@@ -157,11 +158,9 @@ export function ExhibitionSwitcher({
           if (!open) onBeforeOpen?.();
           setOpen((prev) => !prev);
         }}
-        className={`flex h-9 shrink-0 items-center gap-2 rounded-xl border px-2.5 text-xs font-medium transition active:scale-95 sm:px-3 sm:text-[13px] ${
+        className={`flex h-9 min-w-0 max-w-full items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium transition active:scale-95 sm:gap-2 sm:px-3 sm:text-[13px] ${
           open
-            ? isCinnabar
-              ? "border-cinnabar/50 bg-cinnabar/10 text-ink"
-              : "border-gold/50 bg-gold/10 text-ink"
+            ? `${activeTokens.pillActive} text-ink`
             : "border-line/12 bg-surface text-ink-secondary hover:border-line/25 hover:text-ink"
         }`}
       >
@@ -170,7 +169,7 @@ export function ExhibitionSwitcher({
           className="h-2 w-2 shrink-0 rounded-full"
           style={{ backgroundColor: dotColor }}
         />
-        <span className="sm:hidden">{mobileTitle}</span>
+        <span className="truncate sm:hidden">{mobileTitle}</span>
         <span className="hidden max-w-[175px] truncate sm:inline">
           {currentTitle}
         </span>
@@ -214,10 +213,15 @@ export function ExhibitionSwitcher({
                         {t("Atlas Index", "书架目录")}
                       </h2>
                       <p className="mt-0.5 text-xs text-ink-muted">
-                        {t(
-                          `${liveCount} Live · ${upcomingCount} Upcoming`,
-                          `已上线 ${liveCount} 部 · 筹备中 ${upcomingCount} 部`
-                        )}
+                        {upcomingCount > 0
+                          ? t(
+                              `${liveCount} Live · ${upcomingCount} Upcoming`,
+                              `已上线 ${liveCount} 部 · 筹备中 ${upcomingCount} 部`
+                            )
+                          : t(
+                              `${liveCount} Live Exhibitions`,
+                              `已上线 ${liveCount} 座展厅`
+                            )}
                       </p>
                     </div>
                     <button
@@ -257,38 +261,40 @@ export function ExhibitionSwitcher({
                       )}
                     </div>
 
-                    <div className="grid grid-cols-3 gap-1 rounded-xl bg-stage/80 p-1">
-                      {(
-                        [
-                          { id: "all", en: "All", zh: "全部" },
-                          { id: "live", en: "Live", zh: "已上线" },
-                          { id: "upcoming", en: "Upcoming", zh: "筹备中" },
-                        ] as const
-                      ).map((chip) => {
-                        const active = statusFilter === chip.id;
-                        return (
-                          <button
-                            key={chip.id}
-                            type="button"
-                            onClick={() => setStatusFilter(chip.id)}
-                            className={`relative rounded-lg py-1.5 text-[13px] font-medium transition ${
-                              active ? "text-ink" : "text-ink-muted hover:text-ink"
-                            }`}
-                          >
-                            {active && (
-                              <m.span
-                                layoutId="drawer-status-pill"
-                                transition={SPRING_SNAPPY}
-                                className="absolute inset-0 rounded-lg bg-surface shadow-sm"
-                              />
-                            )}
-                            <span className="relative z-10">
-                              {lang === "zh" ? chip.zh : chip.en}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                    {upcomingCount > 0 && (
+                      <div className="grid grid-cols-3 gap-1 rounded-xl bg-stage/80 p-1">
+                        {(
+                          [
+                            { id: "all", en: "All", zh: "全部" },
+                            { id: "live", en: "Live", zh: "已上线" },
+                            { id: "upcoming", en: "Upcoming", zh: "筹备中" },
+                          ] as const
+                        ).map((chip) => {
+                          const active = statusFilter === chip.id;
+                          return (
+                            <button
+                              key={chip.id}
+                              type="button"
+                              onClick={() => setStatusFilter(chip.id)}
+                              className={`relative rounded-lg py-1.5 text-[13px] font-medium transition ${
+                                active ? "text-ink" : "text-ink-muted hover:text-ink"
+                              }`}
+                            >
+                              {active && (
+                                <m.span
+                                  layoutId="drawer-status-pill"
+                                  transition={SPRING_SNAPPY}
+                                  className="absolute inset-0 rounded-lg bg-surface shadow-sm"
+                                />
+                              )}
+                              <span className="relative z-10">
+                                {lang === "zh" ? chip.zh : chip.en}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
 
                     {/* Scalable Genre Chips */}
                     <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pt-0.5">
@@ -392,6 +398,7 @@ export function ExhibitionSwitcher({
                           theme === "dark"
                             ? item.accentHex
                             : item.accentLightHex;
+                        const itemTokens = getNovelThemeTokens(item.theme);
 
                         if (!isLive || !item.href) {
                           return (
@@ -428,9 +435,7 @@ export function ExhibitionSwitcher({
                             onClick={() => setOpen(false)}
                             className={`group flex items-center justify-between gap-3 rounded-xl border p-4 transition ${
                               isCurrent
-                                ? item.theme === "cinnabar"
-                                  ? "border-cinnabar/45 bg-cinnabar/10"
-                                  : "border-gold/45 bg-gold/10"
+                                ? itemTokens.pillActive
                                 : "border-line/10 bg-surface hover:border-line/25 hover:bg-stage/55"
                             }`}
                           >
@@ -451,11 +456,7 @@ export function ExhibitionSwitcher({
                             </div>
                             {isCurrent ? (
                               <span
-                                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                                  item.theme === "cinnabar"
-                                    ? "bg-cinnabar/15 text-cinnabar"
-                                    : "bg-gold/15 text-gold"
-                                }`}
+                                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${itemTokens.badge}`}
                               >
                                 <span
                                   className="h-1.5 w-1.5 rounded-full"

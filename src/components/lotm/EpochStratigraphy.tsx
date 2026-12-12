@@ -3,6 +3,7 @@
 import React, { useCallback, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { EPOCHS, ORTHODOX_DEITIES } from "@/data/lotm";
+import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
 import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
 import { useFocusTarget } from "@/lib/focusBus";
@@ -258,28 +259,29 @@ export function EpochStratigraphy() {
   return (
     <section
       id="epochs"
-      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+      className="relative border-b border-line/10 bg-canvas pb-10 pt-9 sm:pb-20 sm:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              {t("04 · Archaeological History", "04 · 考古式五纪元史观")}
+        <ExhibitionSectionHeader
+          theme="gold"
+          eyebrow={{
+            en: "03B · Archaeological History",
+            zh: "03B · 考古式五纪元史观",
+          }}
+          title={{
+            en: "Five Epochs Beneath the Crimson Moon",
+            zh: "绯红之月下的五纪元地层",
+          }}
+          description={{
+            en: "Dig downward from 1349 Backlund to uncover erased history—and see which Orthodox Deities betrayed the Ancient Sun God.",
+            zh: "点击地质层从 1349 年地表逐层向下挖掘隐秘真相，并查看七大正神在背叛盛宴中的旧账。",
+          }}
+          rightSlot={
+            <span className="inline-flex w-fit items-center rounded-xl border border-cinnabar/25 bg-cinnabar/8 px-3.5 py-2 text-xs font-medium text-cinnabar">
+              {t("Redacted Church Scripture vs Buried Truth", "圣典划删叙事 ✕ 地下出土真相")}
             </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-              {t("Five Epochs Beneath the Crimson Moon", "绯红之月下的五纪元地层")}
-            </h2>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
-              {t(
-                "Dig downward from 1349 Backlund to uncover erased history—and see which Orthodox Deities betrayed the Ancient Sun God.",
-                "点击地质层从 1349 年地表逐层向下挖掘隐秘真相，并查看七大正神在背叛盛宴中的旧账。"
-              )}
-            </p>
-          </div>
-          <span className="inline-flex w-fit items-center rounded-xl border border-cinnabar/25 bg-cinnabar/8 px-3.5 py-2 text-xs font-medium text-cinnabar">
-            {t("Redacted Church Scripture vs Buried Truth", "圣典划删叙事 ✕ 地下出土真相")}
-          </span>
-        </div>
+          }
+        />
 
         <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
           {/* Left: Interactive 5-Layer Geological Cross Section */}

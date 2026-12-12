@@ -2,10 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Mail, MessageSquarePlus, Sparkles, Wrench } from "lucide-react";
+import { Check, Copy, FileCheck2, Mail, MessageSquarePlus, Sparkles, Wrench } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-
-const EMAIL = "368685189@qq.com";
+import { CONTACT_EMAIL } from "@/lib/seo";
 
 export function ContactContent() {
   const { t } = useLanguage();
@@ -13,11 +12,11 @@ export function ContactContent() {
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${EMAIL}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
     }
   };
 
@@ -45,15 +44,15 @@ export function ContactContent() {
 
         <div className="mt-3.5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <a
-            href={`mailto:${EMAIL}`}
+            href={`mailto:${CONTACT_EMAIL}`}
             className="break-all font-mono text-xl font-bold text-ink transition hover:text-gold sm:text-2xl"
           >
-            {EMAIL}
+            {CONTACT_EMAIL}
           </a>
 
           <div className="flex flex-wrap gap-2.5">
             <a
-              href={`mailto:${EMAIL}`}
+              href={`mailto:${CONTACT_EMAIL}`}
               className="btn-luxury-gold inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
               <Mail className="h-4 w-4" />
@@ -124,19 +123,43 @@ export function ContactContent() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
             {t(
-              "Vote on which universe to visualize next—RMJI, Dao of the Bizarre Immortal, or another classic.",
-              "想看哪部作品做成图鉴？《凡人修仙传》《道诡异仙》或其他作品都可来信许愿。"
+              "Vote on which universe to visualize next—A Record of a Mortal's Journey, Renegade Immortal, or Shadow Slave.",
+              "想看哪部作品做成图鉴？《凡人修仙传》《仙逆》或其他经典作品都可来信许愿。"
             )}
           </p>
         </div>
-
-        <p className="mt-4 border-t border-line/10 pt-3.5 text-xs leading-relaxed text-ink-muted">
-          {t(
-            "Messages are typically reviewed within 48 hours. This inbox also handles copyright/DMCA notices, privacy questions, and editorial collaboration inquiries.",
-            "站长通常会在 48 小时内查收并回复邮件。本邮箱同时受理版权/DMCA 沟通、隐私咨询与内容合作事宜。"
-          )}
-        </p>
       </div>
+
+      {/* Submission & Correction Guidelines */}
+      <section className="surface-plate mt-8 rounded-2xl p-6 sm:p-8">
+        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+          <FileCheck2 className="h-4 w-4" />
+          <span>{t("Submission & Rightsholder Guidelines", "勘误投稿与版权沟通规范")}</span>
+        </div>
+        <h2 className="mt-2 font-cinzel text-xl font-bold text-ink">
+          {t("How to Help Us Keep Every Exhibition Canon-Accurate", "如何让我们的勘误与反馈最快落地")}
+        </h2>
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink-secondary">
+          <p>
+            {t(
+              "1. Canon Citations & Terminology: When reporting a potion formula discrepancy, Gu rank detail, or Siming authority nuance, please include the novel title, Volume/Book number, and approximate chapter range along with whether you are referencing the original Qidian Chinese text or the licensed WebNovel English release.",
+              "1. 原著考据与译名勘误：提交序列能力、蛊虫转数或司命权柄修正时，请尽量附带作品名、卷次与大致章节范围，并说明对照的是起点中文原著还是官方英文译本。"
+            )}
+          </p>
+          <p>
+            {t(
+              "2. Copyright, DMCA & Attribution Requests: MERIDIAN Atlas does not host novel chapters, EPUB/PDF downloads, or unauthorized third-party fanart. Rightsholders, translators, or artists seeking attribution adjustments or content removal may write with the specific page URL and ownership verification for priority handling within 48 hours.",
+              "2. 版权与 DMCA 事务：本站不托管任何小说正文、电子书资源或未授权同人图。如版权方、官方译者或画师需补充署名或申请移除相关条目，请在邮件中附上具体页面 URL 与权属说明，站长将在 48 小时内优先核实处理。"
+            )}
+          </p>
+          <p>
+            {t(
+              "3. Privacy & Advertising Inquiries: Questions regarding browser localStorage preferences, GDPR/CCPA opt-outs, or Google AdSense compliance are also handled directly at this address.",
+              "3. 隐私与广告合规咨询：有关本地存储偏好、GDPR/CCPA 退出选项或 Google AdSense 广告投放的疑问，同样可通过本邮箱直接联系站长。"
+            )}
+          </p>
+        </div>
+      </section>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line/10 pt-6 text-sm">
         <Link

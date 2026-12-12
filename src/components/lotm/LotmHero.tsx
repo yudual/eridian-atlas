@@ -1,112 +1,141 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, m } from "motion/react";
 import { FlaskConical, ShieldAlert, Sparkles } from "lucide-react";
-import { CORE_RULES } from "@/data/lotm";
-import { AmbientCanvas } from "@/components/AmbientCanvas";
 import {
-  AtmosphericWash,
-  CountUpNumber,
-  EASE_EDITORIAL,
-  Reveal,
-} from "@/components/MotionPrimitives";
+  ExhibitionHero,
+  type HeroPlateConfig,
+} from "@/components/exhibition/ExhibitionHero";
+import {
+  type CoreLawItem,
+  ExhibitionCoreLaws,
+  ExhibitionStoryStrip,
+  type StoryStripItem,
+} from "@/components/exhibition/ExhibitionOverviewBlocks";
+import { Reveal } from "@/components/MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
-import { dispatchHashJump } from "@/lib/focusBus";
+import { CORE_RULES } from "@/data/lotm";
 import { LOTM_CORE_RULES_ZH } from "@/data/zh-lore";
 
-interface StarNode {
-  id: string;
-  label: string;
-  zhLabel: string;
-  left: string;
-  top: string;
-  note: string;
-  zhNote: string;
-}
+const LOTM_HERO_PLATE: HeroPlateConfig = {
+  title: { en: "Grey Fog Observatory", zh: "灰雾星象观测台" },
+  hint: { en: "Tap Pins", zh: "点击光点" },
+  imageSrc: "/images/art/lotm-hero.webp",
+  imageAlt: {
+    en: "Sefirah Castle above the Grey Fog",
+    zh: "灰雾之上的源堡与绯红之月",
+  },
+  pinStyle: "orb",
+  defaultNodeId: "sefirah-castle",
+  annotationLabel: { en: "Observatory Pin", zh: "星象坐标" },
+  frameClass: "border-gold/25 bg-[#121722] text-[#F5F0E8]",
+  headerTextClass: "text-[#B8C0D0]",
+  hintTextClass: "text-[#E8C476]",
+  captionBgClass: "bg-[#0D111A]/90",
+  gradientBottomClass: "from-[#121722] via-transparent to-black/25",
+  pinActiveClass:
+    "scale-110 border-[#FFF4D1] bg-[#E8C476]/35 shadow-[0_0_16px_rgba(232,196,118,0.85)]",
+  pinIdleClass:
+    "border-[#E8C476]/60 bg-[#121722]/75 hover:scale-110 hover:border-[#FFF4D1]",
+  mobileActivePillClass:
+    "border-[#E8C476]/60 bg-[#E8C476]/15 text-[#F6DDA0]",
+  mobileIdlePillClass: "border-white/15 bg-white/5 text-[#C8CFDE]",
+  annotationTitleClass: "text-[#E8C476]",
+  nodes: [
+    {
+      id: "crimson-moon",
+      label: { en: "Crimson Moon", zh: "绯红之月" },
+      left: "52%",
+      top: "17%",
+      isAccentPin: true,
+      labelPlacement: "right",
+      note: {
+        en: "Every transmigration and eldritch ritual echoes beneath Backlund's crimson moonlight.",
+        zh: "每一次穿越、祈祷与神秘学仪式，都倒映在绯红月色之下。",
+      },
+    },
+    {
+      id: "sefirah-castle",
+      label: { en: "Sefirah Castle", zh: "灰雾源堡" },
+      left: "50%",
+      top: "49%",
+      note: {
+        en: "A mysterious palace above the Grey Fog—origin of Klein's Luck Enhancement Ritual.",
+        zh: "悬于灰雾之上的古老殿堂——克莱恩开启塔罗会的核心之地。",
+      },
+    },
+    {
+      id: "zhou",
+      label: { en: "1349 Backlund", zh: "1349 · 廷根迷雾" },
+      left: "26%",
+      top: "74%",
+      note: {
+        en: "Zhou Mingrui wakes in the Iron Age with a bullet hole and a Chinese diary.",
+        zh: "黑铁纪元 1349 年，周明瑞带着弹孔与日记在异世苏醒。",
+      },
+    },
+  ],
+};
 
-const STAR_NODES: StarNode[] = [
+const STORY_ACTS: StoryStripItem[] = [
   {
-    id: "crimson-moon",
-    label: "Crimson Moon",
-    zhLabel: "绯红之月",
-    left: "52%",
-    top: "17%",
-    note: "Every transmigration and eldritch ritual echoes beneath Backlund's crimson moonlight.",
-    zhNote: "每一次穿越、祈祷与神秘学仪式，都倒映在绯红月色之下。",
+    id: "act-1",
+    tag: { en: "ACT I", zh: "第一幕" },
+    sub: { en: "Vol. 1 · Ch. 1–213", zh: "第一卷 · 1–213章" },
+    title: { en: "Tingen Nighthawks", zh: "廷根值夜者" },
+    desc: {
+      en: "Detective mystery, bread prices, and learning the Acting Method as a mortal Seer.",
+      zh: "面包物价、侦探悬疑与廷根日常——作为凡人占卜家一步步领悟“扮演法”。",
+    },
   },
   {
-    id: "sefirah-castle",
-    label: "Sefirah Castle",
-    zhLabel: "灰雾源堡",
-    left: "50%",
-    top: "49%",
-    note: "A mysterious palace above the Grey Fog—origin of Klein's Luck Enhancement Ritual.",
-    zhNote: "悬于灰雾之上的古老殿堂——克莱恩开启塔罗会的核心之地。",
+    id: "act-2",
+    tag: { en: "ACT II", zh: "第二幕" },
+    sub: { en: "Vol. 2 · Backlund", zh: "第二卷 · 贝克兰德" },
+    title: { en: "Grey Fog & Tarot Club", zh: "灰雾与塔罗会" },
+    desc: {
+      en: "Klein masquerades as 'The Fool' above the fog while surviving industrial conspiracies.",
+      zh: "在灰雾之上端坐扮演“愚者”，同时在贝克兰德工业迷雾与阶级暗流中艰难求生。",
+    },
   },
   {
-    id: "zhou",
-    label: "1349 Backlund",
-    zhLabel: "1349 · 廷根迷雾",
-    left: "26%",
-    top: "74%",
-    note: "Zhou Mingrui wakes in the Iron Age with a bullet hole and a Chinese diary.",
-    zhNote: "黑铁纪元 1349 年，周明瑞带着弹孔与日记在异世苏醒。",
-  },
-];
-
-const STORY_ACTS = [
-  {
-    act: "ACT I",
-    zhAct: "第一幕",
-    title: "Tingen Nighthawks",
-    zhTitle: "廷根值夜者",
-    sub: "Vol. 1 · Ch. 1–213",
-    zhSub: "第一卷 · 1–213章",
-    desc: "Detective mystery, bread prices, and learning the Acting Method as a mortal Seer.",
-    zhDesc: "面包物价、侦探悬疑与廷根日常——作为凡人占卜家一步步领悟“扮演法”。",
-    spoiler: "safe" as const,
+    id: "act-3",
+    tag: { en: "ACT III", zh: "第三幕" },
+    sub: { en: "Vol. 3–5 · Gehrman Sparrow", zh: "第三至五卷 · 格尔曼" },
+    title: { en: "High Seas & Demigod", zh: "狂暴海与半神" },
+    desc: {
+      en: "Bounty hunting across treacherous oceans as Angel-level factions trigger continental war.",
+      zh: "化身疯狂冒险家“格尔曼·斯帕罗”横扫大海，随后卷入天使棋局与大陆战争。",
+    },
   },
   {
-    act: "ACT II",
-    zhAct: "第二幕",
-    title: "Grey Fog & Tarot Club",
-    zhTitle: "灰雾与塔罗会",
-    sub: "Vol. 2 · Backlund",
-    zhSub: "第二卷 · 贝克兰德",
-    desc: "Klein masquerades as 'The Fool' above the fog while surviving industrial conspiracies.",
-    zhDesc: "在灰雾之上端坐扮演“愚者”，同时在贝克兰德工业迷雾与阶级暗流中艰难求生。",
-    spoiler: "safe" as const,
-  },
-  {
-    act: "ACT III",
-    zhAct: "第三幕",
-    title: "High Seas & Demigod",
-    zhTitle: "狂暴海与半神",
-    sub: "Vol. 3–5 · Gehrman Sparrow",
-    zhSub: "第三至五卷 · 格尔曼",
-    desc: "Bounty hunting across treacherous oceans as Angel-level factions trigger continental war.",
-    zhDesc: "化身疯狂冒险家“格尔曼·斯帕罗”横扫大海，随后卷入天使棋局与大陆战争。",
-    spoiler: "mid" as const,
-  },
-  {
-    act: "ACT IV",
-    zhAct: "第四幕",
-    title: "Apocalypse & Apotheosis",
-    zhTitle: "末日真相与登神",
-    sub: "Vol. 6–8 · Sequence 0",
-    zhSub: "第六至八卷 · 序列0",
-    desc: "Excavating Chernobyl's truth and racing Amon for the Lord of the Mysteries throne.",
-    zhDesc: "揭开切尔诺贝利与现代地球的震撼真相，与阿蒙展开决定宇宙命运的诡秘之主争夺战。",
-    spoiler: "full" as const,
+    id: "act-4",
+    tag: { en: "ACT IV", zh: "第四幕" },
+    sub: { en: "Vol. 6–8 · Sequence 0", zh: "第六至八卷 · 序列0" },
+    title: { en: "Apocalypse & Apotheosis", zh: "末日真相与登神" },
+    desc: {
+      en: "Excavating Chernobyl's truth and racing Amon for the Lord of the Mysteries throne.",
+      zh: "揭开切尔诺贝利与现代地球的震撼真相，与阿蒙展开决定宇宙命运的诡秘之主争夺战。",
+    },
   },
 ];
 
 const RULE_FORMULAS: Record<string, { en: string; zh: string }> = {
   acting: { en: "Potion + Acting → Sanity", zh: "魔药 + 扮演 = 消化" },
   conservation: { en: "Fixed Pool · Zero Creation", zh: "特性守恒 · 聚合定律" },
-  corruption: { en: "Humanity ⚖ Divinity", zh: "人性锚点 ⚖ 神性失控" },
+  madness: { en: "Humanity ⚖ Divinity", zh: "人性锚点 ⚖ 神性失控" },
 };
+
+const LOTM_CORE_LAWS: CoreLawItem[] = CORE_RULES.map((rule) => {
+  const zh = LOTM_CORE_RULES_ZH[rule.id];
+  return {
+    id: rule.id,
+    formula: RULE_FORMULAS[rule.id],
+    title: { en: rule.title, zh: zh?.title ?? rule.title },
+    summary: { en: rule.summary, zh: zh?.summary ?? rule.summary },
+    detail: { en: rule.detail, zh: zh?.detail ?? rule.detail },
+  };
+});
 
 const ACTING_SIM_POTIONS = [
   {
@@ -310,309 +339,77 @@ function PotionActingLab() {
 }
 
 export function LotmHeroBanner() {
-  const { lang, t } = useLanguage();
-  const [selectedStarId, setSelectedStarId] = useState<string>(STAR_NODES[1].id);
-
-  const activeStar =
-    STAR_NODES.find((s) => s.id === selectedStarId) ?? STAR_NODES[1];
-
   return (
-    <section
-      id="overview"
-      className="relative overflow-hidden border-b border-line/10 bg-canvas pb-12 pt-10 sm:pb-16 sm:pt-14"
-    >
-      <AtmosphericWash variant="lotm" />
-      <div className="absolute inset-0 opacity-85">
-        <AmbientCanvas accent="gold" density={55} />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Title + Hook + Stats */}
-          <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-                {t("Exhibit 01 · Cuttlefish", "01 号展厅 · 爱潜水的乌贼")}
-              </div>
-            </div>
-
-            <h1 className="mt-5 font-cinzel text-3xl font-bold leading-[1.15] tracking-wide text-ink sm:text-5xl lg:text-6xl">
-              {t("LORD OF THE MYSTERIES", "诡秘之主 · 设定图鉴")}
-            </h1>
-
-            <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-gold/25 bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              {t(
-                "Steampunk Sherlock Holmes × Eldritch Lovecraft",
-                "蒸汽朋克福尔摩斯 × 不可名状克苏鲁"
-              )}
-            </div>
-
-            <p className="mt-3.5 max-w-2xl font-cormorant text-xl italic leading-relaxed text-ink-secondary sm:text-2xl">
-              {t(
-                "“From a mortal Seer in misty Tingen to the throne above the Grey Fog.”",
-                "“从廷根迷雾中的凡人占卜家，步步登临灰雾之上的古老王座。”"
-              )}
-            </p>
-
-            {/* Quick Stat Strip */}
-            <div className="mt-6 grid max-w-xl grid-cols-3 gap-4 border-y border-line/12 py-4 sm:mt-7">
-              <div>
-                <div className="font-cinzel text-2xl font-bold text-gold sm:text-3xl">
-                  <CountUpNumber value={22} />
-                </div>
-                <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
-                  {t("Beyonder Pathways", "非凡途径")}
-                </div>
-              </div>
-              <div>
-                <div className="font-cinzel text-2xl font-bold text-gold sm:text-3xl">
-                  <CountUpNumber value={220} />
-                </div>
-                <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
-                  {t("Total Sequences", "完整序列")}
-                </div>
-              </div>
-              <div>
-                <div className="font-cinzel text-2xl font-bold text-gold sm:text-3xl">
-                  <CountUpNumber value={9} />
-                </div>
-                <div className="mt-0.5 text-xs font-medium text-ink-muted sm:text-[13px]">
-                  {t("Primordial Sefirot", "大源质")}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3.5">
-              <button
-                type="button"
-                onClick={() => dispatchHashJump("pathways")}
-                className="btn-luxury-gold flex items-center justify-center rounded-xl px-4 py-3 text-center text-sm font-semibold sm:px-6"
-              >
-                {t("Explore 22 Pathways", "探索 22 条途径")}
-              </button>
-              <button
-                type="button"
-                onClick={() => dispatchHashJump("tarot-club")}
-                className="surface-plate flex items-center justify-center rounded-xl px-4 py-3 text-center text-sm font-semibold text-ink hover:border-gold/50 sm:px-6"
-              >
-                {t("Enter Tarot Club", "进入塔罗会")}
-              </button>
-            </div>
-          </div>
-
-          {/* Right: Illustrated Observatory Focal Canvas */}
-          <div className="lg:col-span-5">
-            <div className="relative w-full overflow-hidden rounded-2xl border border-gold/25 bg-[#121722] text-[#F5F0E8] shadow-lg">
-              <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B8C0D0]">
-                <span>{t("Grey Fog Observatory", "灰雾星象观测台")}</span>
-                <span className="text-[#E8C476]">{t("Tap Pins", "点击光点")}</span>
-              </div>
-
-              <div className="relative h-56 w-full overflow-hidden sm:h-64">
-                <img
-                  src="/images/art/lotm-hero.webp"
-                  alt={t("Sefirah Castle above the Grey Fog", "灰雾之上的源堡与绯红之月")}
-                  width={1376}
-                  height={768}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121722] via-transparent to-black/25"
-                />
-
-                {STAR_NODES.map((node) => {
-                  const active = node.id === selectedStarId;
-                  return (
-                    <button
-                      key={node.id}
-                      type="button"
-                      onClick={() => setSelectedStarId(node.id)}
-                      style={{ left: node.left, top: node.top }}
-                      aria-label={t(node.label, node.zhLabel)}
-                      className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
-                    >
-                      <span
-                        className={`relative flex h-6 w-6 items-center justify-center rounded-full border transition ${
-                          active
-                            ? "scale-110 border-[#FFF4D1] bg-[#E8C476]/35 shadow-[0_0_16px_rgba(232,196,118,0.85)]"
-                            : "border-[#E8C476]/60 bg-[#121722]/75 hover:scale-110 hover:border-[#FFF4D1]"
-                        }`}
-                      >
-                        {active && (
-                          <span className="absolute inset-0 animate-ping rounded-full bg-[#E8C476]/45" />
-                        )}
-                        <span
-                          className={`h-2 w-2 rounded-full ${
-                            node.id === "crimson-moon" ? "bg-[#F2877E]" : "bg-[#FFF4D1]"
-                          }`}
-                        />
-                      </span>
-                      <span
-                        className={`hidden whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-sm sm:inline-block ${
-                          node.id === "crimson-moon"
-                            ? "absolute left-7 top-1/2 -translate-y-1/2"
-                            : "mt-1"
-                        } ${
-                          active
-                            ? "border-[#E8C476]/70 bg-[#121722]/90 text-[#F6DDA0]"
-                            : "border-white/15 bg-[#121722]/70 text-[#D4D9E3]"
-                        }`}
-                      >
-                        {t(node.label, node.zhLabel)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Quick Touch Node Pills (Mobile) */}
-              <div className="flex flex-wrap gap-1.5 px-4 pt-3 sm:hidden">
-                {STAR_NODES.map((node) => {
-                  const active = node.id === selectedStarId;
-                  return (
-                    <button
-                      key={node.id}
-                      type="button"
-                      onClick={() => setSelectedStarId(node.id)}
-                      className={`rounded-full border px-2.5 py-1 text-xs font-medium transition ${
-                        active
-                          ? "border-[#E8C476]/60 bg-[#E8C476]/15 text-[#F6DDA0]"
-                          : "border-white/15 bg-white/5 text-[#C8CFDE]"
-                      }`}
-                    >
-                      {t(node.label, node.zhLabel)}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Floating Annotation Bar */}
-              <div className="m-3.5 rounded-xl border border-white/10 bg-[#0D111A]/90 px-4 py-3 text-left">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#E8C476]">
-                    {t(activeStar.label, activeStar.zhLabel)}
-                  </span>
-                  <span className="text-[11px] text-[#9AA2B5]">
-                    {t("Observatory Pin", "星象坐标")}
-                  </span>
-                </div>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-[#E3DFD6]">
-                  {t(activeStar.note, activeStar.zhNote)}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <ExhibitionHero
+      theme="gold"
+      ambientDensity={55}
+      eyebrow={{
+        en: "Exhibit 01 · Cuttlefish",
+        zh: "01 号展厅 · 爱潜水的乌贼",
+      }}
+      title={{
+        en: "LORD OF THE MYSTERIES",
+        zh: "诡秘之主 · 设定图鉴",
+      }}
+      pitch={{
+        en: "Steampunk Sherlock Holmes × Eldritch Lovecraft",
+        zh: "蒸汽朋克福尔摩斯 × 不可名状克苏鲁",
+      }}
+      quote={{
+        en: "“From a mortal Seer in misty Tingen to the throne above the Grey Fog.”",
+        zh: "“从廷根迷雾中的凡人占卜家，步步登临灰雾之上的古老王座。”",
+      }}
+      stats={[
+        { value: 22, label: { en: "Beyonder Pathways", zh: "非凡途径" } },
+        { value: 220, label: { en: "Total Sequences", zh: "完整序列" } },
+        { value: 9, label: { en: "Primordial Sefirot", zh: "大源质" } },
+      ]}
+      ctas={[
+        {
+          label: { en: "Explore 22 Pathways", zh: "探索 22 条途径" },
+          targetHash: "pathways",
+          variant: "primary",
+        },
+        {
+          label: { en: "Enter Tarot Club", zh: "进入塔罗会" },
+          targetHash: "tarot-club",
+          variant: "secondary",
+        },
+      ]}
+      plate={LOTM_HERO_PLATE}
+    />
   );
 }
 
 export function LotmOverviewContent() {
-  const { lang, t } = useLanguage();
-  const [selectedRuleId, setSelectedRuleId] = useState<string | null>(
-    CORE_RULES[0].id
-  );
-
   return (
-    <section className="relative border-b border-line/10 bg-canvas pb-14 pt-10 sm:pb-20 sm:pt-14">
+    <section className="relative border-b border-line/10 bg-canvas pb-10 pt-9 sm:pb-20 sm:pt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* 4-Act Story at a Glance Strip */}
-        <Reveal>
-          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
-            <span>{t("Story at a Glance · 4 Acts", "全书四幕剧情总览")}</span>
-            <span className="text-gold">
-              {t("Vol. 1 → Vol. 8", "第一卷 → 第八卷")}
-            </span>
-          </div>
-          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
-            {STORY_ACTS.map((item) => (
-              <div
-                key={item.act}
-                className="surface-plate w-[78vw] max-w-[290px] shrink-0 snap-start rounded-2xl p-5 sm:w-auto sm:max-w-none"
-              >
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <span className="text-gold">{t(item.act, item.zhAct)}</span>
-                  <span className="text-ink-muted">{t(item.sub, item.zhSub)}</span>
-                </div>
-                <div className="mt-2 font-cinzel text-base font-bold text-ink">
-                  {t(item.title, item.zhTitle)}
-                </div>
-                <div className="mt-2.5">
-                  <p className="text-sm leading-relaxed text-ink-secondary">
-                    {t(item.desc, item.zhDesc)}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
+        <ExhibitionStoryStrip
+          theme="gold"
+          heading={{
+            en: "Story at a Glance · 4 Acts",
+            zh: "全书四幕剧情总览",
+          }}
+          rangeLabel={{
+            en: "Vol. 1 → Vol. 8",
+            zh: "第一卷 → 第八卷",
+          }}
+          items={STORY_ACTS}
+        />
 
-        {/* Interactive Acting Method & Sanity Simulator */}
-        <Reveal delay={0.05}>
+        <ExhibitionCoreLaws
+          theme="gold"
+          heading={{
+            en: "Three Iron Laws of the Beyonder World (Tap to expand)",
+            zh: "非凡世界三大铁律（点击展开详情）",
+          }}
+          items={LOTM_CORE_LAWS}
+          defaultOpenFirst
+        />
+
+        <Reveal delay={0.1}>
           <PotionActingLab />
-        </Reveal>
-
-        {/* 3 Clickable Core World Rules */}
-        <Reveal delay={0.08} className="mt-10 sm:mt-12">
-          <div className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
-            {t(
-              "Three Iron Laws of the Beyonder World (Tap to expand)",
-              "非凡世界三大铁律（点击展开详情）"
-            )}
-          </div>
-          <div className="grid items-start gap-4 md:grid-cols-3">
-            {CORE_RULES.map((rule) => {
-              const active = rule.id === selectedRuleId;
-              const zh = LOTM_CORE_RULES_ZH[rule.id];
-              const formula = RULE_FORMULAS[rule.id];
-              return (
-                <button
-                  key={rule.id}
-                  type="button"
-                  onClick={() => setSelectedRuleId(active ? null : rule.id)}
-                  className={`rounded-2xl p-5 text-left transition-all sm:p-6 ${
-                    active
-                      ? "surface-plate-gold"
-                      : "surface-plate hover:border-line/25"
-                  }`}
-                >
-                  {formula && (
-                    <span className="inline-flex rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-gold">
-                      {lang === "zh" ? formula.zh : formula.en}
-                    </span>
-                  )}
-                  <div className="mt-3 font-cinzel text-lg font-bold text-ink">
-                    {lang === "zh" && zh ? zh.title : rule.title}
-                  </div>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-ink-secondary">
-                    {lang === "zh" && zh ? zh.summary : rule.summary}
-                  </p>
-                  <AnimatePresence initial={false}>
-                    {active && (
-                      <m.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
-                        className="overflow-hidden"
-                      >
-                        <div className="mt-3.5 border-t border-line/10 pt-3">
-                          <p className="text-[14px] leading-[1.7] text-ink">
-                            {lang === "zh" && zh ? zh.detail : rule.detail}
-                          </p>
-                        </div>
-                      </m.div>
-                    )}
-                  </AnimatePresence>
-                </button>
-              );
-            })}
-          </div>
         </Reveal>
       </div>
     </section>

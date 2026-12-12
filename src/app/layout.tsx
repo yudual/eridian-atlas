@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -59,20 +58,19 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lord of the Mysteries & Reverend Insanity Visual Atlas",
+    default: "MERIDIAN — Chinese Web Fiction Visual Lore Atlas",
     template: "%s | MERIDIAN",
   },
   description:
-    "Interactive, spoiler-safe visual lore atlas for Lord of the Mysteries (22 Pathways, 9 Sefirot, Tarot Club) and Reverend Insanity (Ranks 1–9, Ten Venerables, Five Regions).",
+    "Interactive, spoiler-safe visual lore atlas, deep guides, and pathway quizzes for Lord of the Mysteries, Reverend Insanity, and Dao of the Bizarre Immortal.",
   keywords: [
     "Lord of the Mysteries pathways explained",
     "LOTM 22 pathways chart",
     "Sefirah Castle Tarot Club",
-    "Klein Moretti Fool pathway",
     "Reverend Insanity cultivation ranks",
     "Fang Yuan Reverend Insanity",
-    "Spring Autumn Cicada",
-    "Ten Venerables Reverend Insanity",
+    "Dao of the Bizarre Immortal",
+    "Li Huowang Siming Baiyu Capital",
     "Chinese webnovel cultivation guide",
     "MERIDIAN Visual Atlas",
   ],
@@ -82,7 +80,7 @@ export const metadata: Metadata = {
     siteName: "MERIDIAN Atlas",
     title: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
     description:
-      "Interactive, spoiler-safe lore atlas for Lord of the Mysteries (22 Pathways, 9 Sefirot, Tarot Club) & Reverend Insanity (Ranks 1–9 Gu, Five Regions, Ten Venerables).",
+      "Interactive, spoiler-safe lore atlas for Lord of the Mysteries (22 Pathways, 9 Sefirot), Reverend Insanity (Ranks 1–9, Ten Venerables), and Dao of the Bizarre Immortal (Simings, Triple-World).",
     images: [
       {
         url: "/og-cover.png",
@@ -96,7 +94,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MERIDIAN — Visual Atlas of Chinese Web Fiction",
     description:
-      "Interactive, spoiler-safe visual atlas for Lord of the Mysteries & Reverend Insanity.",
+      "Interactive, spoiler-safe visual lore atlas for Lord of the Mysteries, Reverend Insanity & Dao of the Bizarre Immortal.",
     images: [
       {
         url: "/og-cover.png",
@@ -150,6 +148,11 @@ export default function RootLayout({
           }}
         />
         <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060661031618843"
+          crossOrigin="anonymous"
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
@@ -158,12 +161,6 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-[100dvh] bg-canvas font-sans text-ink antialiased selection:bg-gold/25 selection:text-ink"
       >
-        <Script
-          id="adsense-script"
-          strategy="afterInteractive"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7060661031618843"
-          crossOrigin="anonymous"
-        />
         <MotionProvider>
           <ThemeProvider>
             <LanguageProvider>

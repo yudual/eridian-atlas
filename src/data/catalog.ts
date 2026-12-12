@@ -1,10 +1,6 @@
-export type NovelGenre = "mystery" | "cultivation" | "horror";
+import type { NovelThemeKey } from "@/lib/exhibition";
 
-export interface ChapterNavItem {
-  id: string;
-  label: string;
-  zhLabel: string;
-}
+export type NovelGenre = "mystery" | "cultivation" | "horror";
 
 export const GENRE_META: Record<NovelGenre, { en: string; zh: string }> = {
   mystery: { en: "Mystery & Occult", zh: "诡秘悬疑" },
@@ -30,13 +26,12 @@ export interface NovelCatalogItem {
   scaleLabel: { en: string; zh: string };
   accentHex: string;
   accentLightHex: string;
-  theme: "gold" | "cinnabar" | "neutral";
+  theme: NovelThemeKey;
   tagline: string;
   zhTagline: string;
   summary: string;
   zhSummary: string;
   highlights: { en: string; zh: string }[];
-  chapters?: ChapterNavItem[];
   /** Future slot for custom character/key-art illustration */
   coverImage?: string;
 }
@@ -73,14 +68,6 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
       { en: "9 Sefirot", zh: "九大源质" },
       { en: "Tarot Club", zh: "塔罗会图鉴" },
     ],
-    chapters: [
-      { id: "overview", label: "Overview", zhLabel: "概览" },
-      { id: "pathways", label: "Pathways", zhLabel: "22途径" },
-      { id: "sefirot", label: "Sefirot", zhLabel: "九大源质" },
-      { id: "epochs", label: "Epochs", zhLabel: "五纪元" },
-      { id: "tarot-club", label: "Tarot Club", zhLabel: "塔罗会" },
-      { id: "culture", label: "Culture", zhLabel: "圈内文化" },
-    ],
   },
   {
     id: "ri",
@@ -113,70 +100,37 @@ export const NOVEL_CATALOG: NovelCatalogItem[] = [
       { en: "10 Venerables", zh: "十大尊者" },
       { en: "Legends of Ren Zu", zh: "人祖传寓言" },
     ],
-    chapters: [
-      { id: "overview", label: "Overview", zhLabel: "概览" },
-      { id: "nine-ranks", label: "Nine Ranks", zhLabel: "一至九转" },
-      { id: "gu-system", label: "Gu & Paths", zhLabel: "名蛊杀招" },
-      { id: "fang-yuan", label: "Fang Yuan", zhLabel: "方源与诗词" },
-      { id: "culture", label: "Culture", zhLabel: "读者文化" },
-    ],
-  },
-  {
-    id: "rmji",
-    index: "03",
-    title: "A Record of a Mortal’s Journey",
-    zhTitle: "凡人修仙传",
-    shortTitle: "RMJI",
-    zhShortTitle: "凡人",
-    author: "Wang Yu",
-    zhAuthor: "忘语",
-    href: null,
-    status: "upcoming",
-    genre: "cultivation",
-    genreLabel: "Classic Xianxia",
-    zhGenreLabel: "经典凡人流",
-    scaleLabel: { en: "3 Realms · Classic", zh: "人灵仙三界 · 经典" },
-    accentHex: "#68BBA2",
-    accentLightHex: "#1F6A54",
-    theme: "neutral",
-    tagline: "Human · Spirit · Immortal Realms",
-    zhTagline: "人界 · 灵界 · 仙界",
-    summary:
-      "Han Li’s grounded realm-by-realm cultivation path, iconic treasures, and classic formations.",
-    zhSummary:
-      "韩立跨越人界、灵界至仙界的修真境界、法宝与经典阵法图谱。",
-    highlights: [
-      { en: "Realms Guide", zh: "修真境界" },
-      { en: "Treasures", zh: "核心法宝" },
-    ],
   },
   {
     id: "dao-bizarre",
-    index: "04",
+    index: "03",
     title: "Dao of the Bizarre Immortal",
     zhTitle: "道诡异仙",
     shortTitle: "Dao Bizarre",
     zhShortTitle: "道诡",
-    author: "Foxtail’s Pen",
+    author: "Foxtail Quill",
     zhAuthor: "狐尾的笔",
-    href: null,
-    status: "upcoming",
+    href: "/novels/dao-of-the-bizarre-immortal",
+    status: "live",
+    featured: true,
     genre: "horror",
     genreLabel: "Folk Horror Xianxia",
     zhGenreLabel: "民俗克系修仙",
-    scaleLabel: { en: "Folk Horror · Completed", zh: "民俗克系 · 已完结" },
-    accentHex: "#B58383",
-    accentLightHex: "#875353",
-    theme: "neutral",
-    tagline: "Siming · Dual Reality · Sit-Forgetting",
-    zhTagline: "司命 · 双重现实 · 坐忘道",
+    scaleLabel: { en: "5 Vols · 1,021 Ch.", zh: "五卷 · 1021 章" },
+    accentHex: "#D47A88",
+    accentLightHex: "#8F2D42",
+    theme: "talisman",
+    tagline: "50 Heavenly Daos · 5 Histories · Dual Reality",
+    zhTagline: "五十天道 · 五重历史 · 真假双界",
     summary:
-      "Li Huowang’s fractured realities, the Siming hierarchy, and folk-horror cultivation sects.",
+      "Siming pantheon, triple-world projection helix, five parallel histories, and Li Huowang's fractured path.",
     zhSummary:
-      "李火旺的双重现实对照、大傩司命位格与坐忘道、监天司势力图解。",
+      "白玉京司命位格、三维投影宇宙、五重并行历史与李火旺真假交织之路。",
+    coverImage: "/images/art/dao-hero.webp",
     highlights: [
-      { en: "Siming Tiers", zh: "司命位格" },
-      { en: "Dual Reality", zh: "双重世界" },
+      { en: "Siming Pantheon", zh: "司命图谱" },
+      { en: "Triple-World Helix", zh: "三界投影" },
+      { en: "Folk Horror", zh: "民俗考据" },
     ],
   },
 ];
@@ -207,4 +161,19 @@ export function getNovelByPathname(
   return NOVEL_CATALOG.find(
     (item) => Boolean(item.href) && pathname.startsWith(item.href as string)
   );
+}
+
+export function getNextLiveNovel(
+  currentId: string
+): NovelCatalogItem | undefined {
+  const live = getLiveNovels();
+  if (live.length < 2) return undefined;
+  const idx = live.findIndex((item) => item.id === currentId);
+  if (idx === -1) return live[0];
+  return live[(idx + 1) % live.length];
+}
+
+export function getNovelTheme(novelId?: string | null): NovelThemeKey {
+  if (!novelId) return "gold";
+  return getNovelById(novelId)?.theme ?? "gold";
 }

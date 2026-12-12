@@ -6,6 +6,7 @@ import { AnimatePresence, m } from "motion/react";
 import { ArrowRight, Check, Copy, RotateCcw, Sparkles } from "lucide-react";
 import { PATHWAYS } from "@/data/lotm";
 import { LOTM_PATHWAYS_ZH } from "@/data/zh-lore";
+import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { dispatchFocus, dispatchHashJump, pulseSectionHighlight } from "@/lib/focusBus";
 import { useLanguage } from "@/context/LanguageContext";
@@ -289,35 +290,48 @@ export function PathwayQuiz({
     <section
       id="pathway-quiz"
       className={`relative border-b border-line/10 bg-canvas ${
-        standalone ? "pb-12 pt-6 sm:pb-16 sm:pt-8" : "pb-14 pt-12 sm:pb-20 sm:pt-16"
+        standalone ? "pb-12 pt-6 sm:pb-16 sm:pt-8" : "pb-10 pt-9 sm:pb-20 sm:pt-16"
       }`}
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <Reveal>
-          <div className="text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              {t("Interactive Divination · Spoiler-Free", "趣味占卜 · 全程无剧透")}
-            </span>
-            {standalone ? (
+        {standalone ? (
+          <Reveal>
+            <div className="text-center">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                {t("Interactive Divination · Spoiler-Free", "趣味占卜 · 全程无剧透")}
+              </span>
               <h1 className="mt-2 font-cinzel text-3xl font-bold tracking-wide text-ink sm:text-4xl lg:text-[2.65rem]">
                 {t(
                   "Lord of the Mysteries Pathway Quiz",
                   "《诡秘之主》本命非凡途径占卜测试"
                 )}
               </h1>
-            ) : (
-              <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-                {t("Discover Your Beyonder Pathway", "测测你的本命非凡途径")}
-              </h2>
-            )}
-            <p className="mx-auto mt-2.5 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
-              {t(
-                "Four quick scenarios across misty Backlund reveal your innate Sequence 9 potion affinity.",
-                "回答 4 道零剧透的诡秘情景选择题，看看哪一份序列 9 魔药最契合你的天性。"
-              )}
-            </p>
-          </div>
-        </Reveal>
+              <p className="mx-auto mt-2.5 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
+                {t(
+                  "Four quick scenarios across misty Backlund reveal your innate Sequence 9 potion affinity.",
+                  "回答 4 道零剧透的诡秘情景选择题，看看哪一份序列 9 魔药最契合你的天性。"
+                )}
+              </p>
+            </div>
+          </Reveal>
+        ) : (
+          <ExhibitionSectionHeader
+            theme="gold"
+            align="center"
+            eyebrow={{
+              en: "02B · Interactive Divination · Spoiler-Free",
+              zh: "02B · 趣味占卜 · 全程无剧透",
+            }}
+            title={{
+              en: "Discover Your Beyonder Pathway",
+              zh: "测测你的本命非凡途径",
+            }}
+            description={{
+              en: "Four quick scenarios across misty Backlund reveal your innate Sequence 9 potion affinity.",
+              zh: "回答 4 道零剧透的诡秘情景选择题，看看哪一份序列 9 魔药最契合你的天性。",
+            }}
+          />
+        )}
 
         <Reveal delay={0.1}>
           <div className="surface-plate-gold mt-8 overflow-hidden rounded-2xl">

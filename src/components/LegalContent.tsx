@@ -17,7 +17,7 @@ export function PrivacyContent() {
         {t("Privacy Policy", "隐私政策")}
       </h1>
       <p className="mt-2 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
-        {t("Last Updated: December 6, 2026", "最后更新：2026 年 12 月 6 日")}
+        {t("Last Updated: December 12, 2026", "最后更新：2026 年 12 月 12 日")}
       </p>
 
       <div className="surface-plate mt-8 space-y-5 rounded-2xl p-6 text-[15.5px] leading-relaxed text-ink-secondary sm:p-8">
@@ -63,6 +63,15 @@ export function PrivacyContent() {
           >
             {t("Google Ads Settings", "Google 广告设置")}
           </a>
+          {t(" or via the Digital Advertising Alliance opt-out portal at ", " 或通过数字广告联盟选择退出页面 ")}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-gold underline underline-offset-4 hover:text-gold-bright"
+          >
+            aboutads.info/choices
+          </a>
           {t(", and can learn more about how Google manages data in ad products via ", " 关闭个性化广告，并可在 ")}
           <a
             href="https://policies.google.com/technologies/partner-sites"
@@ -79,7 +88,20 @@ export function PrivacyContent() {
         </p>
 
         <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
-          {t("3. Static Hosting & Server Logs", "3. 静态托管与访问日志")}
+          {t(
+            "3. Regional Rights: EEA, UK, Swiss (GDPR) & California (CCPA/CPRA)",
+            "3. 区域隐私权利（欧盟/英国 GDPR 与加州 CCPA/CPRA）"
+          )}
+        </h2>
+        <p>
+          {t(
+            "MERIDIAN Atlas maintains no user accounts, login databases, or personal profiles. For visitors located in the European Economic Area (EEA), the United Kingdom, or Switzerland, third-party advertising requests respect consent preferences and serve non-personalized ads where consent for personalized cookies is not granted. California residents retain the right to opt out of cross-context behavioral advertising via the Google Ads Settings and aboutads.info links above, and may contact us directly for any data inquiry.",
+            "MERIDIAN Atlas 不设用户账号、登录数据库或个人画像库。对于位于欧洲经济区（EEA）、英国与瑞士的访客，第三方广告将严格遵循同意偏好，在未获个性化 Cookie 授权时仅展示非个性化广告；加州访客亦可随时通过上述链接退出跨站定向广告，或联系站长核查与删除相关信息。"
+          )}
+        </p>
+
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
+          {t("4. Static Hosting & Server Logs", "4. 静态托管与访问日志")}
         </h2>
         <p>
           {t(
@@ -89,7 +111,7 @@ export function PrivacyContent() {
         </p>
 
         <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
-          {t("4. External Links", "4. 外部链接")}
+          {t("5. External Links", "5. 外部链接")}
         </h2>
         <p>
           {t(
@@ -99,7 +121,7 @@ export function PrivacyContent() {
         </p>
 
         <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
-          {t("5. Contact & Privacy Inquiries", "5. 隐私问题联系")}
+          {t("6. Contact & Privacy Inquiries", "6. 隐私问题联系")}
         </h2>
         <p>
           {t(
@@ -131,6 +153,9 @@ export function PrivacyContent() {
           <Link href="/about" className="hover:text-ink">
             {t("About MERIDIAN", "关于我们")}
           </Link>
+          <Link href="/terms" className="hover:text-ink">
+            {t("Terms of Use", "使用条款")}
+          </Link>
           <Link href="/copyright" className="hover:text-ink">
             {t("Copyright & DMCA", "版权声明")}
           </Link>
@@ -155,7 +180,7 @@ export function CopyrightContent() {
         {t("Copyright & DMCA Policy", "版权与 DMCA 声明")}
       </h1>
       <p className="mt-2 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
-        {t("Last Updated: December 6, 2026", "最后更新：2026 年 12 月 6 日")}
+        {t("Last Updated: December 12, 2026", "最后更新：2026 年 12 月 12 日")}
       </p>
 
       <div className="surface-plate mt-8 space-y-5 rounded-2xl p-6 text-[15.5px] leading-relaxed text-ink-secondary sm:p-8">
@@ -173,14 +198,17 @@ export function CopyrightContent() {
         </p>
         <p>
           {t(
-            "All visual diagrams, SVG emblems, interactive simulations, lore summaries, and companion essays on this site are original educational and transformative works created to help readers appreciate the worldbuilding and to direct audiences toward official, licensed editions.",
-            "站内所有交互式图解、矢量徽章、世界观梳理、动态展示与导读评论文章均为原创转化教育评述内容，旨在帮助读者理解设定脉络，并引导大家前往正版平台阅读原著。"
+            "All visual diagrams, SVG emblems, interactive simulations, lore summaries, and companion essays on this site are original educational and transformative works created to help readers appreciate the worldbuilding and to direct audiences toward official, licensed editions (such as Qidian and WebNovel).",
+            "站内所有交互式图解、矢量徽章、世界观梳理、动态展示与导读评论文章均为原创转化教育评述内容，旨在帮助读者理解设定脉络，并引导大家前往起点中文网、WebNovel 等正版平台阅读原著。"
           )}
         </p>
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
+          {t("How to Submit a DMCA or Rightsholder Notice", "版权方与 DMCA 通知流程")}
+        </h2>
         <p>
           {t(
-            "All novel titles, character names, and lore concepts remain the intellectual property of their respective authors and rightsholders. If you are a rightsholder with any concern or takedown request, please email ",
-            "所有作品名称、角色与世界观名词的知识产权均归原作者及相关版权方所有。如版权方有任何疑问或移除需求，请致信 "
+            "All novel titles, character names, and lore concepts remain the intellectual property of their respective authors and rightsholders. If you are a rightsholder or authorized representative with an attribution, correction, or takedown request, please email ",
+            "所有作品名称、角色与世界观名词的知识产权均归原作者及相关版权方所有。如版权方或其授权代表需要补充署名、修正表述或申请移除特定内容，请致信 "
           )}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
@@ -188,7 +216,10 @@ export function CopyrightContent() {
           >
             {CONTACT_EMAIL}
           </a>
-          {t(" for prompt review and action.", "，我们将在核实后第一时间处理。")}
+          {t(
+            " with: (1) the specific MERIDIAN URL(s), (2) identification of the copyrighted work, and (3) your contact information and authorization statement. All verified requests are reviewed and acted upon within 48 hours.",
+            "，并在邮件中附带：（1）相关站内页面 URL；（2）所涉版权作品说明；（3）联系信息与权属授权声明。我们将在核实后 48 小时内优先响应并处理。"
+          )}
         </p>
       </div>
 
@@ -202,6 +233,113 @@ export function CopyrightContent() {
           </Link>
           <Link href="/privacy" className="hover:text-ink">
             {t("Privacy Policy", "隐私政策")}
+          </Link>
+          <Link href="/terms" className="hover:text-ink">
+            {t("Terms of Use", "使用条款")}
+          </Link>
+          <Link href="/contact" className="hover:text-ink">
+            {t("Contact", "联系我们")}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function TermsContent() {
+  const { t } = useLanguage();
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
+      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+        {t("Site Charter & Usage Conditions", "站点使用协议与内容边界")}
+      </span>
+      <h1 className="mt-3 font-cinzel text-3xl font-bold text-ink sm:text-4xl">
+        {t("Terms of Use", "使用条款")}
+      </h1>
+      <p className="mt-2 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
+        {t("Last Updated: December 12, 2026", "最后更新：2026 年 12 月 12 日")}
+      </p>
+
+      <div className="surface-plate mt-8 space-y-5 rounded-2xl p-6 text-[15.5px] leading-relaxed text-ink-secondary sm:p-8">
+        <p>
+          {t(
+            "By accessing MERIDIAN Atlas (yudual.net), you agree to the following terms governing use of our visual worldbuilding diagrams, lore monographs, and interactive quizzes.",
+            "访问和使用 MERIDIAN Atlas（yudual.net）的交互式设定图鉴、导读文章与互动测试，即表示您理解并同意以下使用条款。"
+          )}
+        </p>
+
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
+          {t("1. Educational & Transformative Reference Scope", "1. 文学考据与导览性质")}
+        </h2>
+        <p>
+          {t(
+            "MERIDIAN Atlas is an independent literary commentary, taxonomy, and visualization project covering Chinese web fiction. The site is provided free of charge for personal study, reading companionship, and lore reference.",
+            "MERIDIAN Atlas 是面向华语网络文学读者的独立文学评述、设定整理与可视化图鉴站点，全部页面免费开放，仅供个人阅读参考、世界观查证与文学交流使用。"
+          )}
+        </p>
+
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
+          {t("2. Original Diagrams, Code & Essay Rights", "2. 原创图表与文章版权")}
+        </h2>
+        <p>
+          {t(
+            "All original bilingual essays, comparative tables, custom SVG seals, bespoke illustrations, and interactive interface code published on yudual.net are the intellectual property of MERIDIAN Atlas unless otherwise noted. Short quotations with clear attribution and a link back to the source page are welcome; bulk scraping, mirroring, or automated republishing without prior written permission is prohibited.",
+            "除原著作品固有名词外，站内全部原创中英双语导读、对照表格、定制矢量徽章、插画及交互代码均归 MERIDIAN Atlas 所有。欢迎在注明出处并附带原文链接的前提下少量引用；未经书面许可，禁止整站抓取、镜像或批量搬运。"
+          )}
+        </p>
+
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
+          {t("3. No Official Affiliation Disclaimer", "3. 非官方独立声明")}
+        </h2>
+        <p>
+          {t(
+            "MERIDIAN Atlas is not affiliated with, endorsed by, or officially connected to China Literature (Yuewen), Qidian, WebNovel, or the individual authors of Lord of the Mysteries, Reverend Insanity, or Dao of the Bizarre Immortal.",
+            "本站为独立读者向档案库，与阅文集团、起点中文网、WebNovel 及《诡秘之主》《蛊真人》《道诡异仙》原作者均无任何官方从属或代理关系。"
+          )}
+        </p>
+
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
+          {t("4. Accuracy, External Links & Availability", "4. 准确性与外部链接")}
+        </h2>
+        <p>
+          {t(
+            "While we cross-check lore against original editions, long-running serialized fiction may contain ambiguous canon details or regional translation differences. Content is provided \"as is\" without warranty, and external links are governed by their respective operators' terms.",
+            "尽管我们力求对照原著文本核校每一处细节，长篇连载作品仍可能存在版本差异或开放解读空间。本站内容按“现状”提供，外部链接的可用性与条款由对应平台自行负责。"
+          )}
+        </p>
+
+        <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
+          {t("5. Contact", "5. 联系方式")}
+        </h2>
+        <p>
+          {t(
+            "Questions regarding these Terms of Use may be sent to ",
+            "如对本使用条款有任何疑问，欢迎致信 "
+          )}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="font-mono font-semibold text-ink underline decoration-gold/50 underline-offset-4 hover:text-gold"
+          >
+            {CONTACT_EMAIL}
+          </a>
+          {t(".", "。")}
+        </p>
+      </div>
+
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line/10 pt-6 text-sm">
+        <Link href="/" className="font-medium text-gold hover:underline">
+          ← {t("Back to Exhibition Gallery", "返回主展厅")}
+        </Link>
+        <div className="flex flex-wrap gap-5 text-ink-muted">
+          <Link href="/about" className="hover:text-ink">
+            {t("About MERIDIAN", "关于我们")}
+          </Link>
+          <Link href="/privacy" className="hover:text-ink">
+            {t("Privacy Policy", "隐私政策")}
+          </Link>
+          <Link href="/copyright" className="hover:text-ink">
+            {t("Copyright & DMCA", "版权声明")}
           </Link>
           <Link href="/contact" className="hover:text-ink">
             {t("Contact", "联系我们")}

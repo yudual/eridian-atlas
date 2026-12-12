@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://yudual.net";
 export const SITE_NAME = "MERIDIAN Atlas";
-export const CONTACT_EMAIL = "368685189@qq.com";
+export const CONTACT_EMAIL = "contact@yudual.net";
+export const EDITORIAL_AUTHOR = "Yu Dual · MERIDIAN Curatorial Desk";
 
 export const DEFAULT_OG_IMAGE = {
   url: "/og-cover.png",
@@ -19,6 +20,7 @@ interface SocialMetaInput {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  image?: string | { url: string; width?: number; height?: number; alt?: string };
 }
 
 export function buildSocialMeta({
@@ -28,7 +30,13 @@ export function buildSocialMeta({
   type = "website",
   publishedTime,
   modifiedTime,
+  image,
 }: SocialMetaInput): Pick<Metadata, "openGraph" | "twitter"> {
+  const resolvedImage =
+    typeof image === "string"
+      ? { url: image, alt: title }
+      : image ?? DEFAULT_OG_IMAGE;
+
   const openGraph: NonNullable<Metadata["openGraph"]> =
     type === "article"
       ? {
@@ -38,7 +46,7 @@ export function buildSocialMeta({
           title,
           description,
           url,
-          images: [DEFAULT_OG_IMAGE],
+          images: [resolvedImage],
           ...(publishedTime ? { publishedTime } : {}),
           ...(modifiedTime ? { modifiedTime } : {}),
         }
@@ -49,7 +57,7 @@ export function buildSocialMeta({
           title,
           description,
           url,
-          images: [DEFAULT_OG_IMAGE],
+          images: [resolvedImage],
         };
 
   return {
@@ -58,7 +66,7 @@ export function buildSocialMeta({
       card: "summary_large_image",
       title,
       description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [resolvedImage],
     },
   };
 }

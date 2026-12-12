@@ -6,11 +6,12 @@ import { SITE_URL, buildSocialMeta } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Chinese Web Fiction Lore Atlases Directory",
   description:
-    "Browse all live and upcoming interactive web fiction visual atlases on MERIDIAN, filterable by genre, completion status, and power system.",
+    "Browse all live interactive web fiction visual atlases on MERIDIAN, filterable by genre, scale, and power system.",
   keywords: [
     "Chinese web fiction visual atlas",
     "Lord of the Mysteries interactive guide",
     "Reverend Insanity cultivation atlas",
+    "Dao of the Bizarre Immortal visual guide",
     "webnovel lore directory",
   ],
   alternates: {
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   ...buildSocialMeta({
     title: "Chinese Web Fiction Lore Atlases Directory | MERIDIAN",
     description:
-      "Search and filter all live and upcoming interactive worldbuilding exhibitions on MERIDIAN Atlas.",
+      "Search and filter all live interactive worldbuilding exhibitions on MERIDIAN Atlas.",
     url: "/exhibitions",
   }),
 };
@@ -33,7 +34,7 @@ export default function ExhibitionsPage() {
       url: `${SITE_URL}/exhibitions`,
       inLanguage: "en",
       description:
-        "Complete searchable catalog of live and upcoming Chinese web fiction visual atlases on MERIDIAN.",
+        "Complete searchable catalog of live Chinese web fiction visual atlases on MERIDIAN.",
       hasPart: NOVEL_CATALOG.filter((n) => n.href).map((novel) => ({
         "@type": "WebPage",
         name: `${novel.title} Visual Atlas`,

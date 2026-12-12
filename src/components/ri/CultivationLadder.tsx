@@ -4,6 +4,7 @@ import React, { useCallback, useMemo, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { Crown, Flame, ShieldAlert, Sparkles } from "lucide-react";
 import { APERTURE_GRADES, GU_RANKS, VENERABLES } from "@/data/ri";
+import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { CinnabarSealStamp, VenerableSealSvg } from "@/components/ri/RiArtwork";
 import { useLanguage } from "@/context/LanguageContext";
@@ -81,16 +82,25 @@ export function CultivationLadder() {
   const [subTab, setSubTab] = useState<SubTab>("aperture");
 
   const handleRankFocus = useCallback((id: string) => {
-    const num = Number(id);
+    const num = Number(id.replace(/^rank-/i, ""));
     if (!Number.isNaN(num) && num >= 1 && num <= 9) {
       setSelectedRank(num);
     }
   }, []);
 
   const handleVenFocus = useCallback((id: string) => {
-    if (VENERABLES.some((v) => v.name === id)) {
+    const normalized = id.trim().toLowerCase().replace(/-/g, " ");
+    const matched = VENERABLES.find((v) => {
+      const nameLower = v.name.toLowerCase();
+      return (
+        v.name === id ||
+        nameLower === normalized ||
+        nameLower.startsWith(`${normalized} `)
+      );
+    });
+    if (matched) {
       setAlignmentFilter("All");
-      setSelectedVenerableName(id);
+      setSelectedVenerableName(matched.name);
     }
   }, []);
 
@@ -113,34 +123,33 @@ export function CultivationLadder() {
   return (
     <section
       id="nine-ranks"
-      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+      className="relative border-b border-line/10 bg-canvas pb-10 pt-9 sm:pb-20 sm:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cinnabar">
-              {t("02 · The Nine Ranks of Gu", "02 · 一转到九转修行阶梯")}
-            </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-              {t(
-                "From Mortal Aperture to Rank 9 Venerable",
-                "从凡人开窍到九转无敌尊者"
-              )}
-            </h2>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
-              {t(
-                "Ranks 1–5 are mortal; Rank 6 shatters the aperture into a Blessed Land where Immortal Essence jumps 100× per tier.",
-                "五转皆凡，六转碎窍成仙：仙元每升一转威力暴涨百倍，代价是天地定期降下灾劫。"
-              )}
-            </p>
-          </div>
-
-          <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-cinnabar/25 bg-surface px-4 py-2 text-xs font-medium text-ink-secondary">
-            <span className="text-ink">{t("R1–5 Mortal", "1–5转 凡人")}</span>
-            <span>→</span>
-            <span className="font-semibold text-cinnabar">{t("R6–9 Immortal (100×)", "6–9转 蛊仙百倍跃迁")}</span>
-          </div>
-        </Reveal>
+        <ExhibitionSectionHeader
+          theme="cinnabar"
+          eyebrow={{
+            en: "02A · The Nine Ranks of Gu",
+            zh: "02A · 一转到九转修行阶梯",
+          }}
+          title={{
+            en: "From Mortal Aperture to Rank 9 Venerable",
+            zh: "从凡人开窍到九转无敌尊者",
+          }}
+          description={{
+            en: "Ranks 1–5 are mortal; Rank 6 shatters the aperture into a Blessed Land where Immortal Essence jumps 100× per tier.",
+            zh: "五转皆凡，六转碎窍成仙：仙元每升一转威力暴涨百倍，代价是天地定期降下灾劫。",
+          }}
+          rightSlot={
+            <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-cinnabar/25 bg-surface px-4 py-2 text-xs font-medium text-ink-secondary">
+              <span className="text-ink">{t("R1–5 Mortal", "1–5转 凡人")}</span>
+              <span>→</span>
+              <span className="font-semibold text-cinnabar">
+                {t("R6–9 Immortal (100×)", "6–9转 蛊仙百倍跃迁")}
+              </span>
+            </div>
+          }
+        />
 
         {/* 9-Rank Interactive Ladder */}
         <div className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">

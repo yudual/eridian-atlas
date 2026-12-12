@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     description:
       "Answer four spoiler-free Backlund scenarios to discover your Sequence 9 Beyonder Pathway affinity in Lord of the Mysteries.",
     url: "/quiz/lotm-pathway",
+    image: "/images/art/lotm-hero.webp",
   }),
 };
 

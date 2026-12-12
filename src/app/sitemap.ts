@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { NOVEL_CATALOG } from "@/data/catalog";
 import { LORE_GUIDES } from "@/data/guides";
+import { SEFIROT } from "@/data/lotm";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-06T00:00:00Z");
+  const lastModified = new Date("2026-12-12T00:00:00Z");
 
   return [
     {
@@ -27,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: `${SITE_URL}/quiz/dao-bizarre`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
     ...NOVEL_CATALOG.filter((n) => n.status === "live" && n.href).map(
       (novel) => ({
         url: `${SITE_URL}${novel.href}`,
@@ -35,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.9,
       })
     ),
+    ...SEFIROT.map((sefirah) => ({
+      url: `${SITE_URL}/novels/lord-of-the-mysteries/sefirot/${sefirah.id}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     {
       url: `${SITE_URL}/guides`,
       lastModified,
@@ -61,6 +74,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/privacy`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/terms`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.3,

@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { type NovelThemeKey, getNovelThemeTokens } from "@/lib/exhibition";
 
 interface AmbientCanvasProps {
-  accent?: "gold" | "cinnabar";
+  accent?: NovelThemeKey;
   density?: number;
   className?: string;
 }
@@ -62,8 +63,9 @@ export function AmbientCanvas({
       ember: i % 4 === 0,
     }));
 
-    const emberRgb = accent === "cinnabar" ? "200, 62, 55" : "232, 196, 118";
-    const dustRgb = accent === "cinnabar" ? "140, 175, 165" : "180, 192, 220";
+    const tokens = getNovelThemeTokens(accent);
+    const emberRgb = tokens.ambientEmberRgb;
+    const dustRgb = tokens.ambientDustRgb;
 
     let rafId = 0;
 

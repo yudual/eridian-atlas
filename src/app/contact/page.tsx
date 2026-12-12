@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ContactContent } from "@/components/ContactContent";
-import { buildSocialMeta } from "@/lib/seo";
+import { CONTACT_EMAIL, buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact & Lore Submissions",
   description:
-    "Submit lore corrections, classic fandom memes, or exhibition requests to MERIDIAN Atlas via 368685189@qq.com.",
+    `Submit lore corrections, classic fandom memes, or exhibition requests to MERIDIAN Atlas via ${CONTACT_EMAIL}.`,
   alternates: {
     canonical: "/contact",
   },

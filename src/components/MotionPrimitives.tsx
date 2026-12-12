@@ -10,6 +10,7 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
+import { type NovelThemeKey, getNovelThemeTokens } from "@/lib/exhibition";
 
 export const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
@@ -118,7 +119,7 @@ export function CountUpNumber({
 export function ReadingProgressBar({
   theme = "gold",
 }: {
-  theme?: "gold" | "cinnabar";
+  theme?: NovelThemeKey;
 }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -126,6 +127,7 @@ export function ReadingProgressBar({
     damping: 30,
     restDelta: 0.001,
   });
+  const tokens = getNovelThemeTokens(theme);
 
   return (
     <div
@@ -134,11 +136,7 @@ export function ReadingProgressBar({
     >
       <m.div
         style={{ scaleX }}
-        className={`h-full w-full origin-left bg-gradient-to-r ${
-          theme === "cinnabar"
-            ? "from-cinnabar via-cinnabar to-jade"
-            : "from-gold-dim via-gold to-gold-bright"
-        }`}
+        className={`h-full w-full origin-left bg-gradient-to-r ${tokens.progressGradient}`}
       />
     </div>
   );
@@ -147,64 +145,51 @@ export function ReadingProgressBar({
 export function AtmosphericWash({
   variant = "home",
 }: {
-  variant?: "home" | "lotm" | "ri";
+  variant?: "home" | "lotm" | "ri" | NovelThemeKey;
 }) {
-  if (variant === "lotm") {
+  const resolved: "home" | NovelThemeKey =
+    variant === "lotm" ? "gold" : variant === "ri" ? "cinnabar" : variant;
+
+  if (resolved === "home") {
     return (
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute -right-24 -top-28 h-[420px] w-[420px] rounded-full opacity-50 blur-3xl dark:opacity-35 sm:h-[520px] sm:w-[520px]"
+          className="absolute -right-24 -top-28 h-[440px] w-[440px] rounded-full opacity-55 blur-3xl dark:opacity-35 sm:h-[560px] sm:w-[560px]"
           style={{
             background:
-              "radial-gradient(circle, rgb(var(--rgb-gold) / 0.24) 0%, transparent 70%)",
+              "radial-gradient(circle, rgb(var(--rgb-gold) / 0.22) 0%, transparent 70%)",
           }}
         />
         <div
-          className="absolute -left-24 bottom-0 h-[340px] w-[340px] rounded-full opacity-35 blur-3xl dark:opacity-25 sm:h-[420px] sm:w-[420px]"
+          className="absolute -bottom-28 -left-20 h-[360px] w-[360px] rounded-full opacity-35 blur-3xl dark:opacity-25 sm:h-[460px] sm:w-[460px]"
           style={{
             background:
-              "radial-gradient(circle, rgb(var(--rgb-crimson) / 0.18) 0%, transparent 72%)",
+              "radial-gradient(circle, rgb(var(--rgb-cinnabar) / 0.14) 0%, transparent 72%)",
           }}
         />
       </div>
     );
   }
 
-  if (variant === "ri") {
-    return (
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div
-          className="absolute -left-20 -top-24 h-[420px] w-[420px] rounded-full opacity-45 blur-3xl dark:opacity-35 sm:h-[520px] sm:w-[520px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgb(var(--rgb-cinnabar) / 0.22) 0%, transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute -bottom-24 right-0 h-[360px] w-[360px] rounded-full opacity-40 blur-3xl dark:opacity-25 sm:h-[440px] sm:w-[440px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgb(var(--rgb-jade) / 0.18) 0%, transparent 72%)",
-          }}
-        />
-      </div>
-    );
-  }
+  const tokens = getNovelThemeTokens(resolved);
+  const isLeftLead = resolved === "cinnabar" || resolved === "jade";
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div
-        className="absolute -right-24 -top-28 h-[440px] w-[440px] rounded-full opacity-55 blur-3xl dark:opacity-35 sm:h-[560px] sm:w-[560px]"
+        className={`absolute ${
+          isLeftLead ? "-left-20 -top-24" : "-right-24 -top-28"
+        } h-[420px] w-[420px] rounded-full opacity-45 blur-3xl dark:opacity-35 sm:h-[520px] sm:w-[520px]`}
         style={{
-          background:
-            "radial-gradient(circle, rgb(var(--rgb-gold) / 0.22) 0%, transparent 70%)",
+          background: `radial-gradient(circle, rgb(var(${tokens.cssVar}) / 0.24) 0%, transparent 70%)`,
         }}
       />
       <div
-        className="absolute -bottom-28 -left-20 h-[360px] w-[360px] rounded-full opacity-35 blur-3xl dark:opacity-25 sm:h-[460px] sm:w-[460px]"
+        className={`absolute ${
+          isLeftLead ? "-bottom-24 right-0" : "-left-24 bottom-0"
+        } h-[340px] w-[340px] rounded-full opacity-35 blur-3xl dark:opacity-25 sm:h-[420px] sm:w-[420px]`}
         style={{
-          background:
-            "radial-gradient(circle, rgb(var(--rgb-cinnabar) / 0.14) 0%, transparent 72%)",
+          background: `radial-gradient(circle, rgb(var(${tokens.secondaryCssVar}) / 0.18) 0%, transparent 72%)`,
         }}
       />
     </div>

@@ -4,6 +4,7 @@ import React, { useCallback, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { Network, RotateCw, Sparkles, Table2 } from "lucide-react";
 import { RELATIONSHIP_NODES, TAROT_CLUB, TarotSeat } from "@/data/lotm";
+import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import { RelationshipMap } from "@/components/lotm/RelationshipMap";
 import { useLanguage } from "@/context/LanguageContext";
@@ -67,70 +68,67 @@ export function TarotTable() {
   return (
     <section
       id="tarot-club"
-      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+      className="relative border-b border-line/10 bg-canvas pb-10 pt-9 sm:pb-20 sm:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-5 sm:gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              {t("05 · Above the Grey Fog", "05 · 灰雾之上 · 每周一下午三点")}
-            </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-              {t(
-                "Tarot Club & Character Constellation",
-                "塔罗会青铜长桌 & 人物关系星图"
-              )}
-            </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary sm:text-base">
-              {t(
-                "Switch between the Monday Grey Fog gathering around the bronze table and the full-story character relationship constellation.",
-                "在灰雾之上的塔罗会聚会与全书人物关系星图之间自由切换，翻转卡牌查看每一位成员的真实身份与外号。"
-              )}
-            </p>
-          </div>
-
-          {/* Dual View Switcher with sliding pill */}
-          <div className="flex w-full items-center gap-1 rounded-xl border border-line/12 bg-stage/80 p-1 sm:inline-flex sm:w-fit">
-            <button
-              type="button"
-              onClick={() => setViewMode("table")}
-              className={`relative inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
-                viewMode === "table" ? "text-ink" : "text-ink-muted hover:text-ink"
-              }`}
-            >
-              {viewMode === "table" && (
-                <m.span
-                  layoutId="tarot-view-pill"
-                  transition={SPRING_SNAPPY}
-                  className="absolute inset-0 rounded-lg bg-surface shadow-sm"
-                />
-              )}
-              <span className="relative z-10 inline-flex items-center gap-2">
-                <Table2 className="h-4 w-4" />
-                {t("Bronze Table", "青铜长桌")}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("map")}
-              className={`relative inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
-                viewMode === "map" ? "text-ink" : "text-ink-muted hover:text-ink"
-              }`}
-            >
-              {viewMode === "map" && (
-                <m.span
-                  layoutId="tarot-view-pill"
-                  transition={SPRING_SNAPPY}
-                  className="absolute inset-0 rounded-lg bg-surface shadow-sm"
-                />
-              )}
-              <span className="relative z-10 inline-flex items-center gap-2">
-                <Network className="h-4 w-4" />
-                {t("Relationship Web", "人物关系网")}
-              </span>
-            </button>
-          </div>
-        </div>
+        <ExhibitionSectionHeader
+          theme="gold"
+          reveal={false}
+          eyebrow={{
+            en: "04 · Above the Grey Fog",
+            zh: "04 · 灰雾之上 · 每周一下午三点",
+          }}
+          title={{
+            en: "Tarot Club & Character Constellation",
+            zh: "塔罗会青铜长桌 & 人物关系星图",
+          }}
+          description={{
+            en: "Switch between the Monday Grey Fog gathering around the bronze table and the full-story character relationship constellation.",
+            zh: "在灰雾之上的塔罗会聚会与全书人物关系星图之间自由切换，翻转卡牌查看每一位成员的真实身份与外号。",
+          }}
+          rightSlot={
+            <div className="flex w-full items-center gap-1 rounded-xl border border-line/12 bg-stage/80 p-1 sm:inline-flex sm:w-fit">
+              <button
+                type="button"
+                onClick={() => setViewMode("table")}
+                className={`relative inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
+                  viewMode === "table" ? "text-ink" : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                {viewMode === "table" && (
+                  <m.span
+                    layoutId="tarot-view-pill"
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-lg bg-surface shadow-sm"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <Table2 className="h-4 w-4" />
+                  {t("Bronze Table", "青铜长桌")}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("map")}
+                className={`relative inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition sm:flex-none ${
+                  viewMode === "map" ? "text-ink" : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                {viewMode === "map" && (
+                  <m.span
+                    layoutId="tarot-view-pill"
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-lg bg-surface shadow-sm"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  <Network className="h-4 w-4" />
+                  {t("Relationship Web", "人物关系网")}
+                </span>
+              </button>
+            </div>
+          }
+        />
 
         <AnimatePresence mode="wait">
           {viewMode === "map" ? (
@@ -156,7 +154,7 @@ export function TarotTable() {
               className="mt-8 grid items-center gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-12"
             >
             {/* Left: Symmetric 1+4+4+1 Bronze Long Table */}
-            <div className="surface-stage relative overflow-hidden rounded-2xl p-4 sm:p-8 lg:col-span-7">
+            <div className="surface-stage relative min-w-0 overflow-hidden rounded-2xl p-4 sm:p-8 lg:col-span-7">
               <div className="relative z-10 flex flex-col items-center">
                 {/* Head of Table: Mr. Fool */}
                 <button
@@ -349,7 +347,7 @@ export function TarotTable() {
             </div>
 
             {/* Right: 3D-Flippable Collector's Tarot Card */}
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               {(() => {
                 const seatZh = LOTM_TAROT_ZH[activeSeat.id];
                 return (
@@ -456,6 +454,71 @@ export function TarotTable() {
             </m.div>
           )}
         </AnimatePresence>
+
+        {/* Static Crawl-Friendly Tarot Club Roster Quick Index */}
+        <div className="surface-plate mt-8 overflow-hidden rounded-2xl">
+          <div className="border-b border-line/10 bg-stage/60 px-5 py-3.5">
+            <h3 className="font-cinzel text-base font-bold text-ink sm:text-lg">
+              {t(
+                "Tarot Club Roster & Grey Fog Seats Quick Index",
+                "塔罗会全部席位与真实身份速查表"
+              )}
+            </h3>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              {t(
+                "Click any member row to focus their seat on the Bronze Table above.",
+                "点击任意成员行，即可在上方青铜长桌聚焦对应塔罗卡牌。"
+              )}
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-line/12 bg-stage/35 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  <th className="px-4 py-2.5 sm:px-5">{t("Arcana Seat", "塔罗代号")}</th>
+                  <th className="px-4 py-2.5 sm:px-5">{t("Pathway", "所属途径")}</th>
+                  <th className="px-4 py-2.5 sm:px-5">{t("Identity & Faction", "真实身份与阵营")}</th>
+                  <th className="px-4 py-2.5 sm:px-5">{t("Fandom Nickname", "书友圈外号")}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line/10">
+                {TAROT_CLUB.map((seat) => {
+                  const sZh = LOTM_TAROT_ZH[seat.id];
+                  const active = seat.id === selectedId && viewMode === "table";
+                  return (
+                    <tr
+                      key={seat.id}
+                      onClick={() => {
+                        setViewMode("table");
+                        handleSelectSeat(seat);
+                      }}
+                      className={`cursor-pointer transition hover:bg-stage/35 ${
+                        active ? "bg-gold/5" : ""
+                      }`}
+                    >
+                      <td className="px-4 py-2.5 font-cinzel font-semibold text-ink sm:px-5 whitespace-nowrap">
+                        {lang === "zh" ? seat.zhCodename : seat.codename}
+                      </td>
+                      <td className="px-4 py-2.5 font-medium text-gold sm:px-5 whitespace-nowrap">
+                        {lang === "zh" && sZh ? sZh.pathway : seat.pathway}
+                      </td>
+                      <td className="px-4 py-2.5 text-ink-secondary sm:px-5">
+                        {lang === "zh" && sZh ? sZh.hiddenIdentity : seat.hiddenIdentity}
+                        {" · "}
+                        <span className="text-ink-muted">
+                          {lang === "zh" && sZh ? sZh.faction : seat.faction}
+                        </span>
+                      </td>
+                      <td className="px-4 py-2.5 text-ink-secondary sm:px-5 whitespace-nowrap">
+                        {lang === "zh" && sZh ? sZh.cnNickname : seat.cnNickname}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
   );

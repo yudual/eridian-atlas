@@ -93,7 +93,7 @@ export function AboutContent() {
       </section>
 
       {/* Editorial Standards */}
-      <section className="mt-12">
+      <section id="editorial-standards" className="mt-12 scroll-mt-24">
         <h2 className="font-cinzel text-2xl font-bold text-ink sm:text-[1.7rem]">
           {t("Editorial & Curation Standards", "编辑准则与内容规范")}
         </h2>
@@ -132,8 +132,8 @@ export function AboutContent() {
         <div className="surface-plate mt-5 space-y-4 rounded-2xl p-6 text-[15.5px] leading-relaxed text-ink-secondary sm:p-8">
           <p>
             {t(
-              "Currently, MERIDIAN features two flagship interactive exhibitions alongside long-form companion lore guides:",
-              "目前 MERIDIAN 已正式上线两座旗舰主题展厅及多篇配套深度导读文章："
+              "Currently, MERIDIAN features three flagship interactive exhibitions, 9 dedicated Sefirot & Pathway Group dossiers, interactive alignment quizzes, and long-form companion lore guides:",
+              "目前 MERIDIAN 已正式上线三座旗舰主题展厅、9 篇源质与途径分组独立档案、两套互动测试以及十余篇深度导读文章："
             )}
           </p>
           <ul className="space-y-2.5 pl-1">
@@ -148,8 +148,8 @@ export function AboutContent() {
                 </Link>
                 {" — "}
                 {t(
-                  "All 22 Beyonder Pathways (Sequence 9 to 0), 9 Sefirot & Great Old Ones, 5 Epochs stratigraphy, Tarot Club dossier cards, and pathway aptitude quiz.",
-                  "覆盖 22 条非凡途径、九大源质与旧日、五纪元历史地层、塔罗会成员档案及途径契合度测试。"
+                  "All 22 Beyonder Pathways (Sequence 9 to 0), 9 dedicated Sefirot & Great Old Ones dossiers, 5 Epochs stratigraphy, Tarot Club roster, and the interactive Pathway Quiz (/quiz/lotm-pathway).",
+                  "覆盖 22 条非凡途径、9 大源质与旧日独立深度档案、五纪元历史地层、塔罗会成员档案及途径契合度测试（/quiz/lotm-pathway）。"
                 )}
               </span>
             </li>
@@ -170,28 +170,87 @@ export function AboutContent() {
               </span>
             </li>
             <li className="flex items-start gap-2.5">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-talisman" />
+              <span>
+                <Link
+                  href="/novels/dao-of-the-bizarre-immortal"
+                  className="font-semibold text-ink underline decoration-talisman/40 underline-offset-4 hover:text-talisman"
+                >
+                  {t("Dao of the Bizarre Immortal Visual Atlas", "《道诡异仙》视觉展厅")}
+                </Link>
+                {" — "}
+                {t(
+                  "Baiyu Capital Siming pantheon, 50 Heavenly Daos polarity chains, triple-world projection helix, five parallel histories topology, folklore origins, and the Da Nuo Fate Trial quiz (/quiz/dao-bizarre).",
+                  "涵盖白玉京司命图谱、五十天道极性克制链、三维投影宇宙、五重并行历史拓扑、民俗考据及大傩命格抉择测试（/quiz/dao-bizarre）。"
+                )}
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
               <span>
                 <Link
                   href="/guides"
                   className="font-semibold text-ink underline decoration-gold/40 underline-offset-4 hover:text-gold"
                 >
-                  {t("Lore Guides & Companion Essays", "深度导读与体系解析专栏")}
+                  {t("Lore Guides, Cross-Work Essays & Glossaries", "深度导读、跨作对比与术语专栏")}
                 </Link>
                 {" — "}
                 {t(
-                  "Long-form reading guides covering Volume 1 pacing, the Acting Method, Dao Marks, and comparative worldbuilding.",
-                  "围绕第一卷阅读节奏、扮演法、道痕规律与双作世界观对比撰写的专题导读文章。"
+                  "Long-form reading guides covering Volume 1 pacing, the Acting Method, Dao Marks, Five Epochs chronology, folk-horror origins, and Western-reader cultivation glossaries.",
+                  "围绕第一卷阅读节奏、扮演法、道痕规律、五纪元编年、民俗原型与出海术语撰写的专题导读文章。"
                 )}
               </span>
             </li>
           </ul>
-          <p className="pt-1 text-sm text-ink-muted">
+        </div>
+      </section>
+
+      {/* Curatorial Methodology & Archive Changelog */}
+      <section className="mt-12">
+        <h2 className="font-cinzel text-2xl font-bold text-ink sm:text-[1.7rem]">
+          {t("Curatorial Methodology & Archive Changelog", "编校方法论与档案更新日志")}
+        </h2>
+        <div className="surface-plate mt-5 space-y-4 rounded-2xl p-6 text-[15.5px] leading-relaxed text-ink-secondary sm:p-8">
+          <p>
             {t(
-              "Upcoming exhibitions in active curation include A Record of a Mortal’s Journey to Immortality (Wang Yu) and Dao of the Bizarre Immortal (Foxtail’s Pen).",
-              "后续筹备中的书目展厅包括忘语《凡人修仙传》与狐尾的笔《道诡异仙》，具体上线进度将随校对完成陆续开放。"
+              "MERIDIAN Atlas is curated and maintained by Yu Dual (contact@yudual.net). Before an exhibition or guide goes live, every proper noun, sequence formula, cultivation ceiling, and historical milestone is verified side by side against the original Qidian Chinese serials and official WebNovel English terminology to resolve common machine-translation errors found in informal fandom wikis.",
+              "MERIDIAN Atlas 由站长 Yu Dual（contact@yudual.net）独立编校维护。每一座展厅与导读文章上线前，均对照起点中文网原著文本与 WebNovel 官方英文译名进行双语互校，重点修正社区流传的机翻错译（如人名、境界阶梯、司命对应关系等）。"
             )}
           </p>
+          <ul className="space-y-2 border-t border-line/10 pt-4 text-sm">
+            <li>
+              <span className="font-mono font-semibold text-gold">2026-12-12</span>
+              {" — "}
+              {t(
+                "Published 9 standalone Sefirot & Pathway Group dossiers, dedicated Dao Bizarre Fate Trial quiz (/quiz/dao-bizarre), Terms of Use, 5 new deep monographs, and original artwork across all guide pages.",
+                "上线《诡秘之主》9 篇源质与途径分组独立深度档案、大傩命格测试独立页、使用条款页、5 篇全新长文导读，并为全站导读文章补全原创题图。"
+              )}
+            </li>
+            <li>
+              <span className="font-mono font-semibold text-gold">2026-12-10</span>
+              {" — "}
+              {t(
+                "Launched the Dao of the Bizarre Immortal interactive exhibition alongside three dedicated Siming, Triple-World, and three-work comparison guides.",
+                "正式开放《道诡异仙》视觉展厅及三篇配套深挖与跨作对比导读。"
+              )}
+            </li>
+            <li>
+              <span className="font-mono font-semibold text-gold">2026-12-06</span>
+              {" — "}
+              {t(
+                "Added the /exhibitions directory, /about editorial charter, /quiz/lotm-pathway standalone tool, Tarot Club & Ten Venerables guides, and custom WebP illustrations.",
+                "新增全站展厅目录、关于我们、诡秘途径测试独立页、塔罗会与十大尊者专篇及原创 WebP 插画。"
+              )}
+            </li>
+            <li>
+              <span className="font-mono font-semibold text-gold">2026-12-02</span>
+              {" — "}
+              {t(
+                "Initial release of MERIDIAN Atlas featuring the Lord of the Mysteries and Reverend Insanity interactive exhibitions.",
+                "MERIDIAN Atlas 首批上线《诡秘之主》与《蛊真人》双旗舰视觉展厅。"
+              )}
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -248,6 +307,9 @@ export function AboutContent() {
         <div className="flex flex-wrap gap-5 text-ink-muted">
           <Link href="/privacy" className="hover:text-ink">
             {t("Privacy Policy", "隐私政策")}
+          </Link>
+          <Link href="/terms" className="hover:text-ink">
+            {t("Terms of Use", "使用条款")}
           </Link>
           <Link href="/copyright" className="hover:text-ink">
             {t("Copyright & DMCA", "版权声明")}

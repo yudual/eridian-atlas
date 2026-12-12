@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, ChevronDown, Compass, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, Sparkles } from "lucide-react";
 import { PathwayQuiz } from "@/components/lotm/PathwayQuiz";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -136,7 +136,6 @@ const QUIZ_FAQS = [
 
 export function LotmQuizPageContent() {
   const { lang, t } = useLanguage();
-  const [openFaqs, setOpenFaqs] = useState<Record<number, boolean>>({ 0: true });
 
   return (
     <div className="bg-canvas text-ink">
@@ -162,6 +161,28 @@ export function LotmQuizPageContent() {
 
       {/* Interactive Quiz Widget */}
       <PathwayQuiz standalone />
+
+      {/* Editorial Artwork */}
+      <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6">
+        <figure className="surface-plate overflow-hidden rounded-2xl">
+          <div className="aspect-[21/9] w-full overflow-hidden bg-stage">
+            <img
+              src="/images/art/lotm-hero.webp"
+              alt={t(
+                "Black and gold tarot-inspired illustration for the Lord of the Mysteries Beyonder Pathway Quiz",
+                "《诡秘之主》黑金塔罗风非凡途径测试题图"
+              )}
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+          <figcaption className="border-t border-line/10 px-4 py-2.5 text-xs text-ink-muted sm:px-5">
+            {t(
+              "Original MERIDIAN tarot key art accompanying the 22-Pathway Sequence 9 Aptitude Test.",
+              "MERIDIAN 原创《诡秘之主》序列 9 契合度占卜测试题图。"
+            )}
+          </figcaption>
+        </figure>
+      </div>
 
       {/* Rich Companion Content for Topical Depth & SEO */}
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
@@ -281,44 +302,37 @@ export function LotmQuizPageContent() {
           </div>
         </section>
 
-        {/* FAQ Accordion */}
+        {/* FAQ Accordion (Semantic <details> so all answers render in static HTML) */}
         <section className="mt-12 border-t border-line/10 pt-10">
-          <h2 className="font-cinzel text-2xl font-bold text-ink">
-            {t("Pathway Quiz FAQ", "途径测试常见问题")}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-cinzel text-2xl font-bold text-ink">
+              {t("Pathway Quiz FAQ", "途径测试常见问题")}
+            </h2>
+            <Link
+              href="/quiz/dao-bizarre"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-talisman hover:underline"
+            >
+              <span>{t("Try the Da Nuo Fate Quiz →", "也试试《道诡异仙》大傩命格测试 →")}</span>
+            </Link>
+          </div>
           <div className="mt-5 space-y-3">
-            {QUIZ_FAQS.map((faq, idx) => {
-              const isOpen = Boolean(openFaqs[idx]);
-              return (
-                <div
-                  key={idx}
-                  className="surface-plate overflow-hidden rounded-2xl"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() =>
-                      setOpenFaqs((prev) => ({ ...prev, [idx]: !prev[idx] }))
-                    }
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-stage/45"
-                  >
-                    <span className="text-sm font-semibold text-ink sm:text-[15px]">
-                      {lang === "zh" ? faq.zhQ : faq.enQ}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
-                        isOpen ? "rotate-180 text-gold" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="border-t border-line/10 px-5 py-4 text-sm leading-relaxed text-ink-secondary">
-                      {lang === "zh" ? faq.zhA : faq.enA}
-                    </div>
-                  )}
+            {QUIZ_FAQS.map((faq, idx) => (
+              <details
+                key={idx}
+                open={idx === 0}
+                className="surface-plate group overflow-hidden rounded-2xl"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-ink transition hover:bg-stage/45 sm:text-[15px] [&::-webkit-details-marker]:hidden">
+                  <span>{lang === "zh" ? faq.zhQ : faq.enQ}</span>
+                  <span className="shrink-0 font-mono text-xs text-gold transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <div className="border-t border-line/10 px-5 py-4 text-sm leading-relaxed text-ink-secondary">
+                  {lang === "zh" ? faq.zhA : faq.enA}
                 </div>
-              );
-            })}
+              </details>
+            ))}
           </div>
         </section>
       </div>

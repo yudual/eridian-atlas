@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     description:
       "Explore all 22 Beyonder Pathways, neighboring pathway switching, 9 Sefirot, 5 Epochs, and the Tarot Club.",
     url: "/novels/lord-of-the-mysteries",
+    image: "/images/art/lotm-hero.webp",
   }),
 };
 

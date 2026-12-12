@@ -4,9 +4,11 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Compass } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { getLiveNovels } from "@/data/catalog";
 
 export function NotFoundContent() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const liveNovels = getLiveNovels().slice(0, 2);
 
   const quickLinks = [
     {
@@ -14,16 +16,11 @@ export function NotFoundContent() {
       title: t("Exhibition Gallery", "返回主展厅"),
       desc: t("Browse all visual atlases and featured essays.", "浏览全部世界观图鉴与导读。"),
     },
-    {
-      href: "/novels/lord-of-the-mysteries",
-      title: t("Lord of the Mysteries", "《诡秘之主》展厅"),
-      desc: t("22 Beyonder Pathways, 9 Sefirot & Tarot Club.", "22 条途径、九大源质与塔罗会档案。"),
-    },
-    {
-      href: "/novels/reverend-insanity",
-      title: t("Reverend Insanity", "《蛊真人》展厅"),
-      desc: t("Ranks 1–9 Gu Ladder, Ten Venerables & Five Regions.", "一至九转、十大尊者与五域两天舆图。"),
-    },
+    ...liveNovels.map((novel) => ({
+      href: novel.href ?? "/exhibitions",
+      title: lang === "zh" ? `《${novel.zhTitle}》展厅` : novel.title,
+      desc: lang === "zh" ? novel.zhTagline : novel.tagline,
+    })),
     {
       href: "/guides",
       title: t("Lore Guides & Essays", "深度导读专栏"),

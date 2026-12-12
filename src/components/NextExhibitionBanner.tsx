@@ -4,26 +4,33 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Library } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { getNovelById } from "@/data/catalog";
+import { getNextLiveNovel, getNovelById } from "@/data/catalog";
+import { getNovelThemeTokens } from "@/lib/exhibition";
 
 interface NextExhibitionBannerProps {
-  target: string;
+  target?: string;
+  currentId?: string;
 }
 
-export function NextExhibitionBanner({ target }: NextExhibitionBannerProps) {
+export function NextExhibitionBanner({
+  target,
+  currentId,
+}: NextExhibitionBannerProps) {
   const { lang, t } = useLanguage();
-  const novel = getNovelById(target);
+  const novel = target
+    ? getNovelById(target)
+    : currentId
+    ? getNextLiveNovel(currentId)
+    : undefined;
   if (!novel || !novel.href) return null;
 
-  const isCinnabar = novel.theme === "cinnabar";
+  const tokens = getNovelThemeTokens(novel.theme);
 
   return (
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div
-          className={`rounded-2xl p-6 transition-all duration-300 sm:p-8 ${
-            isCinnabar ? "surface-plate-cinnabar" : "surface-plate-gold"
-          }`}
+          className={`rounded-2xl p-6 transition-all duration-300 sm:p-8 ${tokens.plate}`}
         >
           <Link
             href={novel.href}
@@ -31,9 +38,7 @@ export function NextExhibitionBanner({ target }: NextExhibitionBannerProps) {
           >
             <div>
               <span
-                className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-                  isCinnabar ? "text-cinnabar" : "text-gold"
-                }`}
+                className={`text-xs font-semibold uppercase tracking-[0.18em] ${tokens.text}`}
               >
                 {t("Next Exhibition", "继续探索下一展厅")} ·{" "}
                 {lang === "zh" ? novel.zhGenreLabel : novel.genreLabel}
@@ -47,9 +52,7 @@ export function NextExhibitionBanner({ target }: NextExhibitionBannerProps) {
             </div>
 
             <div
-              className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition sm:w-auto ${
-                isCinnabar ? "btn-luxury-cinnabar" : "btn-luxury-gold"
-              }`}
+              className={`inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition sm:w-auto ${tokens.btn}`}
             >
               <span>{t("Enter Exhibit", "进入展厅")}</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -65,9 +68,9 @@ export function NextExhibitionBanner({ target }: NextExhibitionBannerProps) {
             </span>
             <Link
               href="/exhibitions"
-              className="inline-flex items-center gap-1.5 font-semibold text-ink-secondary transition hover:text-gold"
+              className={`inline-flex items-center gap-1.5 font-semibold text-ink-secondary transition ${tokens.hoverText}`}
             >
-              <Library className="h-3.5 w-3.5 text-gold" />
+              <Library className={`h-3.5 w-3.5 ${tokens.text}`} />
               <span>{t("Browse Full Directory", "浏览全站展厅目录")}</span>
             </Link>
           </div>

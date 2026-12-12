@@ -12,6 +12,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import { NovelCoverHeader } from "@/components/exhibition/NovelCoverHeader";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import {
@@ -21,6 +22,7 @@ import {
   getUpcomingNovels,
   type NovelGenre,
 } from "@/data/catalog";
+import { getNovelThemeTokens } from "@/lib/exhibition";
 
 type StatusFilter = "all" | "live" | "upcoming";
 type GenreFilter = "all" | NovelGenre;
@@ -95,8 +97,8 @@ export function ExhibitionsDirectoryContent() {
           </h1>
           <p className="mt-3 text-base leading-relaxed text-ink-secondary">
             {t(
-              "Browse every live interactive worldbuilding atlas and upcoming archive entry. Filter by genre, status, or keyword—built to scale seamlessly as new works join MERIDIAN.",
-              "按题材、开放状态或关键词检索 MERIDIAN 收录的全部交互图鉴与筹备书目。无论馆藏扩展到多少部作品，都能快速定位直达。"
+              "Browse every live interactive worldbuilding atlas on MERIDIAN. Filter by genre or keyword—built to scale seamlessly as new exhibitions launch.",
+              "按题材或关键词检索 MERIDIAN 收录的全部已开放交互图鉴。无论馆藏扩展到多少部作品，都能快速定位直达。"
             )}
           </p>
         </div>
@@ -105,9 +107,11 @@ export function ExhibitionsDirectoryContent() {
           <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1.5 text-gold">
             {t(`${liveCount} Live`, `已开放 ${liveCount} 部`)}
           </span>
-          <span className="rounded-full border border-line/15 bg-stage px-3 py-1.5 text-ink-secondary">
-            {t(`${upcomingCount} Upcoming`, `筹备中 ${upcomingCount} 部`)}
-          </span>
+          {upcomingCount > 0 && (
+            <span className="rounded-full border border-line/15 bg-stage px-3 py-1.5 text-ink-secondary">
+              {t(`${upcomingCount} Upcoming`, `筹备中 ${upcomingCount} 部`)}
+            </span>
+          )}
           <span className="rounded-full border border-line/15 bg-stage px-3 py-1.5 text-ink-muted">
             {t(`${genreCount} Genres`, `${genreCount} 大题材`)}
           </span>
@@ -144,28 +148,30 @@ export function ExhibitionsDirectoryContent() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Status Segmented Control */}
-            <div className="inline-flex rounded-xl border border-line/10 bg-stage/80 p-1">
-              {(
-                [
-                  { id: "all", en: "All", zh: "全部" },
-                  { id: "live", en: "Live", zh: "已开放" },
-                  { id: "upcoming", en: "Upcoming", zh: "筹备中" },
-                ] as const
-              ).map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setStatusFilter(s.id)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                    statusFilter === s.id
-                      ? "bg-surface text-ink shadow-sm"
-                      : "text-ink-muted hover:text-ink"
-                  }`}
-                >
-                  {lang === "zh" ? s.zh : s.en}
-                </button>
-              ))}
-            </div>
+            {upcomingCount > 0 && (
+              <div className="inline-flex rounded-xl border border-line/10 bg-stage/80 p-1">
+                {(
+                  [
+                    { id: "all", en: "All", zh: "全部" },
+                    { id: "live", en: "Live", zh: "已开放" },
+                    { id: "upcoming", en: "Upcoming", zh: "筹备中" },
+                  ] as const
+                ).map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setStatusFilter(s.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                      statusFilter === s.id
+                        ? "bg-surface text-ink shadow-sm"
+                        : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {lang === "zh" ? s.zh : s.en}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Sort Select */}
             <select
@@ -362,66 +368,32 @@ export function ExhibitionsDirectoryContent() {
           {filtered.map((item) => {
             const title = lang === "zh" ? item.zhTitle : item.title;
             const author = lang === "zh" ? item.zhAuthor : item.author;
-            const genre = lang === "zh" ? item.zhGenreLabel : item.genreLabel;
             const summary = lang === "zh" ? item.zhSummary : item.summary;
             const scale = lang === "zh" ? item.scaleLabel.zh : item.scaleLabel.en;
-            const accent =
-              theme === "dark" ? item.accentHex : item.accentLightHex;
+            const itemTokens = getNovelThemeTokens(item.theme);
             const isLive = item.status === "live" && item.href;
 
             const cardBody = (
               <div className="surface-plate group flex h-full flex-col justify-between overflow-hidden rounded-2xl transition hover:-translate-y-0.5 hover:border-line/25">
-                {item.coverImage ? (
-                  <div className="relative h-44 w-full overflow-hidden border-b border-line/10 bg-[#141312]">
-                    <img
-                      src={item.coverImage}
-                      alt={title}
-                      width={1376}
-                      height={768}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
-                    />
-                    <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
-                      <span
-                        className="rounded-md border border-white/15 bg-black/50 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] backdrop-blur-sm"
-                        style={{ color: item.accentHex }}
-                      >
-                        No. {item.index}
-                      </span>
-                      <span className="rounded-full border border-white/15 bg-black/45 px-2.5 py-0.5 text-[11px] font-medium text-[#EFECE6] backdrop-blur-sm">
-                        {genre}
-                      </span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between border-b border-line/10 bg-stage/60 px-5 py-4">
-                    <span
-                      className="font-mono text-xs font-semibold uppercase tracking-[0.2em]"
-                      style={{ color: accent }}
-                    >
-                      No. {item.index}
-                    </span>
-                    <span className="rounded-full border border-line/15 bg-surface px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
-                      {genre}
-                    </span>
-                  </div>
-                )}
+                <NovelCoverHeader
+                  item={item}
+                  theme={theme}
+                  lang={lang}
+                  size="card"
+                />
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className="font-cinzel text-xl font-bold text-ink transition-colors group-hover:text-gold">
+                      <h2
+                        className={`font-cinzel text-xl font-bold text-ink transition-colors ${itemTokens.groupHoverText}`}
+                      >
                         {title}
                       </h2>
                       <span
                         className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                           isLive
-                            ? "bg-gold/15 text-gold"
+                            ? itemTokens.badge
                             : "border border-line/15 bg-stage text-ink-muted"
                         }`}
                       >

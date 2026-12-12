@@ -13,7 +13,8 @@ import {
   X,
 } from "lucide-react";
 import { LORE_GUIDES, type GuideTopic } from "@/data/guides";
-import { getLiveNovels } from "@/data/catalog";
+import { getLiveNovels, getNovelTheme } from "@/data/catalog";
+import { getNovelThemeTokens } from "@/lib/exhibition";
 import { useLanguage } from "@/context/LanguageContext";
 
 type NovelFilter = "all" | string;
@@ -32,6 +33,7 @@ export function GuidesIndexContent() {
     { value: "reading-guide", en: "Reading Guide", zh: "入坑伴侣" },
     { value: "power-system", en: "Power Systems", zh: "体系深挖" },
     { value: "comparison", en: "Cross-Work Comparison", zh: "跨作对比" },
+    { value: "glossary-culture", en: "Glossary & Culture", zh: "术语与文化" },
   ];
 
   const items = useMemo(() => {
@@ -169,60 +171,65 @@ export function GuidesIndexContent() {
       ) : (
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {items.map((guide) => {
-            const isCinnabar = guide.category === "ri";
+            const guideTokens = getNovelThemeTokens(getNovelTheme(guide.novelId));
             const tableCount = guide.sections.filter((s) => Boolean(s.table)).length;
 
             return (
               <Link
                 key={guide.slug}
                 href={`/guides/${guide.slug}`}
-                className="surface-plate group flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1 hover:border-gold/45 sm:p-7"
+                className="surface-plate group flex flex-col justify-between overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-gold/45"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className={`rounded-full px-3 py-0.5 text-xs font-semibold ${
-                        isCinnabar
-                          ? "bg-cinnabar/12 text-cinnabar"
-                          : "bg-gold/15 text-gold"
-                      }`}
-                    >
-                      {lang === "zh"
-                        ? guide.zhCategoryLabel
-                        : guide.enCategoryLabel}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
-                      <Clock className="h-3.5 w-3.5" />
-                      {t(
-                        `${guide.readingMinutes} min read`,
-                        `约 ${guide.readingMinutes} 分钟精读`
-                      )}
-                    </span>
+                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-line/10 bg-stage">
+                    <img
+                      src={guide.coverImage}
+                      alt={lang === "zh" ? guide.zhCoverAlt : guide.enCoverAlt}
+                      className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+                    />
                   </div>
-
-                  <h2 className="mt-4 font-cinzel text-xl font-bold leading-snug text-ink transition-colors group-hover:text-gold sm:text-[1.35rem]">
-                    {lang === "zh" ? guide.zhTitle : guide.enTitle}
-                  </h2>
-
-                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                    {lang === "zh" ? guide.zhSubtitle : guide.enSubtitle}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-medium text-ink-secondary">
-                    {tableCount > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-line/10 bg-stage px-2.5 py-1">
-                        <Table2 className="h-3 w-3 text-gold" />
-                        {t(`${tableCount} Tables`, `${tableCount} 张对照表`)}
+                  <div className="p-6 pb-0 sm:p-7 sm:pb-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`rounded-full px-3 py-0.5 text-xs font-semibold ${guideTokens.badge}`}
+                      >
+                        {lang === "zh"
+                          ? guide.zhCategoryLabel
+                          : guide.enCategoryLabel}
                       </span>
-                    )}
-                    <span className="inline-flex items-center gap-1 rounded-md border border-line/10 bg-stage px-2.5 py-1">
-                      <ShieldCheck className="h-3 w-3 text-jade" />
-                      {lang === "zh" ? guide.zhSpoilerBadge : guide.enSpoilerBadge}
-                    </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+                        <Clock className="h-3.5 w-3.5" />
+                        {t(
+                          `${guide.readingMinutes} min read`,
+                          `约 ${guide.readingMinutes} 分钟精读`
+                        )}
+                      </span>
+                    </div>
+
+                    <h2 className="mt-4 font-cinzel text-xl font-bold leading-snug text-ink transition-colors group-hover:text-gold sm:text-[1.35rem]">
+                      {lang === "zh" ? guide.zhTitle : guide.enTitle}
+                    </h2>
+
+                    <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                      {lang === "zh" ? guide.zhSubtitle : guide.enSubtitle}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-medium text-ink-secondary">
+                      {tableCount > 0 && (
+                        <span className="inline-flex items-center gap-1 rounded-md border border-line/10 bg-stage px-2.5 py-1">
+                          <Table2 className="h-3 w-3 text-gold" />
+                          {t(`${tableCount} Tables`, `${tableCount} 张对照表`)}
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 rounded-md border border-line/10 bg-stage px-2.5 py-1">
+                        <ShieldCheck className="h-3 w-3 text-jade" />
+                        {lang === "zh" ? guide.zhSpoilerBadge : guide.enSpoilerBadge}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-line/10 pt-4 text-sm font-semibold text-ink">
+                <div className="mt-6 flex items-center justify-between border-t border-line/10 px-6 py-4 text-sm font-semibold text-ink sm:px-7">
                   <span className="inline-flex items-center gap-2 transition-colors group-hover:text-gold">
                     <BookOpen className="h-4 w-4 text-gold" />
                     {t("Read Full Monograph", "阅读全文专题")}
@@ -235,30 +242,56 @@ export function GuidesIndexContent() {
         </div>
       )}
 
-      {/* Interactive Tool Callout */}
-      <Link
-        href="/quiz/lotm-pathway"
-        className="surface-plate-gold mt-10 flex flex-col justify-between gap-4 rounded-2xl p-5 transition hover:border-gold sm:flex-row sm:items-center sm:p-6"
-      >
-        <div className="flex items-start gap-3">
-          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-              {t("Interactive Companion Tool", "互动性格占卜工具")}
-            </div>
-            <div className="mt-1 font-cinzel text-base font-bold text-ink sm:text-lg">
-              {t(
-                "Discover Your Beyonder Pathway Quiz — Which Sequence 9 Potion Fits You?",
-                "《诡秘之主》本命非凡途径测试——测测哪条序列 9 魔药最契合你"
-              )}
+      {/* Interactive Tool Callouts */}
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <Link
+          href="/quiz/lotm-pathway"
+          className="surface-plate-gold flex flex-col justify-between gap-4 rounded-2xl p-5 transition hover:border-gold sm:p-6"
+        >
+          <div className="flex items-start gap-3">
+            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+                {t("LOTM Interactive Test", "诡秘途径测试")}
+              </div>
+              <div className="mt-1 font-cinzel text-base font-bold text-ink sm:text-lg">
+                {t(
+                  "Discover Your Beyonder Pathway Quiz",
+                  "测测哪条序列 9 魔药最契合你"
+                )}
+              </div>
             </div>
           </div>
-        </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-gold sm:text-sm">
-          <span>{t("Take Quiz", "立即测试")}</span>
-          <ArrowRight className="h-4 w-4" />
-        </span>
-      </Link>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-gold sm:text-sm">
+            <span>{t("Take LOTM Quiz", "立即测试")}</span>
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </Link>
+
+        <Link
+          href="/quiz/dao-bizarre"
+          className="surface-plate flex flex-col justify-between gap-4 rounded-2xl p-5 transition hover:border-talisman/50 sm:p-6"
+        >
+          <div className="flex items-start gap-3">
+            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-talisman" />
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-talisman">
+                {t("Da Nuo Fate Trial", "道诡大傩测试")}
+              </div>
+              <div className="mt-1 font-cinzel text-base font-bold text-ink sm:text-lg">
+                {t(
+                  "Which Da Nuo Sect Claims Your Sanity?",
+                  "五关抉择 · 看你落入哪一派门墙"
+                )}
+              </div>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-talisman sm:text-sm">
+            <span>{t("Take Da Nuo Quiz", "测测大傩命格")}</span>
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </Link>
+      </div>
 
       {/* Bottom Links */}
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line/10 pt-6 text-sm">

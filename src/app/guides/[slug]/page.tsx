@@ -37,6 +37,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: guide.publishedAt,
       modifiedTime: guide.updatedAt,
+      image: guide.coverImage,
     }),
   };
 }
@@ -64,16 +65,16 @@ export default async function GuideDetailPage({
       datePublished: guide.publishedAt,
       dateModified: guide.updatedAt,
       author: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        url: SITE_URL,
+        "@type": "Person",
+        name: "Yu Dual",
+        url: `${SITE_URL}/about`,
       },
       publisher: {
         "@type": "Organization",
         name: SITE_NAME,
         url: SITE_URL,
       },
-      image: `${SITE_URL}/og-cover.png`,
+      image: `${SITE_URL}${guide.coverImage}`,
     },
     {
       "@context": "https://schema.org",

@@ -8,6 +8,7 @@ import {
   COMBAT_PILLARS,
   ICONIC_GU_WORMS,
 } from "@/data/ri";
+import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 import { CinnabarSealStamp } from "@/components/ri/RiArtwork";
 import { useLanguage } from "@/context/LanguageContext";
@@ -98,32 +99,66 @@ export function GuCombatSystem() {
   return (
     <section
       id="gu-system"
-      className="relative border-b border-line/10 bg-canvas pb-14 pt-12 sm:pb-24 sm:pt-20"
+      className="relative border-b border-line/10 bg-canvas pb-10 pt-9 sm:pb-20 sm:pt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cinnabar">
-              {t("03 · Gu Worms, Killer Moves & Dao Marks", "03 · 名蛊图鉴与流派杀招战力体系")}
+        <ExhibitionSectionHeader
+          theme="cinnabar"
+          eyebrow={{
+            en: "02B · Gu Worms, Killer Moves & Dao Marks",
+            zh: "02B · 名蛊图鉴与流派杀招战力体系",
+          }}
+          title={{
+            en: "Why Rank Alone Never Decides a Fight",
+            zh: "境界只是门票：蛊虫、杀招、道痕与流派境界",
+          }}
+          description={{
+            en: "A Rank 6 Immortal with a complete Killer Move suite and matching Dao Marks can ambush a bare-handed Rank 8. Every Immortal Gu is strictly one-of-a-kind across the world.",
+            zh: "境界只决定能否催动同转蛊虫，真正的战力核心在于“养·炼·用”蛊虫、六维杀招体系，以及“同流派增幅、异流派互斥”的道痕铁律。",
+          }}
+          rightSlot={
+            <span className="inline-flex w-fit items-center rounded-xl border border-cinnabar/25 bg-surface px-4 py-2 text-xs font-semibold text-cinnabar">
+              {t("Immortal Gu Are One-of-a-Kind", "仙蛊天地唯一")}
             </span>
-            <h2 className="mt-2 font-cinzel text-2xl font-bold tracking-wide text-ink sm:text-4xl">
-              {t(
-                "Why Rank Alone Never Decides a Fight",
-                "境界只是门票：蛊虫、杀招、道痕与流派境界"
-              )}
-            </h2>
-          </div>
-          <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
-            {t(
-              "A Rank 6 Immortal with a complete Killer Move suite and matching Dao Marks can ambush a bare-handed Rank 8. Every Immortal Gu is strictly one-of-a-kind across the world.",
-              "境界只决定能否催动同转蛊虫，真正的战力核心在于“养·炼·用”蛊虫、六维杀招体系，以及“同流派增幅、异流派互斥”的道痕铁律。"
-            )}
-          </p>
-        </Reveal>
+          }
+        />
+
+        {/* Selector Chips Placed Above Showcase for Immediate Mobile Feedback */}
+        <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          {ICONIC_GU_WORMS.map((gu) => {
+            const active = gu.id === activeGu.id;
+            return (
+              <button
+                key={gu.id}
+                type="button"
+                onClick={() => setSelectedGuId(gu.id)}
+                className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
+                  active
+                    ? "border-cinnabar bg-cinnabar/15 font-semibold text-cinnabar"
+                    : "border-line/12 bg-surface text-ink-secondary hover:border-cinnabar/45 hover:text-ink"
+                }`}
+              >
+                <CinnabarSealStamp
+                  char={
+                    lang === "zh"
+                      ? gu.sealChar
+                      : gu.name
+                          .split(" ")
+                          .slice(0, 2)
+                          .map((w) => w[0])
+                          .join("")
+                  }
+                  size="sm"
+                />
+                <span>{lang === "zh" ? gu.zhName : gu.name}</span>
+              </button>
+            );
+          })}
+        </div>
 
         {/* Iconic Gu Worms Showcase */}
-        <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-12">
-          <div className="surface-stage-ri flex flex-col items-center justify-between rounded-2xl p-6 text-center lg:col-span-5">
+        <div className="mt-4 grid items-stretch gap-6 sm:mt-5 lg:grid-cols-12">
+          <div className="surface-stage-ri flex flex-col items-center justify-between rounded-2xl p-5 text-center sm:p-6 lg:col-span-5">
             <div className="flex w-full items-center justify-between text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
               <span>{t("Iconic Gu Medallion", "传世仙蛊印图")}</span>
               <CinnabarSealStamp
@@ -147,7 +182,7 @@ export function GuCombatSystem() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-                className="relative my-4 flex h-56 w-56 items-center justify-center overflow-hidden rounded-2xl border border-gold/25 bg-[#161312] shadow-lg sm:h-64 sm:w-64"
+                className="relative my-4 flex h-48 w-48 items-center justify-center overflow-hidden rounded-2xl border border-gold/25 bg-[#161312] shadow-lg sm:h-64 sm:w-64"
               >
                 <img
                   src={GU_ART_IMAGES[activeGu.id] ?? GU_ART_IMAGES.cicada}
@@ -176,39 +211,6 @@ export function GuCombatSystem() {
           </div>
 
           <div className="flex flex-col justify-between gap-4 lg:col-span-7">
-            {/* Selector Chips */}
-            <div className="flex flex-wrap gap-2">
-              {ICONIC_GU_WORMS.map((gu) => {
-                const active = gu.id === activeGu.id;
-                return (
-                  <button
-                    key={gu.id}
-                    type="button"
-                    onClick={() => setSelectedGuId(gu.id)}
-                    className={`flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
-                      active
-                        ? "border-cinnabar bg-cinnabar/15 text-cinnabar font-semibold"
-                        : "border-line/12 bg-surface text-ink-secondary hover:border-cinnabar/45 hover:text-ink"
-                    }`}
-                  >
-                    <CinnabarSealStamp
-                      char={
-                        lang === "zh"
-                          ? gu.sealChar
-                          : gu.name
-                              .split(" ")
-                              .slice(0, 2)
-                              .map((w) => w[0])
-                              .join("")
-                      }
-                      size="sm"
-                    />
-                    <span>{lang === "zh" ? gu.zhName : gu.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-
             {/* Active Gu Detail Card */}
             <AnimatePresence mode="wait">
               <m.div

@@ -1,7 +1,8 @@
 import React from "react";
+import { type NovelThemeKey, getNovelThemeTokens } from "@/lib/exhibition";
 
 interface BrandMarkProps {
-  theme?: "gold" | "cinnabar";
+  theme?: NovelThemeKey;
   size?: "sm" | "md";
   className?: string;
 }
@@ -11,14 +12,10 @@ export function BrandMark({
   size = "sm",
   className = "",
 }: BrandMarkProps) {
-  const strokeMain =
-    theme === "cinnabar" ? "rgb(var(--rgb-cinnabar))" : "rgb(var(--rgb-gold))";
-  const strokeSoft =
-    theme === "cinnabar"
-      ? "rgb(var(--rgb-cinnabar) / 0.4)"
-      : "rgb(var(--rgb-gold) / 0.4)";
-  const coreFill =
-    theme === "cinnabar" ? "rgb(var(--rgb-cinnabar))" : "rgb(var(--rgb-gold))";
+  const tokens = getNovelThemeTokens(theme);
+  const strokeMain = `rgb(var(${tokens.cssVar}))`;
+  const strokeSoft = `rgb(var(${tokens.cssVar}) / 0.4)`;
+  const coreFill = `rgb(var(${tokens.cssVar}))`;
   const dim = size === "md" ? "h-8 w-8" : "h-7 w-7";
 
   return (

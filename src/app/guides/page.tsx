@@ -4,14 +4,15 @@ import { LORE_GUIDES } from "@/data/guides";
 import { SITE_URL, buildSocialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "LOTM & Reverend Insanity Deep Lore Guides",
+  title: "Chinese Web Fiction Lore Guides & Deep Analyses",
   description:
-    "Spoiler-safe reading guides, power-system tables, Tarot Club dossiers, and Ten Venerables breakdowns for Lord of the Mysteries and Reverend Insanity.",
+    "Spoiler-safe reading guides, power-system tables, folk-horror breakdowns, and cultivation glossaries for Lord of the Mysteries, Reverend Insanity, and Dao of the Bizarre Immortal.",
   keywords: [
     "Lord of the Mysteries reading guide",
     "Acting Method explained",
     "Reverend Insanity power system explained",
-    "Lord of the Mysteries vs Reverend Insanity",
+    "Dao of the Bizarre Immortal guide",
+    "Chinese webnovel cultivation glossary",
     "LOTM Tarot Club members guide",
     "Reverend Insanity Ten Venerables",
   ],
@@ -19,9 +20,9 @@ export const metadata: Metadata = {
     canonical: "/guides",
   },
   ...buildSocialMeta({
-    title: "LOTM & Reverend Insanity Deep Lore Guides | MERIDIAN",
+    title: "Chinese Web Fiction Lore Guides & Deep Analyses | MERIDIAN",
     description:
-      "Spoiler-safe reading companions and system breakdowns for Lord of the Mysteries and Reverend Insanity.",
+      "Spoiler-safe reading companions, system breakdowns, and cultivation glossaries for Lord of the Mysteries, Reverend Insanity, and Dao of the Bizarre Immortal.",
     url: "/guides",
   }),
 };
@@ -35,7 +36,7 @@ export default function GuidesPage() {
       url: `${SITE_URL}/guides`,
       inLanguage: "en",
       description:
-        "Original bilingual guides explaining the magic systems, pacing, and worldbuilding of Lord of the Mysteries and Reverend Insanity.",
+        "Original bilingual guides explaining the magic systems, pacing, folkloric roots, and worldbuilding of Lord of the Mysteries, Reverend Insanity, and Dao of the Bizarre Immortal.",
       hasPart: LORE_GUIDES.map((guide) => ({
         "@type": "Article",
         headline: guide.enTitle,
