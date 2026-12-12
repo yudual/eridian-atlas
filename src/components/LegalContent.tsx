@@ -101,12 +101,12 @@ export function PrivacyContent() {
         </p>
 
         <h2 className="pt-2 font-cinzel text-xl font-semibold text-ink">
-          {t("4. Static Hosting & Server Logs", "4. 静态托管与访问日志")}
+          {t("4. Static Hosting, Analytics & Server Logs", "4. 静态托管、无 Cookie 统计与访问日志")}
         </h2>
         <p>
           {t(
-            "This website is delivered as pre-built static assets via Cloudflare’s global edge network. Standard edge network telemetry (such as transient IP routing, user agent, and HTTP status codes) may be processed solely for DDoS mitigation, uptime monitoring, and security.",
-            "本站通过 Cloudflare 全球边缘网络分发纯静态资源。基础网络请求信息（如临时路由 IP、浏览器标识与响应状态码）仅用于防御恶意攻击、保障访问稳定性与基础设施安全，本站不单独建立用户画像数据库。"
+            "This website is delivered as pre-built static assets via Cloudflare’s global edge network and uses privacy-first, cookieless Cloudflare Web Analytics to measure aggregate pageviews, referrers, and performance without tracking individuals across sites. Standard edge network telemetry (such as transient IP routing, user agent, and HTTP status codes) may also be processed solely for DDoS mitigation, uptime monitoring, and security.",
+            "本站通过 Cloudflare 全球边缘网络分发纯静态资源，并接入注重隐私、不使用追踪 Cookie 的 Cloudflare Web Analytics 统计聚合页面浏览量、访问来源与加载性能，不会跨站追踪个人用户。基础网络请求信息（如临时路由 IP、浏览器标识与响应状态码）仅用于防御恶意攻击、保障访问稳定性与基础设施安全，本站不单独建立用户画像数据库。"
           )}
         </p>
 

@@ -156,6 +156,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "9c5e5587f49f46b18b8e14decaf79a54"}'
+        />
       </head>
       <body
         suppressHydrationWarning
