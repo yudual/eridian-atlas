@@ -57,7 +57,7 @@ import {
 import type { SpoilerLevel } from "@/data/lotm";
 import { useLanguage } from "@/context/LanguageContext";
 import { type NovelThemeKey } from "@/lib/exhibition";
-import { dispatchFocus, dispatchHashJump } from "@/lib/focusBus";
+import { buildFocusHref, dispatchFocus, dispatchHashJump } from "@/lib/focusBus";
 import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 
 interface SearchEntry {
@@ -889,15 +889,11 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       return;
     }
 
-    const params = new URLSearchParams({
-      focusSection: item.focusSection,
-      focusId: item.focusId,
+    const fullUrl = buildFocusHref(item.baseRoute, {
+      section: item.focusSection,
+      id: item.focusId,
+      subId: item.focusSub,
     });
-    if (item.focusSub) {
-      params.set("focusSub", item.focusSub);
-    }
-
-    const fullUrl = `${item.baseRoute}?${params.toString()}#${item.hash}`;
 
     if (pathname === item.baseRoute) {
       window.history.replaceState(null, "", fullUrl);

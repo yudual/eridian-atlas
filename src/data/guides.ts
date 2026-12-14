@@ -224,12 +224,12 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/lord-of-the-mysteries?focusSection=pathway&focusId=fool",
+            href: "/novels/lord-of-the-mysteries#focus:section=pathway&id=fool",
             enLabel: "Inspect Fool Pathway (Seq 9→0)",
             zhLabel: "在展厅查看愚者途径全序列",
           },
           {
-            href: "/novels/lord-of-the-mysteries?focusSection=pathway&focusId=visionary",
+            href: "/novels/lord-of-the-mysteries#focus:section=pathway&id=visionary",
             enLabel: "Inspect Spectator / Visionary Pathway",
             zhLabel: "查看观众 / 空想家途径",
           },
@@ -289,7 +289,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         ],
         deepLinks: [
           {
-            href: "/novels/lord-of-the-mysteries?focusSection=tarot&focusId=tarot-club",
+            href: "/novels/lord-of-the-mysteries#focus:section=tarot&id=tarot-club",
             enLabel: "Open Tarot Club Seating & Dossiers",
             zhLabel: "前往塔罗会圆桌档案",
           },
@@ -409,7 +409,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/lord-of-the-mysteries?focusSection=pathway&focusId=fool",
+            href: "/novels/lord-of-the-mysteries#focus:section=pathway&id=fool",
             enLabel: "Try the Acting Simulator in LotM Exhibit",
             zhLabel: "在展厅体验魔药扮演模拟",
           },
@@ -481,12 +481,12 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/lord-of-the-mysteries?focusSection=sefirah&focusId=sefirah-castle",
+            href: "/novels/lord-of-the-mysteries#focus:section=sefirah&id=sefirah-castle",
             enLabel: "Inspect Sefirah Castle & All 9 Sefirot",
             zhLabel: "前往源质展厅查看九大源质",
           },
           {
-            href: "/novels/lord-of-the-mysteries?focusSection=pathway&focusId=error",
+            href: "/novels/lord-of-the-mysteries#focus:section=pathway&id=error",
             enLabel: "Inspect Error Pathway",
             zhLabel: "查看错误（偷盗者）途径",
           },
@@ -645,7 +645,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/reverend-insanity?focusSection=ri-gu&focusId=cicada",
+            href: "/novels/reverend-insanity#focus:section=ri-gu&id=cicada",
             enLabel: "Inspect Spring Autumn Cicada & Iconic Gu",
             zhLabel: "前往查看春秋蝉与传世名蛊",
           },
@@ -689,12 +689,12 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/reverend-insanity?focusSection=ri-rank&focusId=rank-6",
+            href: "/novels/reverend-insanity#focus:section=ri-rank&id=rank-6",
             enLabel: "Inspect Rank 6 Ascension & Tribulations",
             zhLabel: "查看六转升仙与灾劫细节",
           },
           {
-            href: "/novels/reverend-insanity?focusSection=ri-venerable&focusId=primordial-origin",
+            href: "/novels/reverend-insanity#focus:section=ri-venerable&id=primordial-origin",
             enLabel: "Browse the Ten Rank 9 Venerables",
             zhLabel: "查看十位九转尊者档案",
           },
@@ -741,7 +741,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/reverend-insanity?focusSection=ri-gu&focusId=sovereign-fetus",
+            href: "/novels/reverend-insanity#focus:section=ri-gu&id=sovereign-fetus",
             enLabel: "Inspect Sovereign Immortal Fetus Gu",
             zhLabel: "查看至尊仙胎蛊档案",
           },
@@ -1077,7 +1077,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/lord-of-the-mysteries?focusSection=tarot&focusId=tarot-club",
+            href: "/novels/lord-of-the-mysteries#focus:section=tarot&id=tarot-club",
             enLabel: "Inspect Interactive Tarot Club Seating",
             zhLabel: "前往展厅翻看塔罗会成员卡牌",
           },
@@ -1281,7 +1281,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/reverend-insanity?focusSection=ri-venerable&focusId=primordial-origin",
+            href: "/novels/reverend-insanity#focus:section=ri-venerable&id=primordial-origin",
             enLabel: "Inspect All 10 Venerable Seals",
             zhLabel: "在展厅查看十大尊者印章档案",
           },
@@ -1357,7 +1357,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/reverend-insanity?focusSection=ri-venerable&focusId=red-lotus",
+            href: "/novels/reverend-insanity#focus:section=ri-venerable&id=red-lotus",
             enLabel: "Inspect Red Lotus & Venerable Timeline",
             zhLabel: "查看红莲魔尊与尊者时间线",
           },
@@ -1481,7 +1481,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/dao-of-the-bizarre-immortal?focusSection=dao-timeline&focusId=tl-1",
+            href: "/novels/dao-of-the-bizarre-immortal#focus:section=dao-timeline&id=tl-1",
             enLabel: "Inspect Li Huowang's 7-Node Chronicle",
             zhLabel: "查看李火旺七大命运节点编年史",
           },
@@ -1641,7 +1641,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/dao-of-the-bizarre-immortal?focusSection=dao-siming&focusId=jizai",
+            href: "/novels/dao-of-the-bizarre-immortal#focus:section=dao-siming&id=jizai",
             enLabel: "Inspect Baiyu Sky Dome & Umbilical Cords",
             zhLabel: "进入白玉京穹顶与司命脐带交互图",
           },
@@ -1661,7 +1661,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         ],
         deepLinks: [
           {
-            href: "/novels/dao-of-the-bizarre-immortal?focusSection=dao-region&focusId=great-qi",
+            href: "/novels/dao-of-the-bizarre-immortal#focus:section=dao-region&id=great-qi",
             enLabel: "Explore Five Parallel Histories Topology",
             zhLabel: "查看五重并行历史拓扑舆图",
           },
@@ -2732,7 +2732,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/reverend-insanity?focusSection=ri-region&focusId=central-continent",
+            href: "/novels/reverend-insanity#focus:section=ri-region&id=central-continent",
             enLabel: "Inspect Central Continent on Atlas",
             zhLabel: "在展厅查看中洲与天庭详情",
           },
@@ -2906,7 +2906,7 @@ export const LORE_GUIDES: LoreGuide[] = [
         },
         deepLinks: [
           {
-            href: "/novels/dao-of-the-bizarre-immortal?focusSection=dao-culture&focusId=culture",
+            href: "/novels/dao-of-the-bizarre-immortal#focus:section=dao-culture&id=culture",
             enLabel: "Inspect Folklore Gallery in Atlas",
             zhLabel: "在展厅查看完整民俗原型图鉴",
           },

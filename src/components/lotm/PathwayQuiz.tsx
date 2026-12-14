@@ -8,7 +8,7 @@ import { PATHWAYS } from "@/data/lotm";
 import { LOTM_PATHWAYS_ZH } from "@/data/zh-lore";
 import { ExhibitionSectionHeader } from "@/components/exhibition/ExhibitionSectionHeader";
 import { EASE_EDITORIAL, Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
-import { dispatchFocus, dispatchHashJump, pulseSectionHighlight } from "@/lib/focusBus";
+import { buildFocusHref, dispatchFocus, dispatchHashJump, pulseSectionHighlight } from "@/lib/focusBus";
 import { useLanguage } from "@/context/LanguageContext";
 
 type QuizPathwayId =
@@ -248,7 +248,11 @@ export function PathwayQuiz({
   const handleInspectResultPillar = () => {
     if (standalone) {
       router.push(
-        `/novels/lord-of-the-mysteries?focusSection=pathway&focusId=${resultPathway.id}&focusSub=9`
+        buildFocusHref("/novels/lord-of-the-mysteries", {
+          section: "pathway",
+          id: resultPathway.id,
+          subId: "9",
+        })
       );
       return;
     }

@@ -11,8 +11,47 @@ export interface FocusPayload {
 const EVENT_NAME = "meridian:focus";
 export const TAB_EVENT_NAME = "meridian:navigate-hash";
 export const OPEN_SEARCH_EVENT = "meridian:open-search";
+export const FOCUS_HASH_PREFIX = "#focus:";
 
 let lastFocus: { payload: FocusPayload; ts: number } | null = null;
+
+export function buildFocusHref(baseRoute: string, payload: FocusPayload): string {
+  const params = new URLSearchParams({
+    section: payload.section,
+    id: payload.id,
+  });
+  if (payload.subId) {
+    params.set("sub", payload.subId);
+  }
+  return `${baseRoute}${FOCUS_HASH_PREFIX}${params.toString()}`;
+}
+
+export function parseFocusFromLocation(): FocusPayload | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const hash = window.location.hash;
+    if (hash.startsWith(FOCUS_HASH_PREFIX)) {
+      const params = new URLSearchParams(hash.slice(FOCUS_HASH_PREFIX.length));
+      const section = params.get("section");
+      const id = params.get("id");
+      const subId = params.get("sub") ?? undefined;
+      if (section && id) {
+        return { section, id, subId };
+      }
+    }
+
+    const searchParams = new URLSearchParams(window.location.search);
+    const section = searchParams.get("focusSection");
+    const id = searchParams.get("focusId");
+    const subId = searchParams.get("focusSub") ?? undefined;
+    if (section && id) {
+      return { section, id, subId };
+    }
+  } catch {
+    // Ignore invalid URL search/hash
+  }
+  return null;
+}
 
 export function dispatchOpenSearch() {
   if (typeof window === "undefined") return;
@@ -71,19 +110,10 @@ export function useFocusTarget(
 ) {
   useEffect(() => {
     let handled = false;
-    // Check URL search parameters on mount
-    try {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("focusSection") === section) {
-        const id = params.get("focusId");
-        const subId = params.get("focusSub") ?? undefined;
-        if (id) {
-          handled = true;
-          handler(id, subId);
-        }
-      }
-    } catch {
-      // Ignore invalid URL search
+    const initial = parseFocusFromLocation();
+    if (initial && initial.section === section) {
+      handled = true;
+      handler(initial.id, initial.subId);
     }
 
     // Apply recent focus event fired right before tab mount
@@ -103,7 +133,18 @@ export function useFocusTarget(
       }
     };
 
+    const hashListener = () => {
+      const parsed = parseFocusFromLocation();
+      if (parsed && parsed.section === section) {
+        handler(parsed.id, parsed.subId);
+      }
+    };
+
     window.addEventListener(EVENT_NAME, listener);
-    return () => window.removeEventListener(EVENT_NAME, listener);
+    window.addEventListener("hashchange", hashListener);
+    return () => {
+      window.removeEventListener(EVENT_NAME, listener);
+      window.removeEventListener("hashchange", hashListener);
+    };
   }, [section, handler]);
 }

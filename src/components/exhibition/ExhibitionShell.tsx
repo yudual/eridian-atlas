@@ -18,8 +18,10 @@ import {
   getNovelThemeTokens,
 } from "@/lib/exhibition";
 import {
+  FOCUS_HASH_PREFIX,
   type FocusPayload,
   TAB_EVENT_NAME,
+  parseFocusFromLocation,
   pulseSectionHighlight,
   scrollToExhibitionTarget,
 } from "@/lib/focusBus";
@@ -199,21 +201,27 @@ export function ExhibitionShell({
   );
 
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const focusSection = params.get("focusSection");
-      if (focusSection && focusToWing[focusSection]) {
-        const target = focusToWing[focusSection];
-        jumpToWing(target.wing, target.elementId);
-      } else if (window.location.hash) {
-        const resolved = resolveHashTarget(window.location.hash);
-        if (resolved) {
-          jumpToWing(resolved.wing, resolved.elementId);
+    const syncLocationTarget = () => {
+      try {
+        const parsed = parseFocusFromLocation();
+        if (parsed && focusToWing[parsed.section]) {
+          const target = focusToWing[parsed.section];
+          jumpToWing(target.wing, target.elementId);
+        } else if (
+          window.location.hash &&
+          !window.location.hash.startsWith(FOCUS_HASH_PREFIX)
+        ) {
+          const resolved = resolveHashTarget(window.location.hash);
+          if (resolved) {
+            jumpToWing(resolved.wing, resolved.elementId);
+          }
         }
+      } catch {
+        // Ignore URL parse errors
       }
-    } catch {
-      // Ignore URL parse errors
-    }
+    };
+
+    syncLocationTarget();
 
     const onHashJump = (ev: Event) => {
       const custom = ev as CustomEvent<{ hash?: string }>;
@@ -234,9 +242,11 @@ export function ExhibitionShell({
 
     window.addEventListener(TAB_EVENT_NAME, onHashJump);
     window.addEventListener("meridian:focus", onFocus);
+    window.addEventListener("hashchange", syncLocationTarget);
     return () => {
       window.removeEventListener(TAB_EVENT_NAME, onHashJump);
       window.removeEventListener("meridian:focus", onFocus);
+      window.removeEventListener("hashchange", syncLocationTarget);
     };
   }, [focusToWing, jumpToWing, resolveHashTarget]);
 

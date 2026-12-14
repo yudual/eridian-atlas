@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/seo";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-12T00:00:00Z");
+  const lastModified = new Date("2026-12-14T00:00:00Z");
 
   return [
     {

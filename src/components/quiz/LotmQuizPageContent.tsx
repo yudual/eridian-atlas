@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Compass, Sparkles } from "lucide-react";
 import { PathwayQuiz } from "@/components/lotm/PathwayQuiz";
 import { useLanguage } from "@/context/LanguageContext";
+import { buildFocusHref } from "@/lib/focusBus";
 
 const QUIZ_ARCHETYPES = [
   {
@@ -227,7 +228,11 @@ export function LotmQuizPageContent() {
                     <tr key={row.id} className="transition hover:bg-stage/35">
                       <td className="whitespace-nowrap px-4 py-3.5 font-semibold sm:px-5">
                         <Link
-                          href={`/novels/lord-of-the-mysteries?focusSection=pathway&focusId=${row.id}&focusSub=9`}
+                          href={buildFocusHref("/novels/lord-of-the-mysteries", {
+                            section: "pathway",
+                            id: row.id,
+                            subId: "9",
+                          })}
                           className="text-gold hover:underline"
                         >
                           {lang === "zh" ? row.zhPathway : row.pathway} →

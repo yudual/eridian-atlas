@@ -71,6 +71,11 @@ export default function GalleryHomePage() {
         url: `${SITE_URL}/quiz/lotm-pathway`,
       },
       {
+        "@type": "WebApplication",
+        name: "Dao of the Bizarre Immortal: Da Nuo Fate Quiz",
+        url: `${SITE_URL}/quiz/dao-bizarre`,
+      },
+      {
         "@type": "CollectionPage",
         name: "LOTM & Reverend Insanity Deep Lore Guides",
         url: `${SITE_URL}/guides`,
